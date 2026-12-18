@@ -1,0 +1,23 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.astro/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Raw local photography & editorial source assets (kept on disk, excluded from git)
+FOTOS/
+MATERIAL/
+
+# Root brand source PNGs (optimized derivatives live in public/images/oran/)
+/LOGO MUNICIAPAL.PNG
+/logo-gerencia-turismo-oran-transparente.png
+/placa-final-turismo-oran-16x9.png
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.log
