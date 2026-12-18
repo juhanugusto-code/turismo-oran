@@ -47,6 +47,12 @@ The current `oran.gob.ar/turismo/` page is a generic WordPress/Elementor directo
   - **Applicable Checks**: `npm test`, `npm run build`, `tests/build-output.test.ts` verifying generated `dist/index.html` and asset bundle integrity, and parent visual/DOM spot check.
   - **Evidence**: Commit `bb46ff3` on `feat/portal-turismo-oran`. `npm run build`: 20 assets + 1 static page in 991ms (`dist/` 23 files, 3.11 MB); `npm test`: 16/16 passed (`data-integrity` 12 + `build-output` 4); `npx astro check`: 0 errors, 0 warnings across 24 files.
 
+- [x] **T5 — Embedded PDF Bird Photos Extraction & Visual Species Cards**
+  - **Route**: `delegated` (multi-file extraction script, WebP derivatives, typed data, component upgrade, and tests; Writer trigger).
+  - **Scope**: Extract all 24 individual bird photos from page 2 of `MATERIAL/Brown and Cream Educational Illustrated Birds Birdwatching Guide Brochure.pdf` using `pymupdf` spatial bounding-box matching against each species caption (zero guessing); convert to crisp lightweight WebP thumbnails (`public/images/oran/birds/<slug>.webp`, `< 80 KB` each); wire `image` onto all 24 `FEATURED_BIRDS` in `src/data/types.ts` and `src/data/birds.ts`; upgrade `src/components/BirdwatchingSection.astro` species cards to showcase each bird's photo with graceful framing + visible `Fotos: eBird.org` attribution; extend `tests/data-integrity.test.ts` and `tests/build-output.test.ts` to validate all 24 bird images exist in `public/` and `dist/`.
+  - **Applicable Checks**: `npm run build`, `npm test`, `npx astro check`, and visual spot-check of extracted bird thumbnails.
+  - **Evidence**: Commit `1744021` on `feat/portal-turismo-oran`. `python scripts/extract-pdf-birds.py` -> 24 WebP images (3.17–18.58 KB, visually spot-checked 4 species); `npm run build` -> 1.17s; `npm test` -> 17/17 passed; `npx astro check` -> 0 errors, 0 warnings.
+
 ## Progress & Verification Log
 
 - All 4 ODD tasks (T1–T4) completed on branch `feat/portal-turismo-oran` (`9b5cf1a`, `6d4effc`, `6402f6e`, `bb46ff3`).
