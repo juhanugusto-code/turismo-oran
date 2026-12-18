@@ -15,43 +15,63 @@ const heritageSubtitles: Record<string, string> = {
 
 <section
   id="city-tour"
-  class="relative border-y border-parchment-200/85 bg-parchment-100 pt-28 pb-20 text-ink-900 sm:pt-32 sm:pb-28"
+  class="relative overflow-hidden border-y border-amber-glow/15 bg-gradient-to-b from-[#071A11] via-[#0B2619] to-[#071810] pt-28 pb-20 text-white sm:pt-32 sm:pb-28"
   aria-labelledby="city-tour-titulo"
 >
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <!-- Subtle Architectural Gold Hairline Grid -->
+  <div
+    class="city-tour-grid pointer-events-none absolute inset-0 opacity-[0.07]"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Dual Ambient Radial Glows (Warm Amber-Gold Top-Right + Vibrant Emerald Bottom-Left) -->
+  <div
+    class="pointer-events-none absolute -top-28 -right-24 h-[32rem] w-[32rem] rounded-full bg-amber-gold/20 blur-[140px]"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute -bottom-32 -left-24 h-[34rem] w-[34rem] rounded-full bg-oran-emerald/18 blur-[150px]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <!-- Section Header -->
     <div class="max-w-3xl reveal">
-      <p class="font-mono text-xs font-medium uppercase tracking-[0.22em] text-yungas-700">
+      <p class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-amber-glow">
+        <span class="h-1.5 w-1.5 rounded-full bg-amber-glow shadow-[0_0_10px_rgba(240,194,91,0.9)]" aria-hidden="true"></span>
         Circuito oficial · {CITY_TOUR_META.credit}
       </p>
       <h2
         id="city-tour-titulo"
-        class="mt-3 font-serif text-3xl font-semibold leading-[1.08] text-yungas-950 sm:text-5xl"
+        class="mt-3 font-display text-4xl font-black uppercase leading-[0.98] tracking-tight text-white sm:text-6xl"
       >
-        {CITY_TOUR_META.title}
+        CITY TOUR{' '}
+        <span class="text-amber-glow drop-shadow-[0_0_24px_rgba(240,194,91,0.45)]">
+          CASCO HISTÓRICO
+        </span>
       </h2>
-      <p class="mt-4 text-base leading-relaxed text-ink-600 sm:text-lg">
+      <p class="mt-4 text-base leading-relaxed text-parchment-100/80 sm:text-lg">
         {CITY_TOUR_META.summary}
       </p>
 
-      <!-- Quick Meta Badges -->
+      <!-- Sleek Frosted Glass Meta Pills -->
       <div class="mt-6 flex flex-wrap gap-2.5">
         <span
-          class="inline-flex items-center gap-2 rounded-full border border-yungas-800/15 bg-parchment-50 px-3.5 py-1.5 font-mono text-xs font-medium text-yungas-900"
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 font-mono text-xs font-medium text-parchment-50 backdrop-blur-md"
         >
-          <span class="h-1.5 w-1.5 rounded-full bg-amber-gold" aria-hidden="true"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-amber-glow shadow-[0_0_8px_rgba(240,194,91,0.85)]" aria-hidden="true"></span>
           6 Postas Históricas
         </span>
         <span
-          class="inline-flex items-center gap-2 rounded-full border border-yungas-800/15 bg-parchment-50 px-3.5 py-1.5 font-mono text-xs font-medium text-yungas-900"
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 font-mono text-xs font-medium text-parchment-50 backdrop-blur-md"
         >
-          <span class="h-1.5 w-1.5 rounded-full bg-oran-emerald" aria-hidden="true"></span>
-          Recorrido Guiado
+          <span class="h-1.5 w-1.5 rounded-full bg-oran-emerald shadow-[0_0_8px_rgba(0,153,68,0.9)]" aria-hidden="true"></span>
+          {CITY_TOUR_META.credit}
         </span>
         <span
-          class="inline-flex items-center gap-2 rounded-full border border-yungas-800/15 bg-parchment-50 px-3.5 py-1.5 font-mono text-xs font-medium text-yungas-900"
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 font-mono text-xs font-medium text-parchment-50 backdrop-blur-md"
         >
-          <span class="h-1.5 w-1.5 rounded-full bg-lapacho-500" aria-hidden="true"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-lapacho-500 shadow-[0_0_8px_rgba(200,75,130,0.85)]" aria-hidden="true"></span>
           Historia · Cultura · Naturaleza
         </span>
       </div>
@@ -84,13 +104,13 @@ const heritageSubtitles: Record<string, string> = {
                 data-stop-tab
                 data-stop-index={idx}
                 data-active={isFirst ? 'true' : 'false'}
-                class="city-tour-tab group flex min-h-11 shrink-0 snap-start items-center gap-3.5 rounded-2xl border px-4 py-3 text-left transition-all duration-200 lg:w-full lg:px-5 lg:py-4"
+                class="city-tour-tab group flex min-h-11 shrink-0 snap-start items-center gap-3.5 rounded-2xl border px-4 py-3 text-left backdrop-blur-md transition-all duration-300 lg:w-full lg:px-5 lg:py-4"
               >
-                <span class="city-tour-tab-num flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-xs font-semibold tabular-nums-editorial transition-colors">
+                <span class="city-tour-tab-num flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-xs font-bold tabular-nums-editorial transition-all duration-300">
                   {num}
                 </span>
                 <span class="min-w-0 flex-1">
-                  <span class="block truncate font-serif text-sm font-semibold sm:text-base">
+                  <span class="block truncate font-display text-sm font-bold tracking-tight sm:text-base">
                     <span class="lg:hidden">{stop.shortName}</span>
                     <span class="hidden lg:inline">{stop.name}</span>
                   </span>
@@ -99,7 +119,7 @@ const heritageSubtitles: Record<string, string> = {
                   </span>
                 </span>
                 <svg
-                  class="hidden h-4 w-4 shrink-0 opacity-50 transition-transform duration-200 group-hover:translate-x-0.5 lg:block"
+                  class="city-tour-tab-arrow hidden h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 lg:block"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -121,6 +141,7 @@ const heritageSubtitles: Record<string, string> = {
         {
           CITY_TOUR_STOPS.map((stop, idx) => {
             const num = String(stop.order).padStart(2, '0');
+            const total = String(CITY_TOUR_STOPS.length).padStart(2, '0');
             const isFirst = idx === 0;
             const prevIndex = (idx - 1 + CITY_TOUR_STOPS.length) % CITY_TOUR_STOPS.length;
             const nextIndex = (idx + 1) % CITY_TOUR_STOPS.length;
@@ -134,12 +155,16 @@ const heritageSubtitles: Record<string, string> = {
                 aria-labelledby={`stop-tab-${stop.slug}`}
                 data-stop-panel
                 data-stop-index={idx}
+                data-tilt-max="2.2"
                 hidden={!isFirst}
-                class="h-full overflow-hidden rounded-3xl border border-parchment-200/90 bg-parchment-50 shadow-editorial"
+                class:list={[
+                  'card-luxury group h-full overflow-hidden rounded-3xl border border-white/15 bg-[#0D2418]/90 backdrop-blur-xl shadow-[0_24px_70px_rgba(0,0,0,0.55)]',
+                  isFirst && 'stop-panel-animate',
+                ]}
               >
                 <div class="grid h-full grid-cols-1 md:grid-cols-12">
                   <!-- Visual Panel -->
-                  <div class="relative min-h-[270px] overflow-hidden bg-yungas-950 md:col-span-5 md:min-h-[440px]">
+                  <div class="relative min-h-[300px] overflow-hidden bg-[#06130C] md:col-span-5 lg:min-h-[430px]">
                     {stop.hasLandmarkPhoto ? (
                       <>
                         <img
@@ -149,22 +174,22 @@ const heritageSubtitles: Record<string, string> = {
                           height="1000"
                           loading="lazy"
                           decoding="async"
-                          class="h-full w-full object-cover"
+                          class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         />
                         <div
-                          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-yungas-950/85 via-yungas-950/20 to-yungas-950/35"
+                          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071A11]/90 via-[#071A11]/20 to-[#071A11]/40"
                           aria-hidden="true"
                         />
-                        <div class="absolute top-4 left-4 flex items-center gap-2">
-                          <span class="rounded-full border border-parchment-50/25 bg-yungas-950/80 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-glow backdrop-blur-md tabular-nums-editorial">
-                            Posta {num}
+                        <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+                          <span class="rounded-full border border-amber-glow/55 bg-[#071A11]/85 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-amber-glow shadow-[0_0_18px_rgba(240,194,91,0.28)] backdrop-blur-md tabular-nums-editorial">
+                            POSTA {num} / {total}
                           </span>
-                          <span class="rounded-full border border-parchment-50/20 bg-yungas-900/75 px-3 py-1 font-mono text-[11px] text-parchment-50 backdrop-blur-md">
+                          <span class="rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-md">
                             {stop.yearTag}
                           </span>
                         </div>
                         <div class="absolute inset-x-4 bottom-4">
-                          <p class="inline-flex items-center gap-1.5 rounded-xl bg-yungas-950/75 px-3 py-2 text-xs text-parchment-100 backdrop-blur-md">
+                          <p class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#071A11]/80 px-3.5 py-2 text-xs font-medium text-parchment-50 backdrop-blur-md">
                             <svg
                               class="h-3.5 w-3.5 shrink-0 text-amber-glow"
                               viewBox="0 0 24 24"
@@ -183,8 +208,8 @@ const heritageSubtitles: Record<string, string> = {
                         </div>
                       </>
                     ) : (
-                      /* Architectural Heritage Plate for stops without dedicated exterior photo */
-                      <div class="relative flex h-full min-h-[270px] flex-col justify-between p-6 text-parchment-50 md:min-h-[440px]">
+                      /* Architectural Heritage Plate fallback */
+                      <div class="relative flex h-full min-h-[300px] flex-col justify-between p-6 text-parchment-50 lg:min-h-[430px]">
                         <img
                           src={stop.image}
                           alt={stop.imageAlt}
@@ -195,27 +220,25 @@ const heritageSubtitles: Record<string, string> = {
                           class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 saturate-50"
                         />
                         <div
-                          class="pointer-events-none absolute inset-0 bg-gradient-to-br from-yungas-950/95 via-yungas-900/90 to-yungas-950/95"
+                          class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#071A11]/95 via-[#0E2B1C]/90 to-[#071A11]/95"
                           aria-hidden="true"
                         />
-                        <!-- Museum-grade inner gold hairline frame -->
                         <div
-                          class="pointer-events-none absolute inset-3 rounded-2xl border border-amber-glow/25"
+                          class="pointer-events-none absolute inset-3 rounded-2xl border border-amber-glow/30"
                           aria-hidden="true"
                         />
 
                         <div class="relative z-10 flex items-center justify-between gap-2">
-                          <span class="rounded-full border border-amber-glow/35 bg-yungas-950/80 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-glow tabular-nums-editorial">
-                            Posta {num}
+                          <span class="rounded-full border border-amber-glow/50 bg-[#071A11]/85 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-amber-glow tabular-nums-editorial">
+                            POSTA {num} / {total}
                           </span>
                           <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-parchment-200/75">
                             Placa Patrimonial
                           </span>
                         </div>
 
-                        <!-- Center Architectural Crest & Historical Plaque -->
                         <div class="relative z-10 my-6 flex flex-col items-center text-center">
-                          <div class="flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-glow/35 bg-yungas-950/75 text-amber-glow shadow-canopy">
+                          <div class="flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-glow/40 bg-[#071A11]/80 text-amber-glow shadow-[0_0_24px_rgba(240,194,91,0.22)]">
                             {stop.iconType === 'monument' && (
                               <svg
                                 class="h-8 w-8"
@@ -278,7 +301,7 @@ const heritageSubtitles: Record<string, string> = {
                           <p class="mt-5 font-mono text-2xl font-semibold tracking-tight text-amber-glow tabular-nums-editorial sm:text-3xl">
                             {stop.yearTag}
                           </p>
-                          <p class="mt-2 font-serif text-lg font-semibold leading-snug text-parchment-50">
+                          <p class="mt-2 font-display text-lg font-bold leading-snug text-white">
                             {plateSubtitle}
                           </p>
                           <div class="divider-gold mx-auto mt-4 w-24" aria-hidden="true" />
@@ -297,31 +320,31 @@ const heritageSubtitles: Record<string, string> = {
                   <div class="flex flex-col justify-between p-6 sm:p-8 md:col-span-7">
                     <div>
                       <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-yungas-700 tabular-nums-editorial">
-                          Posta {num} de 0{CITY_TOUR_STOPS.length}
+                        <span class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-amber-glow tabular-nums-editorial">
+                          Posta {num} de {total}
                         </span>
-                        <span class="rounded-full bg-parchment-100 px-3 py-1 font-mono text-xs font-medium text-yungas-900">
+                        <span class="rounded-full border border-amber-glow/35 bg-amber-gold/15 px-3 py-1 font-mono text-xs font-semibold text-amber-glow shadow-[0_0_16px_rgba(240,194,91,0.18)]">
                           {stop.yearTag}
                         </span>
                       </div>
 
-                      <h3 class="mt-3 font-serif text-2xl font-semibold leading-tight text-yungas-950 sm:text-3xl">
+                      <h3 class="mt-3 font-display text-2xl font-extrabold leading-tight text-white sm:text-3xl">
                         {stop.name}
                       </h3>
-                      <p class="mt-1.5 text-sm font-semibold text-amber-gold">
+                      <p class="mt-1.5 text-sm font-semibold text-amber-glow/95">
                         {stop.subtitle}
                       </p>
 
-                      <p class="mt-4 text-sm leading-relaxed text-ink-600 sm:text-base">
+                      <p class="mt-4 text-sm leading-relaxed text-parchment-100/80 sm:text-base">
                         {stop.description}
                       </p>
 
                       <!-- Highlights -->
                       <ul class="mt-5 space-y-2.5">
                         {stop.highlights.map((highlight) => (
-                          <li class="flex items-start gap-2.5 text-sm text-ink-900">
+                          <li class="flex items-start gap-3 text-sm text-parchment-50/90">
                             <span
-                              class="mt-1.5 h-2 w-2 shrink-0 rotate-45 rounded-[2px] bg-amber-gold"
+                              class="mt-1.5 h-2 w-2 shrink-0 rotate-45 rounded-[2px] bg-amber-glow shadow-[0_0_10px_rgba(240,194,91,0.75)]"
                               aria-hidden="true"
                             />
                             <span>{highlight}</span>
@@ -330,20 +353,20 @@ const heritageSubtitles: Record<string, string> = {
                       </ul>
                     </div>
 
-                    <!-- Actions Footer: Google Maps + Prev / Next Stop Stepping -->
-                    <div class="mt-7 flex flex-col gap-3 border-t border-parchment-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                    <!-- Actions Footer: Shimmering Google Maps CTA + Tactile Prev / Next -->
+                    <div class="mt-7 flex flex-col gap-3 border-t border-white/12 pt-5 sm:flex-row sm:items-center sm:justify-between">
                       <a
                         href={stop.mapsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-yungas-900 px-5 py-2.5 text-sm font-semibold text-parchment-50 transition-colors hover:bg-yungas-800"
+                        class="btn-luxury-shimmer inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-gold to-amber-glow px-5 py-2.5 text-sm font-bold text-yungas-950 transition-transform duration-200 hover:-translate-y-0.5"
                       >
                         <svg
-                          class="h-4 w-4 text-amber-glow"
+                          class="h-4 w-4 text-yungas-950"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          stroke-width="2"
+                          stroke-width="2.2"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
@@ -358,7 +381,7 @@ const heritageSubtitles: Record<string, string> = {
                         <button
                           type="button"
                           data-stop-jump={prevIndex}
-                          class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-parchment-200 bg-parchment-100/80 px-4 py-2 text-xs font-semibold text-yungas-950 transition-colors hover:border-yungas-800/35 hover:bg-parchment-200/70"
+                          class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-semibold text-parchment-100 backdrop-blur-md transition-all duration-200 hover:border-amber-glow/55 hover:bg-white/[0.12] hover:text-white active:scale-95"
                           aria-label={`Ir a la posta anterior (${CITY_TOUR_STOPS[prevIndex].name})`}
                         >
                           <svg
@@ -378,7 +401,7 @@ const heritageSubtitles: Record<string, string> = {
                         <button
                           type="button"
                           data-stop-jump={nextIndex}
-                          class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-amber-gold/50 bg-amber-gold/15 px-4 py-2 text-xs font-semibold text-yungas-950 transition-colors hover:bg-amber-gold hover:text-yungas-950"
+                          class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-amber-glow/50 bg-amber-gold/20 px-4 py-2 text-xs font-semibold text-amber-glow backdrop-blur-md transition-all duration-200 hover:bg-amber-gold hover:text-yungas-950 hover:shadow-[0_0_20px_rgba(240,194,91,0.35)] active:scale-95"
                           aria-label={`Ir a la siguiente posta (${CITY_TOUR_STOPS[nextIndex].name})`}
                         >
                           <span>Siguiente</span>
@@ -408,12 +431,13 @@ const heritageSubtitles: Record<string, string> = {
 
     <!-- Stop 6 Spotlight Sub-Card: El Cedral & Paseo de Artesanos y Productores -->
     <div
-      class="mt-12 overflow-hidden rounded-3xl border border-amber-glow/20 bg-yungas-900 text-parchment-50 shadow-canopy sm:mt-16 reveal"
+      data-tilt-max="1.8"
+      class="card-luxury mt-12 overflow-hidden rounded-3xl border border-amber-glow/25 bg-gradient-to-br from-[#0E2B1C] via-[#091D13] to-[#122618] text-white shadow-[0_24px_70px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:mt-16 reveal"
     >
       <div class="grid grid-cols-1 lg:grid-cols-12">
         <!-- Dual Photography Showcase -->
-        <div class="grid grid-cols-2 gap-2 bg-yungas-950/60 p-3 sm:gap-3 sm:p-4 lg:col-span-5 lg:grid-cols-1">
-          <figure class="relative overflow-hidden rounded-2xl">
+        <div class="grid grid-cols-2 gap-2.5 bg-black/25 p-3 sm:gap-3 sm:p-4 lg:col-span-5 lg:grid-cols-1">
+          <figure class="group/img relative overflow-hidden rounded-2xl border border-white/10">
             <div class="aspect-[4/3] h-full w-full overflow-hidden lg:aspect-[16/10]">
               <img
                 src="/images/oran/el-cedral-arroyo.webp"
@@ -422,19 +446,23 @@ const heritageSubtitles: Record<string, string> = {
                 height="600"
                 loading="lazy"
                 decoding="async"
-                class="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105"
               />
             </div>
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071A11]/75 via-transparent to-transparent"
+              aria-hidden="true"
+            />
             <figcaption class="absolute bottom-2.5 left-2.5">
               <span
-                class="rounded-full bg-yungas-950/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-amber-glow backdrop-blur-md"
+                class="rounded-full border border-amber-glow/35 bg-[#071A11]/80 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-glow backdrop-blur-md"
               >
                 El Cedral · Yungas
               </span>
             </figcaption>
           </figure>
 
-          <figure class="relative overflow-hidden rounded-2xl">
+          <figure class="group/img relative overflow-hidden rounded-2xl border border-white/10">
             <div class="aspect-[4/3] h-full w-full overflow-hidden lg:aspect-[16/10]">
               <img
                 src={ARTISAN_SHOWCASE_IMAGE}
@@ -443,12 +471,16 @@ const heritageSubtitles: Record<string, string> = {
                 height="600"
                 loading="lazy"
                 decoding="async"
-                class="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105"
               />
             </div>
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071A11]/75 via-transparent to-transparent"
+              aria-hidden="true"
+            />
             <figcaption class="absolute bottom-2.5 left-2.5">
               <span
-                class="rounded-full bg-yungas-950/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-parchment-100 backdrop-blur-md"
+                class="rounded-full border border-white/20 bg-[#071A11]/80 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-parchment-50 backdrop-blur-md"
               >
                 Paseo de Artesanos
               </span>
@@ -459,13 +491,14 @@ const heritageSubtitles: Record<string, string> = {
         <!-- Editorial Content & 8 Regional Products -->
         <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7 lg:p-10">
           <div>
-            <p class="font-mono text-xs uppercase tracking-[0.22em] text-amber-glow">
+            <p class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-amber-glow">
+              <span class="h-1.5 w-1.5 rounded-full bg-oran-emerald shadow-[0_0_8px_rgba(0,153,68,0.9)]" aria-hidden="true"></span>
               Posta 06 · Al final de calle Dorrego
             </p>
-            <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-parchment-50 sm:text-3xl">
+            <h3 class="mt-2.5 font-display text-2xl font-extrabold leading-tight text-white sm:text-3xl">
               El Cedral: Naturaleza, Aves y Paseo de Artesanos y Productores
             </h3>
-            <p class="mt-3 text-sm leading-relaxed text-parchment-100/85 sm:text-base">
+            <p class="mt-3 text-sm leading-relaxed text-parchment-100/80 sm:text-base">
               El cierre del recorrido invita a hacer una pausa en plena selva de Yungas con un lunch
               regional, una introducción al avistaje de aves —en el departamento líder del país con
               <strong class="font-semibold text-amber-glow">+479 especies en eBird</strong>— y la
@@ -474,7 +507,7 @@ const heritageSubtitles: Record<string, string> = {
 
             <!-- 8 Verified Regional Products -->
             <div class="mt-6">
-              <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-parchment-200/75">
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-parchment-200/75">
                 Sabores y productos locales del paseo
               </p>
               <ul class="mt-3 flex flex-wrap gap-2">
@@ -482,9 +515,12 @@ const heritageSubtitles: Record<string, string> = {
                   ARTISAN_PRODUCTS.map((product) => (
                     <li
                       title={product.description}
-                      class="inline-flex items-center gap-2 rounded-full border border-amber-glow/25 bg-yungas-950/65 px-3.5 py-1.5 text-xs font-medium text-parchment-50 transition-colors hover:border-amber-glow/60 hover:bg-yungas-800/80 sm:text-sm"
+                      class="inline-flex items-center gap-2 rounded-full border border-amber-glow/25 bg-white/[0.05] px-3.5 py-1.5 text-xs font-medium text-parchment-50 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-glow/75 hover:bg-amber-gold/15 hover:text-white hover:shadow-[0_0_18px_rgba(240,194,91,0.24)] sm:text-sm"
                     >
-                      <span class="h-1.5 w-1.5 rounded-full bg-amber-gold" aria-hidden="true" />
+                      <span
+                        class="h-1.5 w-1.5 rounded-full bg-amber-glow shadow-[0_0_6px_rgba(240,194,91,0.85)]"
+                        aria-hidden="true"
+                      />
                       <span>{product.name}</span>
                     </li>
                   ))
@@ -493,15 +529,15 @@ const heritageSubtitles: Record<string, string> = {
             </div>
           </div>
 
-          <div class="mt-7 flex flex-wrap items-center gap-4 border-t border-parchment-50/15 pt-6">
+          <div class="mt-7 flex flex-wrap items-center gap-4 border-t border-white/12 pt-6">
             <a
               href="#aves"
               data-switch-tab="aves"
-              class="group inline-flex min-h-11 items-center gap-2.5 rounded-full bg-amber-gold px-6 py-3 text-sm font-semibold text-yungas-950 transition-colors hover:bg-amber-glow"
+              class="btn-luxury-shimmer group/cta inline-flex min-h-11 items-center gap-2.5 rounded-full bg-gradient-to-r from-amber-gold to-amber-glow px-6 py-3 text-sm font-bold text-yungas-950 transition-transform duration-200 hover:-translate-y-0.5"
             >
               <span>Explorar Paraíso de las Aves</span>
               <svg
-                class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                class="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-1"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -514,7 +550,7 @@ const heritageSubtitles: Record<string, string> = {
                 <path d="m12 5 7 7-7 7" />
               </svg>
             </a>
-            <span class="font-mono text-xs text-parchment-200/80">
+            <span class="font-mono text-xs font-medium text-parchment-200/80">
               479 especies · 7 AICAS en Orán
             </span>
           </div>
@@ -525,42 +561,88 @@ const heritageSubtitles: Record<string, string> = {
 </section>
 
 <style>
+  .city-tour-grid {
+    background-image:
+      linear-gradient(to right, rgba(240, 194, 91, 0.32) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(240, 194, 91, 0.32) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
   .city-tour-tab {
-    background-color: rgba(251, 248, 242, 0.85);
-    border-color: var(--color-parchment-200);
-    color: var(--color-ink-900);
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: rgba(251, 248, 242, 0.86);
   }
 
   .city-tour-tab:hover {
-    border-color: rgba(31, 87, 58, 0.35);
-    background-color: var(--color-parchment-50);
+    border-color: rgba(240, 194, 91, 0.5);
+    background-color: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
   }
 
   .city-tour-tab .city-tour-tab-num {
-    background-color: var(--color-parchment-100);
-    color: var(--color-yungas-800);
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--color-amber-glow);
   }
 
   .city-tour-tab .city-tour-tab-meta {
-    color: var(--color-ink-600);
+    color: rgba(230, 218, 196, 0.62);
+  }
+
+  .city-tour-tab .city-tour-tab-arrow {
+    color: rgba(251, 248, 242, 0.45);
   }
 
   .city-tour-tab[data-active='true'] {
-    background-color: var(--color-yungas-900);
-    border-color: rgba(240, 194, 91, 0.45);
-    color: var(--color-parchment-50);
+    background: linear-gradient(
+      90deg,
+      rgba(214, 154, 45, 0.25) 0%,
+      rgba(240, 194, 91, 0.15) 55%,
+      rgba(0, 153, 68, 0.2) 100%
+    );
+    border-color: rgba(240, 194, 91, 0.7);
+    color: #ffffff;
     box-shadow:
-      0 2px 6px rgba(7, 25, 17, 0.16),
-      0 12px 28px -8px rgba(7, 25, 17, 0.3);
+      0 0 25px rgba(240, 194, 91, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
   }
 
   .city-tour-tab[data-active='true'] .city-tour-tab-num {
-    background-color: var(--color-amber-gold);
+    background: linear-gradient(135deg, var(--color-amber-gold), var(--color-amber-glow));
+    border-color: transparent;
     color: var(--color-yungas-950);
+    box-shadow: 0 0 14px rgba(240, 194, 91, 0.45);
   }
 
   .city-tour-tab[data-active='true'] .city-tour-tab-meta {
     color: var(--color-amber-glow);
+  }
+
+  .city-tour-tab[data-active='true'] .city-tour-tab-arrow {
+    color: var(--color-amber-glow);
+    opacity: 1;
+  }
+
+  @keyframes stopPanelReveal {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0) scale(0.985);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  .stop-panel-animate {
+    animation: stopPanelReveal 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stop-panel-animate {
+      animation: none !important;
+    }
   }
 </style>
 
@@ -591,7 +673,13 @@ const heritageSubtitles: Record<string, string> = {
       });
 
       panels.forEach((panel, idx) => {
-        panel.hidden = idx !== safeIndex;
+        const isActive = idx === safeIndex;
+        panel.hidden = !isActive;
+        panel.classList.remove('stop-panel-animate');
+        if (isActive) {
+          void panel.offsetWidth;
+          panel.classList.add('stop-panel-animate');
+        }
       });
     };
 
