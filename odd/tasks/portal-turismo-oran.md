@@ -53,6 +53,18 @@ The current `oran.gob.ar/turismo/` page is a generic WordPress/Elementor directo
   - **Applicable Checks**: `npm run build`, `npm test`, `npx astro check`, and visual spot-check of extracted bird thumbnails.
   - **Evidence**: Commit `1744021` on `feat/portal-turismo-oran`. `python scripts/extract-pdf-birds.py` -> 24 WebP images (3.17–18.58 KB, visually spot-checked 4 species); `npm run build` -> 1.17s; `npm test` -> 17/17 passed; `npx astro check` -> 0 errors, 0 warnings.
 
+- [x] **T6 — Luxury Editorial Overhaul: Tight-Cropped Branding, Official "Orán" Wordmark Hero, Choreographed Motion & 3D Social Contact Hub**
+  - **Route**: `delegated` (multi-file visual/animation/asset upgrade across scripts, styles, layout, header, hero, identity, birdwatching, and contact footer; Writer trigger).
+  - **Scope**:
+    1. Trim transparent dead padding from `logo-gerencia-turismo.webp` in `scripts/optimize-assets.mjs` and extract a crisp transparent white-and-gold `oran-wordmark.webp` ("Orán" lettering from `LOGO MUNICIAPAL.PNG`) for the Hero display headline.
+    2. Upgrade `src/components/Header.astro` so the tight-cropped Gerencia de Turismo logo is prominent, sharp, and immediately legible on desktop and mobile.
+    3. Upgrade `src/components/HeroSection.astro`: emphasize `"DESCUBRÍ"` in luminous high-contrast editorial typography paired directly with the extracted official `"Orán"` wordmark image, choreographed masked entrance animations, layered scroll parallax, warm ambient sunlight glow, and bespoke luxury framing.
+    4. Upgrade `src/styles/global.css`, `src/layouts/BaseLayout.astro`, `IdentitySection.astro`, `BirdwatchingSection.astro`, and `EventsSection.astro` with luxury motion craft: golden scroll-progress indicator, smooth scroll-linked parallax on editorial photos, animated number counters (`1794`, `479`, `520`, `7`), animated bird family progress bars on scroll, subtle 3D tilt + specular spotlight sheen on feature cards, and an editorial destination ticker ribbon between major sections (all respecting `prefers-reduced-motion: reduce`).
+    5. Completely redesign `src/components/ContactFooter.astro`: remove the Canva-flyer look and remove the redundant standalone municipal logo (keeping only the prominent tight-cropped Gerencia de Turismo logo), replacing flat social links with rich, glossy, colorful 3D tactile social badges (Instagram, Facebook, TikTok, WhatsApp) and an ultra-refined architectural dark-emerald layout.
+    6. Rebuild `dist/` and verify all tests + live preview.
+  - **Applicable Checks**: `npm run build`, `npm test`, `npx astro check`, visual spot-check of `logo-gerencia-turismo.webp` and `oran-wordmark.webp`.
+  - **Evidence**: Commit `bc50cfe` on `feat/portal-turismo-oran`. `npm run optimize:assets` -> `logo-gerencia-turismo.webp` (900x294) + `oran-wordmark.webp` (533x189, zero green halo, visually verified); `npm run build` -> 1.62s; `npm test` -> 17/17 passed; `npx astro check` -> 0 errors, 0 warnings.
+
 ## Progress & Verification Log
 
 - All 4 ODD tasks (T1–T4) completed on branch `feat/portal-turismo-oran` (`9b5cf1a`, `6d4effc`, `6402f6e`, `bb46ff3`).
