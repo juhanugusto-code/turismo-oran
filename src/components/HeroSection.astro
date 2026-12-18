@@ -1,5 +1,21 @@
 ---
-import { CITY_QUOTE, HERO_HIGHLIGHTS, HERO_MEDIA } from '@/data/site';
+import { HERO_MEDIA } from '@/data/site';
+
+const HERO_QUICK_PILLS: Array<{
+  label: string;
+  href: string;
+  tab: string;
+  theme?: string;
+}> = [
+  { label: 'City Tour', href: '#city-tour', tab: 'city-tour' },
+  { label: 'Paraíso de las Aves', href: '#aves', tab: 'aves' },
+  { label: 'Viví la Noche', href: '#explorar', tab: 'explorar', theme: 'noche' },
+  { label: 'Gastronomía', href: '#explorar', tab: 'explorar', theme: 'gastronomia' },
+  { label: 'Hospedajes', href: '#explorar', tab: 'explorar', theme: 'alojamientos' },
+  { label: 'Aventura', href: '#explorar', tab: 'explorar', theme: 'aventura' },
+  { label: 'Eventos', href: '#eventos', tab: 'eventos' },
+  { label: 'Contacto', href: '#contacto', tab: 'contacto' },
+];
 
 const MARQUEE_ITEMS = [
   'RESERVA DE BIÓSFERA DE LAS YUNGAS',
@@ -9,23 +25,13 @@ const MARQUEE_ITEMS = [
   '7 AICAS',
   'SAN RAMÓN DE LA NUEVA ORÁN',
 ];
-
-const parseMetricCounter = (value: string) => {
-  const match = value.match(/^([^0-9]*)([0-9]+)(.*)$/);
-  if (!match) return null;
-  return {
-    prefix: match[1],
-    number: parseInt(match[2], 10),
-    suffix: match[3],
-  };
-};
 ---
 
 <section
   id="inicio"
-  class="relative flex min-h-[94svh] flex-col justify-between overflow-hidden bg-[#07150E] text-parchment-50"
+  class="relative flex min-h-[88svh] flex-col justify-between overflow-hidden bg-[#07150E] text-white sm:min-h-[92svh]"
 >
-  <!-- Full-Brightness Official Destination Collage Showcase (No Heavy Dark Overlay) -->
+  <!-- Full-Brightness Official Destination Collage Showcase (100% Unobstructed, No Card Box) -->
   <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
     <img
       src={HERO_MEDIA.primary}
@@ -35,160 +41,67 @@ const parseMetricCounter = (value: string) => {
       loading="eager"
       decoding="async"
       fetchpriority="high"
-      class="hero-ken-burns h-full w-full object-cover object-center brightness-[0.95] saturate-[1.06]"
+      class="hero-ken-burns h-full w-full object-cover object-center brightness-[0.97] saturate-[1.06]"
     />
-    <!-- Light top edge gradient ONLY (top ~18%) for crisp navbar legibility -->
+    <!-- Light top edge gradient ONLY for crisp navbar legibility -->
     <div
-      class="absolute inset-x-0 top-0 h-[22%] bg-gradient-to-b from-black/60 via-black/20 to-transparent"
+      class="absolute inset-x-0 top-0 h-[20%] bg-gradient-to-b from-black/60 via-black/20 to-transparent"
     >
     </div>
-    <!-- Subtle bottom anchor gradient for the metric bar -->
+    <!-- Subtle bottom atmospheric fade so floating title & pill dock pop cleanly -->
     <div
-      class="absolute inset-x-0 bottom-0 h-[26%] bg-gradient-to-t from-[#07150E]/85 via-[#07150E]/25 to-transparent"
+      class="absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-black/80 via-black/30 to-transparent"
     >
     </div>
   </div>
 
-  <!-- Main Compact Frosted Glass Showcase Card (Lower-Left so Full Collage Shines) -->
+  <!-- Centered Floating Display Lockup + Floating Pill Bar (Zero Card Box) -->
   <div
-    class="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pt-36 pb-6 sm:px-6 sm:pt-44 sm:pb-8 lg:px-8 lg:pt-48 lg:pb-8"
+    class="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-end px-4 pt-36 pb-8 text-center sm:px-6 sm:pb-12 lg:px-8"
   >
-    <div
-      class="hero-enter-1 w-full max-w-xl rounded-3xl border border-white/15 bg-[#07150E]/68 p-6 backdrop-blur-md shadow-2xl sm:p-7 lg:max-w-[36rem] lg:p-8"
+    <!-- Floating Cinema Title: DESCUBRÍ + Official Orán Wordmark -->
+    <h1
+      class="hero-enter-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-5"
     >
-      <!-- Live Biosphere Pill Badge -->
-      <div
-        class="inline-flex max-w-full items-center gap-2 rounded-full border border-amber-glow/30 bg-black/35 px-3 py-1 backdrop-blur-sm"
+      <span
+        class="hero-floating-title font-display text-5xl font-black uppercase leading-none tracking-[-0.02em] text-white sm:text-7xl lg:text-[5.5rem]"
       >
-        <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-          <span
-            class="hero-pulse-dot absolute inline-flex h-full w-full rounded-full bg-oran-emerald opacity-75"
-          ></span>
-          <span class="relative inline-flex h-2 w-2 rounded-full bg-oran-emerald"></span>
-        </span>
-        <span
-          class="truncate font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-parchment-100 sm:text-[11px]"
-        >
-          Reserva de Biósfera de las Yungas · Salta
-        </span>
-      </div>
+        DESCUBRÍ
+      </span>
+      <img
+        src="/images/oran/oran-wordmark.webp"
+        alt="Orán"
+        width="533"
+        height="189"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+        class="hero-floating-wordmark h-[3.1rem] w-auto object-contain sm:h-[4.6rem] lg:h-[5.4rem]"
+      />
+    </h1>
 
-      <!-- Bold Modern Lockup: DESCUBRÍ + Official Orán Wordmark -->
-      <h1 class="hero-enter-2 mt-4 flex flex-col items-start gap-2">
-        <span
-          class="hero-display-kicker bg-gradient-to-r from-white via-amber-glow to-amber-gold bg-clip-text font-display text-2xl font-black uppercase tracking-[0.2em] text-transparent sm:text-4xl leading-none"
-        >
-          DESCUBRÍ
-        </span>
-        <span class="relative inline-flex items-center">
-          <img
-            src="/images/oran/oran-wordmark.webp"
-            alt="Orán"
-            width="533"
-            height="189"
-            loading="eager"
-            decoding="async"
-            fetchpriority="high"
-            class="h-14 w-auto object-contain drop-shadow-[0_8px_28px_rgba(240,194,91,0.35)] sm:h-20"
-          />
-        </span>
-      </h1>
-
-      <!-- Short Concise Lead -->
-      <p class="hero-enter-3 mt-3 text-sm font-medium leading-relaxed text-parchment-100/95 sm:text-base">
-        “{CITY_QUOTE}”
-        <span class="mt-1 block text-xs font-normal text-parchment-200/85 sm:text-sm">
-          Selva de Yungas, patrimonio colonial de 1794 y capital nacional de las aves.
-        </span>
-      </p>
-
-      <!-- Primary & Secondary Tab-Switching CTAs -->
-      <div class="hero-enter-4 mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-        <a
-          href="#city-tour"
-          data-switch-tab="city-tour"
-          class="btn-luxury-shimmer group inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-gold via-amber-glow to-amber-gold px-6 py-2.5 text-sm font-bold text-yungas-950 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-amber-glow"
-        >
-          <span class="relative z-10">Recorrer el City Tour</span>
-          <svg
-            class="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.4"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" />
-          </svg>
-        </a>
-
-        <a
-          href="#aves"
-          data-switch-tab="aves"
-          class="group inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-parchment-50 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-glow/70 hover:bg-white/15 hover:text-amber-glow"
-        >
-          <svg
-            class="h-4 w-4 shrink-0 text-amber-glow"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M16 7h.01" />
-            <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" />
-            <path d="m20 7 2 .5-2 .5" />
-          </svg>
-          <span>Paraíso de las Aves · #1</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bottom Architectural 4-Metric Frosted Glass Bar -->
-  <div class="hero-enter-5 relative z-10 mx-auto w-full max-w-7xl px-4 pb-5 sm:px-6 sm:pb-6 lg:px-8">
-    <div
-      class="rounded-2xl border border-white/15 bg-[#07150E]/78 backdrop-blur-xl shadow-canopy"
+    <!-- Sleek Floating Dark-Glass Quick Navigation Pill Bar -->
+    <nav
+      aria-label="Accesos rápidos de Turismo Orán"
+      class="hero-enter-2 mt-6 w-full max-w-4xl sm:mt-7"
     >
-      <dl
-        class="grid grid-cols-2 divide-white/10 md:grid-cols-4 md:divide-x"
+      <div
+        class="mx-auto inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/15 bg-black/72 px-2.5 py-2 backdrop-blur-xl shadow-[0_14px_40px_rgba(0,0,0,0.55)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-3"
       >
         {
-          HERO_HIGHLIGHTS.map((item, idx) => {
-            const parsed = parseMetricCounter(item.value);
-            return (
-              <div
-                class:list={[
-                  'px-4 py-3.5 sm:px-5 sm:py-4',
-                  idx >= 2 && 'border-t border-white/10 md:border-t-0',
-                  idx % 2 === 1 && 'border-l border-white/10 md:border-l-0',
-                ]}
-              >
-                <dt
-                  class="font-display text-2xl font-extrabold tracking-tight text-amber-glow tabular-nums-editorial sm:text-3xl"
-                  data-count-to={parsed ? String(parsed.number) : undefined}
-                  data-count-prefix={parsed?.prefix || undefined}
-                  data-count-suffix={parsed?.suffix || undefined}
-                >
-                  {item.value}
-                </dt>
-                <dd class="mt-0.5 text-xs font-semibold text-parchment-50 sm:text-sm">
-                  {item.label}
-                </dd>
-                <p class="mt-0.5 hidden text-xs leading-snug text-parchment-200/75 sm:block">
-                  {item.detail}
-                </p>
-              </div>
-            );
-          })
+          HERO_QUICK_PILLS.map((pill) => (
+            <a
+              href={pill.href}
+              data-switch-tab={pill.tab !== 'contacto' ? pill.tab : undefined}
+              data-hero-theme={pill.theme}
+              class="shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold tracking-wide text-white/90 transition-all duration-200 hover:bg-white/15 hover:text-amber-glow sm:px-4 sm:text-[13px]"
+            >
+              {pill.label}
+            </a>
+          ))
         }
-      </dl>
-    </div>
+      </div>
+    </nav>
   </div>
 
   <!-- Destination Editorial Marquee Ribbon -->
@@ -224,47 +137,56 @@ const parseMetricCounter = (value: string) => {
   </div>
 </section>
 
+<script>
+  const themePills = document.querySelectorAll<HTMLAnchorElement>('[data-hero-theme]');
+  themePills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const targetTheme = pill.dataset.heroTheme;
+      if (!targetTheme) return;
+      requestAnimationFrame(() => {
+        const themeBtn = document.querySelector<HTMLButtonElement>(
+          `[data-dir-filter="${targetTheme}"]`,
+        );
+        themeBtn?.click();
+      });
+    });
+  });
+</script>
+
 <style>
   @keyframes heroKenBurns {
     0% {
       transform: scale(1.01) translate3d(0, 0, 0);
     }
     50% {
-      transform: scale(1.055) translate3d(-0.8%, -0.5%, 0);
+      transform: scale(1.045) translate3d(-0.6%, -0.4%, 0);
     }
     100% {
       transform: scale(1.01) translate3d(0, 0, 0);
     }
   }
 
-  @keyframes heroPulseDot {
-    0%,
-    100% {
-      transform: scale(1);
-      opacity: 0.75;
-    }
-    70% {
-      transform: scale(2.1);
-      opacity: 0;
-    }
-  }
-
   .hero-ken-burns {
-    animation: heroKenBurns 28s ease-in-out infinite;
+    animation: heroKenBurns 30s ease-in-out infinite;
     will-change: transform;
   }
 
-  .hero-pulse-dot {
-    animation: heroPulseDot 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  .hero-floating-title {
+    text-shadow:
+      0 4px 14px rgba(0, 0, 0, 0.78),
+      0 14px 36px rgba(0, 0, 0, 0.65),
+      0 2px 2px rgba(0, 0, 0, 0.85);
   }
 
-  .hero-display-kicker {
-    filter: drop-shadow(0 4px 18px rgba(240, 194, 91, 0.28));
+  .hero-floating-wordmark {
+    filter:
+      drop-shadow(0 4px 12px rgba(0, 0, 0, 0.82))
+      drop-shadow(0 14px 32px rgba(0, 0, 0, 0.62))
+      drop-shadow(0 0 24px rgba(240, 194, 91, 0.28));
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-ken-burns,
-    .hero-pulse-dot {
+    .hero-ken-burns {
       animation: none !important;
       transform: none !important;
       will-change: auto;
