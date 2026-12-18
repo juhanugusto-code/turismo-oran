@@ -1,0 +1,632 @@
+---
+import {
+  ARTISAN_PRODUCTS,
+  ARTISAN_SHOWCASE_IMAGE,
+  CITY_TOUR_META,
+  CITY_TOUR_STOPS,
+} from '@/data/cityTour';
+
+const heritageSubtitles: Record<string, string> = {
+  monument: 'Memoria Fundacional · 31 de Agosto',
+  cabildo: 'Jura de la Independencia · 15 de Agosto',
+  culture: 'Cine 3D, Anfiteatro y Punto Digital',
+};
+---
+
+<section
+  id="city-tour"
+  class="relative border-y border-parchment-200/85 bg-parchment-100 py-20 text-ink-900 sm:py-28"
+  aria-labelledby="city-tour-titulo"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="max-w-3xl reveal">
+      <p class="font-mono text-xs font-medium uppercase tracking-[0.22em] text-yungas-700">
+        Circuito oficial · {CITY_TOUR_META.credit}
+      </p>
+      <h2
+        id="city-tour-titulo"
+        class="mt-3 font-serif text-3xl font-semibold leading-[1.08] text-yungas-950 sm:text-5xl"
+      >
+        {CITY_TOUR_META.title}
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-600 sm:text-lg">
+        {CITY_TOUR_META.summary}
+      </p>
+
+      <!-- Quick Meta Badges -->
+      <div class="mt-6 flex flex-wrap gap-2.5">
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-yungas-800/15 bg-parchment-50 px-3.5 py-1.5 font-mono text-xs font-medium text-yungas-900"
+        >
+          <span class="h-1.5 w-1.5 rounded-full bg-amber-gold" aria-hidden="true"></span>
+          6 Postas Históricas
+        </span>
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-yungas-800/15 bg-parchment-50 px-3.5 py-1.5 font-mono text-xs font-medium text-yungas-900"
+        >
+          <span class="h-1.5 w-1.5 rounded-full bg-oran-emerald" aria-hidden="true"></span>
+          Recorrido Guiado
+        </span>
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-yungas-800/15 bg-parchment-50 px-3.5 py-1.5 font-mono text-xs font-medium text-yungas-900"
+        >
+          <span class="h-1.5 w-1.5 rounded-full bg-lapacho-500" aria-hidden="true"></span>
+          Historia · Cultura · Naturaleza
+        </span>
+      </div>
+    </div>
+
+    <!-- Interactive 6-Stop Explorer -->
+    <div
+      class="mt-10 grid grid-cols-1 items-stretch gap-6 lg:mt-12 lg:grid-cols-12 lg:gap-8"
+      data-city-tour-explorer
+    >
+      <!-- Accessible Tablist: Horizontal Snap Pills on Mobile, 6-Step Vertical Rail on Desktop -->
+      <div
+        role="tablist"
+        aria-label="Postas del City Tour Orán"
+        class="flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-2 lg:col-span-4 lg:flex-col lg:overflow-visible lg:pb-0"
+      >
+        {
+          CITY_TOUR_STOPS.map((stop, idx) => {
+            const num = String(stop.order).padStart(2, '0');
+            const isFirst = idx === 0;
+
+            return (
+              <button
+                type="button"
+                role="tab"
+                id={`stop-tab-${stop.slug}`}
+                aria-controls={`stop-panel-${stop.slug}`}
+                aria-selected={isFirst ? 'true' : 'false'}
+                tabindex={isFirst ? 0 : -1}
+                data-stop-tab
+                data-stop-index={idx}
+                data-active={isFirst ? 'true' : 'false'}
+                class="city-tour-tab group flex min-h-11 shrink-0 snap-start items-center gap-3.5 rounded-2xl border px-4 py-3 text-left transition-all duration-200 lg:w-full lg:px-5 lg:py-4"
+              >
+                <span class="city-tour-tab-num flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-xs font-semibold tabular-nums-editorial transition-colors">
+                  {num}
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate font-serif text-sm font-semibold sm:text-base">
+                    <span class="lg:hidden">{stop.shortName}</span>
+                    <span class="hidden lg:inline">{stop.name}</span>
+                  </span>
+                  <span class="city-tour-tab-meta mt-0.5 hidden truncate font-mono text-[11px] uppercase tracking-wider lg:block">
+                    {stop.yearTag}
+                  </span>
+                </span>
+                <svg
+                  class="hidden h-4 w-4 shrink-0 opacity-50 transition-transform duration-200 group-hover:translate-x-0.5 lg:block"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            );
+          })
+        }
+      </div>
+
+      <!-- Active Stop Detail Panel Container -->
+      <div class="lg:col-span-8">
+        {
+          CITY_TOUR_STOPS.map((stop, idx) => {
+            const num = String(stop.order).padStart(2, '0');
+            const isFirst = idx === 0;
+            const prevIndex = (idx - 1 + CITY_TOUR_STOPS.length) % CITY_TOUR_STOPS.length;
+            const nextIndex = (idx + 1) % CITY_TOUR_STOPS.length;
+            const plateSubtitle =
+              (stop.iconType ? heritageSubtitles[stop.iconType] : undefined) ?? stop.subtitle;
+
+            return (
+              <article
+                role="tabpanel"
+                id={`stop-panel-${stop.slug}`}
+                aria-labelledby={`stop-tab-${stop.slug}`}
+                data-stop-panel
+                data-stop-index={idx}
+                hidden={!isFirst}
+                class="h-full overflow-hidden rounded-3xl border border-parchment-200/90 bg-parchment-50 shadow-editorial"
+              >
+                <div class="grid h-full grid-cols-1 md:grid-cols-12">
+                  <!-- Visual Panel -->
+                  <div class="relative min-h-[270px] overflow-hidden bg-yungas-950 md:col-span-5 md:min-h-[440px]">
+                    {stop.hasLandmarkPhoto ? (
+                      <>
+                        <img
+                          src={stop.image}
+                          alt={stop.imageAlt}
+                          width="800"
+                          height="1000"
+                          loading="lazy"
+                          decoding="async"
+                          class="h-full w-full object-cover"
+                        />
+                        <div
+                          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-yungas-950/85 via-yungas-950/20 to-yungas-950/35"
+                          aria-hidden="true"
+                        />
+                        <div class="absolute top-4 left-4 flex items-center gap-2">
+                          <span class="rounded-full border border-parchment-50/25 bg-yungas-950/80 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-glow backdrop-blur-md tabular-nums-editorial">
+                            Posta {num}
+                          </span>
+                          <span class="rounded-full border border-parchment-50/20 bg-yungas-900/75 px-3 py-1 font-mono text-[11px] text-parchment-50 backdrop-blur-md">
+                            {stop.yearTag}
+                          </span>
+                        </div>
+                        <div class="absolute inset-x-4 bottom-4">
+                          <p class="inline-flex items-center gap-1.5 rounded-xl bg-yungas-950/75 px-3 py-2 text-xs text-parchment-100 backdrop-blur-md">
+                            <svg
+                              class="h-3.5 w-3.5 shrink-0 text-amber-glow"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                              <circle cx="12" cy="10" r="3" />
+                            </svg>
+                            <span>{stop.locationNote}</span>
+                          </p>
+                        </div>
+                      </>
+                    ) : (
+                      /* Architectural Heritage Plate for stops without dedicated exterior photo */
+                      <div class="relative flex h-full min-h-[270px] flex-col justify-between p-6 text-parchment-50 md:min-h-[440px]">
+                        <img
+                          src={stop.image}
+                          alt={stop.imageAlt}
+                          width="800"
+                          height="1000"
+                          loading="lazy"
+                          decoding="async"
+                          class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 saturate-50"
+                        />
+                        <div
+                          class="pointer-events-none absolute inset-0 bg-gradient-to-br from-yungas-950/95 via-yungas-900/90 to-yungas-950/95"
+                          aria-hidden="true"
+                        />
+                        <!-- Museum-grade inner gold hairline frame -->
+                        <div
+                          class="pointer-events-none absolute inset-3 rounded-2xl border border-amber-glow/25"
+                          aria-hidden="true"
+                        />
+
+                        <div class="relative z-10 flex items-center justify-between gap-2">
+                          <span class="rounded-full border border-amber-glow/35 bg-yungas-950/80 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-glow tabular-nums-editorial">
+                            Posta {num}
+                          </span>
+                          <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-parchment-200/75">
+                            Placa Patrimonial
+                          </span>
+                        </div>
+
+                        <!-- Center Architectural Crest & Historical Plaque -->
+                        <div class="relative z-10 my-6 flex flex-col items-center text-center">
+                          <div class="flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-glow/35 bg-yungas-950/75 text-amber-glow shadow-canopy">
+                            {stop.iconType === 'monument' && (
+                              <svg
+                                class="h-8 w-8"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <path d="M12 3l3 4H9l3-4z" />
+                                <path d="M9 7h6l1 10H8L9 7z" />
+                                <path d="M5 20h14" />
+                                <path d="M7 17h10v3H7z" />
+                              </svg>
+                            )}
+                            {stop.iconType === 'cabildo' && (
+                              <svg
+                                class="h-8 w-8"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <path d="M3 10h18" />
+                                <path d="M5 10V7l7-4 7 4v3" />
+                                <path d="M4 20h16" />
+                                <path d="M6 20v-7a2 2 0 0 1 4 0v7" />
+                                <path d="M14 20v-7a2 2 0 0 1 4 0v7" />
+                                <path d="M10 14h4" />
+                              </svg>
+                            )}
+                            {stop.iconType === 'culture' && (
+                              <svg
+                                class="h-8 w-8"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <rect x="2" y="4" width="20" height="16" rx="2" />
+                                <path d="M7 4v16" />
+                                <path d="M17 4v16" />
+                                <path d="M2 8h5" />
+                                <path d="M2 16h5" />
+                                <path d="M17 8h5" />
+                                <path d="M17 16h5" />
+                                <polygon points="10 9 15 12 10 15 10 9" />
+                              </svg>
+                            )}
+                          </div>
+
+                          <p class="mt-5 font-mono text-2xl font-semibold tracking-tight text-amber-glow tabular-nums-editorial sm:text-3xl">
+                            {stop.yearTag}
+                          </p>
+                          <p class="mt-2 font-serif text-lg font-semibold leading-snug text-parchment-50">
+                            {plateSubtitle}
+                          </p>
+                          <div class="divider-gold mx-auto mt-4 w-24" aria-hidden="true" />
+                        </div>
+
+                        <div class="relative z-10 text-center">
+                          <p class="text-xs text-parchment-200/80">
+                            {stop.locationNote}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <!-- Content Panel -->
+                  <div class="flex flex-col justify-between p-6 sm:p-8 md:col-span-7">
+                    <div>
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-yungas-700 tabular-nums-editorial">
+                          Posta {num} de 0{CITY_TOUR_STOPS.length}
+                        </span>
+                        <span class="rounded-full bg-parchment-100 px-3 py-1 font-mono text-xs font-medium text-yungas-900">
+                          {stop.yearTag}
+                        </span>
+                      </div>
+
+                      <h3 class="mt-3 font-serif text-2xl font-semibold leading-tight text-yungas-950 sm:text-3xl">
+                        {stop.name}
+                      </h3>
+                      <p class="mt-1.5 text-sm font-semibold text-amber-gold">
+                        {stop.subtitle}
+                      </p>
+
+                      <p class="mt-4 text-sm leading-relaxed text-ink-600 sm:text-base">
+                        {stop.description}
+                      </p>
+
+                      <!-- Highlights -->
+                      <ul class="mt-5 space-y-2.5">
+                        {stop.highlights.map((highlight) => (
+                          <li class="flex items-start gap-2.5 text-sm text-ink-900">
+                            <span
+                              class="mt-1.5 h-2 w-2 shrink-0 rotate-45 rounded-[2px] bg-amber-gold"
+                              aria-hidden="true"
+                            />
+                            <span>{highlight}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <!-- Actions Footer: Google Maps + Prev / Next Stop Stepping -->
+                    <div class="mt-7 flex flex-col gap-3 border-t border-parchment-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                      <a
+                        href={stop.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-yungas-900 px-5 py-2.5 text-sm font-semibold text-parchment-50 transition-colors hover:bg-yungas-800"
+                      >
+                        <svg
+                          class="h-4 w-4 text-amber-glow"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                          <circle cx="12" cy="10" r="3" />
+                        </svg>
+                        <span>Ver ubicación en Google Maps</span>
+                      </a>
+
+                      <div class="flex items-center justify-end gap-2">
+                        <button
+                          type="button"
+                          data-stop-jump={prevIndex}
+                          class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-parchment-200 bg-parchment-100/80 px-4 py-2 text-xs font-semibold text-yungas-950 transition-colors hover:border-yungas-800/35 hover:bg-parchment-200/70"
+                          aria-label={`Ir a la posta anterior (${CITY_TOUR_STOPS[prevIndex].name})`}
+                        >
+                          <svg
+                            class="h-3.5 w-3.5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m15 18-6-6 6-6" />
+                          </svg>
+                          <span>Anterior</span>
+                        </button>
+                        <button
+                          type="button"
+                          data-stop-jump={nextIndex}
+                          class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-amber-gold/50 bg-amber-gold/15 px-4 py-2 text-xs font-semibold text-yungas-950 transition-colors hover:bg-amber-gold hover:text-yungas-950"
+                          aria-label={`Ir a la siguiente posta (${CITY_TOUR_STOPS[nextIndex].name})`}
+                        >
+                          <span>Siguiente</span>
+                          <svg
+                            class="h-3.5 w-3.5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <!-- Stop 6 Spotlight Sub-Card: El Cedral & Paseo de Artesanos y Productores -->
+    <div
+      class="mt-12 overflow-hidden rounded-3xl border border-amber-glow/20 bg-yungas-900 text-parchment-50 shadow-canopy sm:mt-16 reveal"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Dual Photography Showcase -->
+        <div class="grid grid-cols-2 gap-2 bg-yungas-950/60 p-3 sm:gap-3 sm:p-4 lg:col-span-5 lg:grid-cols-1">
+          <figure class="relative overflow-hidden rounded-2xl">
+            <div class="aspect-[4/3] h-full w-full overflow-hidden lg:aspect-[16/10]">
+              <img
+                src="/images/oran/el-cedral-arroyo.webp"
+                alt="Arroyo de montaña y selva de Yungas en El Cedral, Orán"
+                width="900"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </div>
+            <figcaption class="absolute bottom-2.5 left-2.5">
+              <span
+                class="rounded-full bg-yungas-950/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-amber-glow backdrop-blur-md"
+              >
+                El Cedral · Yungas
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="relative overflow-hidden rounded-2xl">
+            <div class="aspect-[4/3] h-full w-full overflow-hidden lg:aspect-[16/10]">
+              <img
+                src={ARTISAN_SHOWCASE_IMAGE}
+                alt="Artesanías regionales en madera y producción local del Paseo de Artesanos de Orán"
+                width="900"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </div>
+            <figcaption class="absolute bottom-2.5 left-2.5">
+              <span
+                class="rounded-full bg-yungas-950/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-parchment-100 backdrop-blur-md"
+              >
+                Paseo de Artesanos
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Editorial Content & 8 Regional Products -->
+        <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7 lg:p-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.22em] text-amber-glow">
+              Posta 06 · Al final de calle Dorrego
+            </p>
+            <h3 class="mt-2 font-serif text-2xl font-semibold leading-tight text-parchment-50 sm:text-3xl">
+              El Cedral: Naturaleza, Aves y Paseo de Artesanos y Productores
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-parchment-100/85 sm:text-base">
+              El cierre del recorrido invita a hacer una pausa en plena selva de Yungas con un lunch
+              regional, una introducción al avistaje de aves —en el departamento líder del país con
+              <strong class="font-semibold text-amber-glow">+479 especies en eBird</strong>— y la
+              calidez de nuestros artesanos y productores locales.
+            </p>
+
+            <!-- 8 Verified Regional Products -->
+            <div class="mt-6">
+              <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-parchment-200/75">
+                Sabores y productos locales del paseo
+              </p>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                {
+                  ARTISAN_PRODUCTS.map((product) => (
+                    <li
+                      title={product.description}
+                      class="inline-flex items-center gap-2 rounded-full border border-amber-glow/25 bg-yungas-950/65 px-3.5 py-1.5 text-xs font-medium text-parchment-50 transition-colors hover:border-amber-glow/60 hover:bg-yungas-800/80 sm:text-sm"
+                    >
+                      <span class="h-1.5 w-1.5 rounded-full bg-amber-gold" aria-hidden="true" />
+                      <span>{product.name}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-7 flex flex-wrap items-center gap-4 border-t border-parchment-50/15 pt-6">
+            <a
+              href="#aves"
+              class="group inline-flex min-h-11 items-center gap-2.5 rounded-full bg-amber-gold px-6 py-3 text-sm font-semibold text-yungas-950 transition-colors hover:bg-amber-glow"
+            >
+              <span>Explorar Paraíso de las Aves</span>
+              <svg
+                class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <span class="font-mono text-xs text-parchment-200/80">
+              479 especies · 7 AICAS en Orán
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .city-tour-tab {
+    background-color: rgba(251, 248, 242, 0.85);
+    border-color: var(--color-parchment-200);
+    color: var(--color-ink-900);
+  }
+
+  .city-tour-tab:hover {
+    border-color: rgba(31, 87, 58, 0.35);
+    background-color: var(--color-parchment-50);
+  }
+
+  .city-tour-tab .city-tour-tab-num {
+    background-color: var(--color-parchment-100);
+    color: var(--color-yungas-800);
+  }
+
+  .city-tour-tab .city-tour-tab-meta {
+    color: var(--color-ink-600);
+  }
+
+  .city-tour-tab[data-active='true'] {
+    background-color: var(--color-yungas-900);
+    border-color: rgba(240, 194, 91, 0.45);
+    color: var(--color-parchment-50);
+    box-shadow:
+      0 2px 6px rgba(7, 25, 17, 0.16),
+      0 12px 28px -8px rgba(7, 25, 17, 0.3);
+  }
+
+  .city-tour-tab[data-active='true'] .city-tour-tab-num {
+    background-color: var(--color-amber-gold);
+    color: var(--color-yungas-950);
+  }
+
+  .city-tour-tab[data-active='true'] .city-tour-tab-meta {
+    color: var(--color-amber-glow);
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const explorer = document.querySelector('[data-city-tour-explorer]');
+    if (!explorer) return;
+
+    const tabs = Array.from(explorer.querySelectorAll('[data-stop-tab]'));
+    const panels = Array.from(explorer.querySelectorAll('[data-stop-panel]'));
+    const jumpButtons = Array.from(explorer.querySelectorAll('[data-stop-jump]'));
+
+    if (!tabs.length || !panels.length) return;
+
+    const activateStop = (targetIndex, focusTab = false) => {
+      const safeIndex = ((targetIndex % tabs.length) + tabs.length) % tabs.length;
+
+      tabs.forEach((tab, idx) => {
+        const isActive = idx === safeIndex;
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        tab.setAttribute('data-active', isActive ? 'true' : 'false');
+        tab.setAttribute('tabindex', isActive ? '0' : '-1');
+
+        if (isActive && focusTab) {
+          tab.focus();
+          tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      });
+
+      panels.forEach((panel, idx) => {
+        panel.hidden = idx !== safeIndex;
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const index = Number(tab.getAttribute('data-stop-index') || 0);
+        activateStop(index, false);
+      });
+
+      tab.addEventListener('keydown', (event) => {
+        const current = Number(tab.getAttribute('data-stop-index') || 0);
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+          event.preventDefault();
+          activateStop(current + 1, true);
+        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          activateStop(current - 1, true);
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          activateStop(0, true);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          activateStop(tabs.length - 1, true);
+        }
+      });
+    });
+
+    jumpButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const index = Number(btn.getAttribute('data-stop-jump') || 0);
+        activateStop(index, false);
+        const activeTab = tabs[index];
+        if (activeTab) {
+          activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      });
+    });
+  })();
+</script>

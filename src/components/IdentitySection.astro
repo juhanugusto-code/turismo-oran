@@ -1,0 +1,268 @@
+---
+import { CITY_IDENTITY, CITY_PILLARS, HISTORY_MILESTONES } from '@/data/site';
+---
+
+<section
+  id="identidad"
+  class="bg-parchment-50 bg-grain py-20 text-ink-900 sm:py-28"
+  aria-labelledby="identidad-titulo"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Top Asymmetric 12-Column Editorial Spread -->
+    <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
+      <!-- Left Narrative & Historical Timeline (7 cols) -->
+      <div class="lg:col-span-7 reveal">
+        <p class="font-mono text-xs font-medium uppercase tracking-[0.24em] text-yungas-700">
+          Historia, identidad y patrimonio
+        </p>
+
+        <h2
+          id="identidad-titulo"
+          class="mt-3 font-serif text-3xl font-semibold leading-[1.08] text-yungas-950 sm:text-5xl"
+        >
+          Última ciudad colonial de Argentina, corazón vivo del norte salteño
+        </h2>
+
+        <p class="mt-5 text-base leading-relaxed text-ink-600 sm:text-lg">
+          Fundada el <strong class="font-semibold text-yungas-950">{CITY_IDENTITY.foundationDate}</strong>{' '}
+          por {CITY_IDENTITY.founder},{' '}
+          <strong class="font-semibold text-yungas-950">{CITY_IDENTITY.officialName}</strong>{' '}
+          es reconocida como la última ciudad colonial fundada por los españoles en el actual territorio
+          argentino. {CITY_IDENTITY.summary}
+        </p>
+
+        <!-- Key Geographic & Civic Facts -->
+        <div class="mt-6 flex flex-wrap gap-2.5">
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-parchment-200 bg-parchment-100/90 px-3.5 py-1.5 text-xs font-medium text-yungas-900 sm:text-sm"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-amber-gold" aria-hidden="true"></span>
+            {CITY_IDENTITY.distanceFromSalta} · {CITY_IDENTITY.accessRoute}
+          </span>
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-parchment-200 bg-parchment-100/90 px-3.5 py-1.5 text-xs font-medium text-yungas-900 sm:text-sm"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-oran-emerald" aria-hidden="true"></span>
+            {CITY_IDENTITY.approximatePopulation}
+          </span>
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-parchment-200 bg-parchment-100/90 px-3.5 py-1.5 text-xs font-medium text-yungas-900 sm:text-sm"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-lapacho-500" aria-hidden="true"></span>
+            Patrono: {CITY_IDENTITY.patronSaint}
+          </span>
+        </div>
+
+        <!-- Tactile Historical Milestones Timeline -->
+        <div class="mt-10">
+          <h3 class="font-mono text-xs uppercase tracking-[0.22em] text-ink-600">
+            Hitos de nuestra historia
+          </h3>
+
+          <ol class="relative mt-5 space-y-6 border-l border-amber-gold/45 pl-6 sm:pl-8">
+            {
+              HISTORY_MILESTONES.map((milestone, index) => (
+                <li class="relative">
+                  <span
+                    class:list={[
+                      'absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full ring-4 ring-parchment-50 sm:-left-[39px]',
+                      index === 2
+                        ? 'bg-amber-gold'
+                        : index === 3
+                          ? 'bg-oran-emerald'
+                          : 'bg-yungas-800',
+                    ]}
+                    aria-hidden="true"
+                  >
+                    <span class="h-1.5 w-1.5 rounded-full bg-parchment-50" />
+                  </span>
+
+                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span class="font-mono text-sm font-semibold text-amber-gold tabular-nums-editorial">
+                      {milestone.year}
+                    </span>
+                    <span class="text-xs font-medium uppercase tracking-wider text-ink-600">
+                      {milestone.dateLabel}
+                    </span>
+                  </div>
+
+                  <h4 class="mt-1 font-serif text-lg font-semibold text-yungas-950 sm:text-xl">
+                    {milestone.title}
+                  </h4>
+                  <p class="mt-1 text-sm leading-relaxed text-ink-600">
+                    {milestone.description}
+                  </p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+
+      <!-- Right Layered Photography Composition (5 cols) -->
+      <div class="lg:col-span-5 reveal">
+        <div class="relative mx-auto max-w-md lg:max-w-none">
+          <!-- Main Portrait Frame: Yaguareté de las Yungas -->
+          <figure
+            class="relative overflow-hidden rounded-3xl border border-parchment-200 bg-yungas-950 shadow-editorial"
+          >
+            <div class="aspect-[4/5] w-full overflow-hidden">
+              <img
+                src="/images/oran/yaguarete-yungas.webp"
+                alt="Yaguareté en la Selva de Yungas, emblema natural de Orán"
+                width="900"
+                height="1125"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </div>
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-yungas-950/75 via-transparent to-yungas-950/20"
+              aria-hidden="true"
+            >
+            </div>
+            <figcaption class="absolute top-4 left-4">
+              <span
+                class="inline-flex items-center gap-1.5 rounded-full border border-parchment-50/20 bg-yungas-950/75 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-parchment-50 backdrop-blur-md"
+              >
+                Selva de Yungas · Patrimonio Natural
+              </span>
+            </figcaption>
+          </figure>
+
+          <!-- Overlapping Square Inset: Plaza y Lapachos -->
+          <figure
+            class="relative -mt-16 ml-auto w-56 overflow-hidden rounded-2xl border-4 border-parchment-50 bg-yungas-900 shadow-editorial sm:w-64 lg:-ml-8 lg:-mt-28 lg:mr-auto"
+          >
+            <div class="aspect-square w-full overflow-hidden">
+              <img
+                src="/images/oran/plaza-catedral-lapachos.webp"
+                alt="Lapachos rosados en flor frente a Plaza General Pizarro y la Iglesia Catedral de Orán"
+                width="640"
+                height="640"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </div>
+            <figcaption class="absolute inset-x-3 bottom-3">
+              <span
+                class="inline-flex items-center gap-1.5 rounded-full bg-lapacho-500/95 px-3 py-1 text-xs font-semibold text-parchment-50 shadow-sm backdrop-blur-sm"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-lapacho-100" aria-hidden="true"></span>
+                Ciudad de los Lapachos
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botanical Hairline Divider -->
+    <div class="divider-gold my-16 sm:my-20" aria-hidden="true"></div>
+
+    <!-- Bottom Full-Width Showcase: Los 4 Pilares de Orán -->
+    <div>
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end reveal">
+        <div>
+          <p class="font-mono text-xs font-medium uppercase tracking-[0.24em] text-yungas-700">
+            Esencia oranense
+          </p>
+          <h3 class="mt-2 font-serif text-3xl font-semibold text-yungas-950 sm:text-4xl">
+            Los 4 Pilares de Orán
+          </h3>
+        </div>
+        <p class="max-w-md text-sm leading-relaxed text-ink-600 sm:text-base">
+          Cuatro expresiones inseparables que convierten al norte salteño en un destino vibrante todo
+          el año.
+        </p>
+      </div>
+
+      <div
+        class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 reveal-stagger"
+      >
+        {
+          CITY_PILLARS.map((pillar, idx) => {
+            const isLapacho = pillar.id === 'el-lapacho';
+            const orderLabel = String(idx + 1).padStart(2, '0');
+
+            return (
+              <article
+                class:list={[
+                  'group relative aspect-[4/5] overflow-hidden rounded-3xl bg-yungas-950 shadow-editorial transition-transform duration-300 hover:-translate-y-1',
+                  isLapacho
+                    ? 'ring-2 ring-lapacho-500/65 shadow-[0_14px_40px_-10px_rgba(200,75,130,0.34)]'
+                    : 'ring-1 ring-yungas-900/10',
+                ]}
+              >
+                <img
+                  src={pillar.image}
+                  alt={pillar.imageAlt}
+                  width="640"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+
+                <!-- Botanical Gradient Scrim -->
+                <div
+                  class:list={[
+                    'pointer-events-none absolute inset-0 bg-gradient-to-t',
+                    isLapacho
+                      ? 'from-yungas-950/95 via-yungas-950/45 to-lapacho-500/15'
+                      : 'from-yungas-950/95 via-yungas-950/45 to-yungas-950/15',
+                  ]}
+                  aria-hidden="true"
+                />
+
+                {isLapacho && (
+                  <div
+                    class="pointer-events-none absolute -top-12 -right-12 h-40 w-40 rounded-full bg-lapacho-500/35 blur-2xl"
+                    aria-hidden="true"
+                  />
+                )}
+
+                <!-- Top Index & Tag -->
+                <div class="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-semibold tracking-widest text-parchment-100/90 tabular-nums-editorial">
+                    {orderLabel}
+                  </span>
+                  <span
+                    class:list={[
+                      'rounded-full px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] backdrop-blur-md',
+                      isLapacho
+                        ? 'border border-lapacho-100/30 bg-lapacho-500/90 text-parchment-50'
+                        : 'border border-parchment-50/20 bg-yungas-950/65 text-amber-glow',
+                    ]}
+                  >
+                    {pillar.tag}
+                  </span>
+                </div>
+
+                <!-- Bottom Text Content -->
+                <div class="absolute inset-x-5 bottom-5">
+                  <p
+                    class:list={[
+                      'text-xs font-semibold uppercase tracking-[0.14em]',
+                      isLapacho ? 'text-lapacho-100' : 'text-amber-glow',
+                    ]}
+                  >
+                    {pillar.subtitle}
+                  </p>
+                  <h4 class="mt-1 font-serif text-2xl font-semibold text-parchment-50">
+                    {pillar.title}
+                  </h4>
+                  <p class="mt-2 text-xs leading-relaxed text-parchment-100/85 sm:text-sm">
+                    {pillar.description}
+                  </p>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>

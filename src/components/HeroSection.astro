@@ -1,0 +1,305 @@
+---
+import { CITY_QUOTE, HERO_HIGHLIGHTS, HERO_MEDIA } from '@/data/site';
+---
+
+<section
+  id="inicio"
+  class="relative flex min-h-[92svh] flex-col justify-between overflow-hidden bg-yungas-950 text-parchment-50"
+>
+  <!-- Background Cinematography with Subtle Ken Burns -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <img
+      src={HERO_MEDIA.primary}
+      alt={HERO_MEDIA.primaryAlt}
+      width="1600"
+      height="1067"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="hero-ken-burns h-full w-full object-cover object-center opacity-55"
+    />
+    <!-- Multi-stop emerald-obsidian gradient scrim for contrast across screens -->
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-yungas-950/90 via-yungas-950/55 to-yungas-950/95"
+    >
+    </div>
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-yungas-950/85 via-yungas-950/35 to-yungas-950/70"
+    >
+    </div>
+    <!-- Subtle warm radial glow behind editorial focal area -->
+    <div
+      class="absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-oran-emerald/15 blur-3xl"
+    >
+    </div>
+  </div>
+
+  <!-- Main Editorial Hero Content -->
+  <div
+    class="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pt-28 pb-10 sm:px-6 sm:pt-32 lg:px-8 lg:pt-36 lg:pb-12"
+  >
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+      <!-- Left Narrative Column -->
+      <div class="lg:col-span-7 reveal is-visible">
+        <!-- Editorial Pill Badge -->
+        <div
+          class="inline-flex max-w-full items-center gap-2.5 rounded-full border border-parchment-50/15 bg-yungas-900/75 px-3.5 py-1.5 backdrop-blur-md"
+        >
+          <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+            <span
+              class="hero-pulse-dot absolute inline-flex h-full w-full rounded-full bg-oran-emerald opacity-75"
+            ></span>
+            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-oran-emerald"></span>
+          </span>
+          <span
+            class="truncate font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-parchment-100 sm:text-xs"
+          >
+            Reserva de Biósfera de las Yungas · Salta, Argentina
+          </span>
+        </div>
+
+        <!-- Monumental Editorial Headline -->
+        <h1
+          class="mt-6 font-serif text-4xl font-semibold leading-[1.02] tracking-tight text-parchment-50 sm:text-6xl lg:text-7xl"
+        >
+          Descubrí San Ramón de la Nueva{' '}
+          <span class="italic font-normal text-amber-glow">Orán</span>
+        </h1>
+
+        <!-- Official Destination Quote -->
+        <blockquote
+          class="mt-6 max-w-2xl border-l-2 border-amber-gold/75 pl-4 text-base leading-relaxed text-parchment-100/90 sm:pl-5 sm:text-lg lg:text-xl"
+        >
+          <p class="font-serif italic text-parchment-50/95">
+            “{CITY_QUOTE}”
+          </p>
+          <footer class="mt-2 font-sans text-xs font-medium tracking-wide text-parchment-200/80 sm:text-sm">
+            Puerta a la selva de Yungas, patrimonio colonial de 1794 y capital nacional de las aves.
+          </footer>
+        </blockquote>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
+          <a
+            href="#city-tour"
+            class="group inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full bg-amber-gold px-6 py-3.5 text-sm font-semibold text-yungas-950 shadow-canopy transition-all duration-200 hover:bg-amber-glow focus-visible:outline-amber-glow sm:px-7 sm:text-base"
+          >
+            <span>Recorrer el City Tour</span>
+            <svg
+              class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+
+          <a
+            href="#aves"
+            class="group inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full border border-parchment-50/25 bg-yungas-900/65 px-6 py-3.5 text-sm font-semibold text-parchment-50 backdrop-blur-md transition-all duration-200 hover:border-amber-glow/60 hover:bg-yungas-800/85 hover:text-amber-glow sm:px-7 sm:text-base"
+          >
+            <svg
+              class="h-4 w-4 shrink-0 text-amber-glow"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M16 7h.01" />
+              <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" />
+              <path d="m20 7 2 .5-2 .5" />
+              <path d="M10 18v3" />
+              <path d="M14 17.75V21" />
+              <path d="M7 18a6 6 0 0 0 3.84-10.61" />
+            </svg>
+            <span>Paraíso de las Aves · #1 Argentina</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column (Desktop Layered Photo Duo) -->
+      <div class="hidden lg:col-span-5 lg:block">
+        <div class="relative ml-auto max-w-md">
+          <!-- Main Culture Portrait Card -->
+          <figure
+            class="relative overflow-hidden rounded-3xl border border-amber-glow/25 bg-yungas-900/70 shadow-canopy"
+          >
+            <div class="aspect-[4/5] w-full overflow-hidden">
+              <img
+                src={HERO_MEDIA.secondary}
+                alt={HERO_MEDIA.secondaryAlt}
+                width="900"
+                height="1125"
+                loading="eager"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </div>
+            <div
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-yungas-950/90 via-yungas-950/40 to-transparent"
+              aria-hidden="true"
+            >
+            </div>
+            <figcaption class="absolute inset-x-5 bottom-4 flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-amber-glow">
+                Cultura Viva · Pim Pim
+              </span>
+              <span class="text-xs text-parchment-200/85">Norte Salteño</span>
+            </figcaption>
+          </figure>
+
+          <!-- Overlapping Floating Biodiversity Badge Card -->
+          <div
+            class="absolute -bottom-6 -left-8 z-20 flex items-center gap-3.5 rounded-2xl border border-parchment-50/15 bg-yungas-950/90 p-3 pr-5 backdrop-blur-xl shadow-float"
+          >
+            <img
+              src="/images/oran/yaguarete-yungas.webp"
+              alt="Yaguareté en la Selva de Yungas de Orán"
+              width="128"
+              height="128"
+              loading="eager"
+              decoding="async"
+              class="h-16 w-16 shrink-0 rounded-xl object-cover ring-1 ring-amber-glow/35"
+            />
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-amber-glow">
+                Biodiversidad Única
+              </p>
+              <p class="mt-0.5 font-serif text-base font-semibold leading-tight text-parchment-50">
+                Tierra del Yaguareté
+              </p>
+              <p class="mt-0.5 text-xs text-parchment-200/85">
+                479 especies de aves en eBird
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Sleek Horizontal Vignette Card -->
+      <div class="lg:hidden">
+        <div
+          class="flex items-center gap-3 rounded-2xl border border-amber-glow/25 bg-yungas-900/70 p-2.5 backdrop-blur-md shadow-canopy"
+        >
+          <div class="flex shrink-0 -space-x-3">
+            <img
+              src={HERO_MEDIA.secondary}
+              alt={HERO_MEDIA.secondaryAlt}
+              width="112"
+              height="112"
+              loading="eager"
+              decoding="async"
+              class="h-14 w-14 rounded-xl object-cover ring-2 ring-yungas-950"
+            />
+            <img
+              src="/images/oran/yaguarete-yungas.webp"
+              alt="Yaguareté, fauna emblemática de las Yungas de Orán"
+              width="112"
+              height="112"
+              loading="eager"
+              decoding="async"
+              class="h-14 w-14 rounded-xl object-cover ring-2 ring-yungas-950"
+            />
+          </div>
+          <div class="min-w-0">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-amber-glow">
+              Tierra del Yaguareté · Cultura Viva
+            </p>
+            <p class="truncate text-sm font-semibold text-parchment-50">
+              479 especies de aves · Selva de Yungas
+            </p>
+            <p class="truncate text-xs text-parchment-200/80">
+              Naturaleza, tradición y patrimonio de 1794
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Architectural 4-Metric Frosted Glass Bar -->
+  <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-8 sm:px-6 sm:pb-10 lg:px-8 lg:pb-12">
+    <div
+      class="rounded-2xl border border-amber-glow/20 bg-yungas-950/70 backdrop-blur-xl shadow-canopy"
+    >
+      <dl
+        class="grid grid-cols-2 divide-amber-glow/20 md:grid-cols-4 md:divide-x"
+      >
+        {
+          HERO_HIGHLIGHTS.map((item, idx) => (
+            <div
+              class:list={[
+                'px-4 py-4 sm:px-6 sm:py-5',
+                idx >= 2 && 'border-t border-amber-glow/15 md:border-t-0',
+                idx % 2 === 1 && 'border-l border-amber-glow/15 md:border-l-0',
+              ]}
+            >
+              <dt class="font-mono text-2xl font-semibold tracking-tight text-amber-glow tabular-nums-editorial sm:text-3xl">
+                {item.value}
+              </dt>
+              <dd class="mt-1 text-xs font-semibold text-parchment-50 sm:text-sm">
+                {item.label}
+              </dd>
+              <p class="mt-1 hidden text-xs leading-snug text-parchment-200/75 sm:block">
+                {item.detail}
+              </p>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes heroKenBurns {
+    0% {
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+    50% {
+      transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
+    }
+    100% {
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes heroPulseDot {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.75;
+    }
+    70% {
+      transform: scale(2.1);
+      opacity: 0;
+    }
+  }
+
+  .hero-ken-burns {
+    animation: heroKenBurns 26s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .hero-pulse-dot {
+    animation: heroPulseDot 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-ken-burns,
+    .hero-pulse-dot {
+      animation: none !important;
+      transform: none !important;
+      will-change: auto;
+    }
+  }
+</style>

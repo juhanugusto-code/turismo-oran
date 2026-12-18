@@ -1,42 +1,22 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Header from '@/components/Header.astro';
+import HeroSection from '@/components/HeroSection.astro';
+import IdentitySection from '@/components/IdentitySection.astro';
+import CityTourSection from '@/components/CityTourSection.astro';
 ---
 
 <BaseLayout>
   <Header />
 
   <main id="contenido-principal">
-    <section
-      id="inicio"
-      class="relative flex min-h-[82vh] items-center justify-center overflow-hidden bg-yungas-950 px-6 pt-28 pb-20 text-parchment-50"
-    >
-      <img
-        src="/images/oran/hero-yungas-river.webp"
-        alt="Selva de Yungas y río de montaña en San Ramón de la Nueva Orán, Salta"
-        class="absolute inset-0 h-full w-full object-cover opacity-40"
-        loading="eager"
-        decoding="async"
-      />
-      <div
-        class="absolute inset-0 bg-gradient-to-b from-yungas-950/75 via-yungas-900/55 to-yungas-950/95"
-        aria-hidden="true"
-      >
-      </div>
+    <HeroSection />
+    <IdentitySection />
+    <CityTourSection />
 
-      <div class="relative z-10 mx-auto max-w-3xl text-center reveal is-visible">
-        <p class="font-mono text-xs uppercase tracking-[0.28em] text-amber-glow">
-          Gerencia de Turismo · Salta, Argentina
-        </p>
-        <h1 class="mt-4 font-serif text-4xl font-semibold leading-tight sm:text-6xl">
-          San Ramón de la Nueva Orán
-        </h1>
-        <p class="mx-auto mt-5 max-w-xl text-base text-parchment-100/90 sm:text-lg">
-          Puerta viva a la Selva de Yungas, patrimonio colonial de 1794 y paraíso de las aves del
-          norte argentino.
-        </p>
-        <div class="divider-gold mx-auto mt-8 max-w-xs"></div>
-      </div>
-    </section>
+    <!-- T4 Anchor: BirdwatchingSection (#aves) -->
+    <!-- T4 Anchor: DirectorySection & EventsSection (#explorar) -->
+    <!-- T4 Anchor: GallerySection (#galeria) -->
+    <!-- T4 Anchor: ContactFooter (#contacto) -->
   </main>
 </BaseLayout>
