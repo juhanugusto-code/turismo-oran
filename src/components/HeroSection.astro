@@ -1,49 +1,78 @@
 ---
 import { CITY_QUOTE, HERO_HIGHLIGHTS, HERO_MEDIA } from '@/data/site';
+
+const MARQUEE_ITEMS = [
+  'RESERVA DE BIÓSFERA DE LAS YUNGAS',
+  '#1 EN AVES DE ARGENTINA (479 ESPECIES)',
+  'FUNDADA EN 1794',
+  'CIUDAD DE LOS LAPACHOS',
+  '7 AICAS',
+  'SAN RAMÓN DE LA NUEVA ORÁN',
+];
+
+const parseMetricCounter = (value: string) => {
+  const match = value.match(/^([^0-9]*)([0-9]+)(.*)$/);
+  if (!match) return null;
+  return {
+    prefix: match[1],
+    number: parseInt(match[2], 10),
+    suffix: match[3],
+  };
+};
 ---
 
 <section
   id="inicio"
-  class="relative flex min-h-[92svh] flex-col justify-between overflow-hidden bg-yungas-950 text-parchment-50"
+  class="relative flex min-h-[94svh] flex-col justify-between overflow-hidden bg-yungas-950 text-parchment-50"
 >
-  <!-- Background Cinematography with Subtle Ken Burns -->
+  <!-- Background Cinematography with Subtle Ken Burns, Parallax & Atmospheric Sunlight -->
   <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <img
-      src={HERO_MEDIA.primary}
-      alt={HERO_MEDIA.primaryAlt}
-      width="1600"
-      height="1067"
-      loading="eager"
-      decoding="async"
-      fetchpriority="high"
-      class="hero-ken-burns h-full w-full object-cover object-center opacity-55"
-    />
+    <div data-parallax="0.16" class="absolute -inset-y-12 inset-x-0 will-change-transform">
+      <img
+        src={HERO_MEDIA.primary}
+        alt={HERO_MEDIA.primaryAlt}
+        width="1600"
+        height="1067"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+        class="hero-ken-burns h-full w-full object-cover object-center opacity-55"
+      />
+    </div>
     <!-- Multi-stop emerald-obsidian gradient scrim for contrast across screens -->
     <div
-      class="absolute inset-0 bg-gradient-to-b from-yungas-950/90 via-yungas-950/55 to-yungas-950/95"
+      class="absolute inset-0 bg-gradient-to-b from-yungas-950/90 via-yungas-950/50 to-yungas-950/95"
     >
     </div>
     <div
-      class="absolute inset-0 bg-gradient-to-r from-yungas-950/85 via-yungas-950/35 to-yungas-950/70"
+      class="absolute inset-0 bg-gradient-to-r from-yungas-950/88 via-yungas-950/38 to-yungas-950/72"
     >
     </div>
-    <!-- Subtle warm radial glow behind editorial focal area -->
+    <!-- Warm Golden Sunlight Rays & Soft Drifting Bokeh Orbs -->
     <div
-      class="absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-oran-emerald/15 blur-3xl"
+      class="hero-sunray absolute -top-24 -left-16 h-[540px] w-[520px] rotate-12 rounded-full bg-gradient-to-br from-amber-glow/18 via-amber-gold/8 to-transparent blur-3xl"
+    >
+    </div>
+    <div
+      class="hero-bokeh-1 absolute top-1/4 left-1/3 h-72 w-72 rounded-full bg-amber-glow/12 blur-[90px]"
+    >
+    </div>
+    <div
+      class="hero-bokeh-2 absolute right-1/4 bottom-1/3 h-80 w-80 rounded-full bg-oran-emerald/16 blur-[110px]"
     >
     </div>
   </div>
 
   <!-- Main Editorial Hero Content -->
   <div
-    class="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pt-28 pb-10 sm:px-6 sm:pt-32 lg:px-8 lg:pt-36 lg:pb-12"
+    class="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pt-28 pb-8 sm:px-6 sm:pt-32 lg:px-8 lg:pt-36 lg:pb-10"
   >
     <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
       <!-- Left Narrative Column -->
-      <div class="lg:col-span-7 reveal is-visible">
+      <div class="lg:col-span-7">
         <!-- Editorial Pill Badge -->
         <div
-          class="inline-flex max-w-full items-center gap-2.5 rounded-full border border-parchment-50/15 bg-yungas-900/75 px-3.5 py-1.5 backdrop-blur-md"
+          class="hero-enter-1 inline-flex max-w-full items-center gap-2.5 rounded-full border border-amber-glow/25 bg-yungas-900/75 px-3.5 py-1.5 backdrop-blur-md shadow-sm"
         >
           <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
             <span
@@ -58,17 +87,35 @@ import { CITY_QUOTE, HERO_HIGHLIGHTS, HERO_MEDIA } from '@/data/site';
           </span>
         </div>
 
-        <!-- Monumental Editorial Headline -->
-        <h1
-          class="mt-6 font-serif text-4xl font-semibold leading-[1.02] tracking-tight text-parchment-50 sm:text-6xl lg:text-7xl"
-        >
-          Descubrí San Ramón de la Nueva{' '}
-          <span class="italic font-normal text-amber-glow">Orán</span>
+        <!-- Monumental Bespoke Editorial Headline: DESCUBRÍ + Official Orán Wordmark -->
+        <h1 class="hero-enter-2 mt-6 flex flex-col items-start gap-2.5 sm:gap-3.5">
+          <span
+            class="hero-display-kicker bg-gradient-to-r from-parchment-50 via-amber-glow to-amber-gold bg-clip-text font-serif text-3xl font-bold uppercase tracking-[0.22em] text-transparent sm:text-5xl lg:text-[3.4rem] leading-none"
+          >
+            DESCUBRÍ
+          </span>
+          <span class="relative inline-flex items-center">
+            <img
+              src="/images/oran/oran-wordmark.webp"
+              alt="Orán"
+              width="533"
+              height="189"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+              class="h-16 w-auto object-contain drop-shadow-[0_10px_32px_rgba(240,194,91,0.3)] sm:h-24 lg:h-28"
+            />
+          </span>
+          <span
+            class="mt-0.5 font-serif text-base italic font-normal tracking-wide text-parchment-200/90 sm:text-xl"
+          >
+            San Ramón de la Nueva Orán · Corazón de las Yungas
+          </span>
         </h1>
 
         <!-- Official Destination Quote -->
         <blockquote
-          class="mt-6 max-w-2xl border-l-2 border-amber-gold/75 pl-4 text-base leading-relaxed text-parchment-100/90 sm:pl-5 sm:text-lg lg:text-xl"
+          class="hero-enter-3 mt-6 max-w-2xl border-l-2 border-amber-gold/80 pl-4 text-base leading-relaxed text-parchment-100/90 sm:pl-5 sm:text-lg lg:text-xl"
         >
           <p class="font-serif italic text-parchment-50/95">
             “{CITY_QUOTE}”
@@ -79,14 +126,14 @@ import { CITY_QUOTE, HERO_HIGHLIGHTS, HERO_MEDIA } from '@/data/site';
         </blockquote>
 
         <!-- Primary & Secondary CTAs -->
-        <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
+        <div class="hero-enter-4 mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
           <a
             href="#city-tour"
-            class="group inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full bg-amber-gold px-6 py-3.5 text-sm font-semibold text-yungas-950 shadow-canopy transition-all duration-200 hover:bg-amber-glow focus-visible:outline-amber-glow sm:px-7 sm:text-base"
+            class="btn-luxury-shimmer group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-amber-gold via-amber-glow to-amber-gold px-7 py-3.5 text-sm font-semibold text-yungas-950 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-amber-glow sm:px-8 sm:text-base"
           >
-            <span>Recorrer el City Tour</span>
+            <span class="relative z-10">Recorrer el City Tour</span>
             <svg
-              class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              class="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -102,7 +149,7 @@ import { CITY_QUOTE, HERO_HIGHLIGHTS, HERO_MEDIA } from '@/data/site';
 
           <a
             href="#aves"
-            class="group inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full border border-parchment-50/25 bg-yungas-900/65 px-6 py-3.5 text-sm font-semibold text-parchment-50 backdrop-blur-md transition-all duration-200 hover:border-amber-glow/60 hover:bg-yungas-800/85 hover:text-amber-glow sm:px-7 sm:text-base"
+            class="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-parchment-50/25 bg-yungas-900/65 px-6 py-3.5 text-sm font-semibold text-parchment-50 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-glow/65 hover:bg-yungas-800/85 hover:text-amber-glow sm:px-7 sm:text-base"
           >
             <svg
               class="h-4 w-4 shrink-0 text-amber-glow"
@@ -126,12 +173,13 @@ import { CITY_QUOTE, HERO_HIGHLIGHTS, HERO_MEDIA } from '@/data/site';
         </div>
       </div>
 
-      <!-- Right Column (Desktop Layered Photo Duo) -->
-      <div class="hidden lg:col-span-5 lg:block">
-        <div class="relative ml-auto max-w-md">
+      <!-- Right Column (Desktop Layered Photo Duo with Parallax & 3D Tilt Sheen) -->
+      <div class="hero-enter-5 hidden lg:col-span-5 lg:block">
+        <div class="relative ml-auto max-w-md" data-parallax="-0.08">
           <!-- Main Culture Portrait Card -->
           <figure
-            class="relative overflow-hidden rounded-3xl border border-amber-glow/25 bg-yungas-900/70 shadow-canopy"
+            class="card-luxury relative overflow-hidden rounded-3xl border border-amber-glow/25 bg-yungas-900/70 shadow-canopy"
+            data-tilt-max="4.5"
           >
             <div class="aspect-[4/5] w-full overflow-hidden">
               <img
@@ -159,7 +207,8 @@ import { CITY_QUOTE, HERO_HIGHLIGHTS, HERO_MEDIA } from '@/data/site';
 
           <!-- Overlapping Floating Biodiversity Badge Card -->
           <div
-            class="absolute -bottom-6 -left-8 z-20 flex items-center gap-3.5 rounded-2xl border border-parchment-50/15 bg-yungas-950/90 p-3 pr-5 backdrop-blur-xl shadow-float"
+            data-parallax="-0.14"
+            class="absolute -bottom-6 -left-8 z-20 flex items-center gap-3.5 rounded-2xl border border-parchment-50/15 bg-yungas-950/92 p-3 pr-5 backdrop-blur-xl shadow-float"
           >
             <img
               src="/images/oran/yaguarete-yungas.webp"
@@ -186,7 +235,7 @@ import { CITY_QUOTE, HERO_HIGHLIGHTS, HERO_MEDIA } from '@/data/site';
       </div>
 
       <!-- Mobile Sleek Horizontal Vignette Card -->
-      <div class="lg:hidden">
+      <div class="hero-enter-5 lg:hidden">
         <div
           class="flex items-center gap-3 rounded-2xl border border-amber-glow/25 bg-yungas-900/70 p-2.5 backdrop-blur-md shadow-canopy"
         >
@@ -227,35 +276,75 @@ import { CITY_QUOTE, HERO_HIGHLIGHTS, HERO_MEDIA } from '@/data/site';
   </div>
 
   <!-- Bottom Architectural 4-Metric Frosted Glass Bar -->
-  <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-8 sm:px-6 sm:pb-10 lg:px-8 lg:pb-12">
+  <div class="hero-enter-5 relative z-10 mx-auto w-full max-w-7xl px-4 pb-6 sm:px-6 sm:pb-8 lg:px-8 lg:pb-10">
     <div
-      class="rounded-2xl border border-amber-glow/20 bg-yungas-950/70 backdrop-blur-xl shadow-canopy"
+      class="rounded-2xl border border-amber-glow/20 bg-yungas-950/75 backdrop-blur-xl shadow-canopy"
     >
       <dl
         class="grid grid-cols-2 divide-amber-glow/20 md:grid-cols-4 md:divide-x"
       >
         {
-          HERO_HIGHLIGHTS.map((item, idx) => (
-            <div
-              class:list={[
-                'px-4 py-4 sm:px-6 sm:py-5',
-                idx >= 2 && 'border-t border-amber-glow/15 md:border-t-0',
-                idx % 2 === 1 && 'border-l border-amber-glow/15 md:border-l-0',
-              ]}
-            >
-              <dt class="font-mono text-2xl font-semibold tracking-tight text-amber-glow tabular-nums-editorial sm:text-3xl">
-                {item.value}
-              </dt>
-              <dd class="mt-1 text-xs font-semibold text-parchment-50 sm:text-sm">
-                {item.label}
-              </dd>
-              <p class="mt-1 hidden text-xs leading-snug text-parchment-200/75 sm:block">
-                {item.detail}
-              </p>
-            </div>
-          ))
+          HERO_HIGHLIGHTS.map((item, idx) => {
+            const parsed = parseMetricCounter(item.value);
+            return (
+              <div
+                class:list={[
+                  'px-4 py-4 sm:px-6 sm:py-5',
+                  idx >= 2 && 'border-t border-amber-glow/15 md:border-t-0',
+                  idx % 2 === 1 && 'border-l border-amber-glow/15 md:border-l-0',
+                ]}
+              >
+                <dt
+                  class="font-mono text-2xl font-semibold tracking-tight text-amber-glow tabular-nums-editorial sm:text-3xl"
+                  data-count-to={parsed ? String(parsed.number) : undefined}
+                  data-count-prefix={parsed?.prefix || undefined}
+                  data-count-suffix={parsed?.suffix || undefined}
+                >
+                  {item.value}
+                </dt>
+                <dd class="mt-1 text-xs font-semibold text-parchment-50 sm:text-sm">
+                  {item.label}
+                </dd>
+                <p class="mt-1 hidden text-xs leading-snug text-parchment-200/75 sm:block">
+                  {item.detail}
+                </p>
+              </div>
+            );
+          })
         }
       </dl>
+    </div>
+  </div>
+
+  <!-- Destination Editorial Marquee Ribbon -->
+  <div
+    class="editorial-marquee relative z-10 overflow-hidden border-t border-amber-glow/20 bg-yungas-950/90 py-3 backdrop-blur-md"
+    aria-label="Distinciones de San Ramón de la Nueva Orán"
+  >
+    <div class="editorial-marquee-track items-center">
+      <div class="flex shrink-0 items-center gap-6 pr-6">
+        {
+          MARQUEE_ITEMS.map((label) => (
+            <span class="inline-flex items-center gap-6 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-parchment-100/85">
+              <span>{label}</span>
+              <span
+                class="h-1.5 w-1.5 rotate-45 bg-amber-glow/85"
+                aria-hidden="true"
+              />
+            </span>
+          ))
+        }
+      </div>
+      <div class="flex shrink-0 items-center gap-6 pr-6" aria-hidden="true">
+        {
+          MARQUEE_ITEMS.map((label) => (
+            <span class="inline-flex items-center gap-6 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-parchment-100/85">
+              <span>{label}</span>
+              <span class="h-1.5 w-1.5 rotate-45 bg-amber-glow/85" />
+            </span>
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>
@@ -263,13 +352,13 @@ import { CITY_QUOTE, HERO_HIGHLIGHTS, HERO_MEDIA } from '@/data/site';
 <style>
   @keyframes heroKenBurns {
     0% {
-      transform: scale(1) translate3d(0, 0, 0);
+      transform: scale(1.03) translate3d(0, 0, 0);
     }
     50% {
-      transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
+      transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
     }
     100% {
-      transform: scale(1) translate3d(0, 0, 0);
+      transform: scale(1.03) translate3d(0, 0, 0);
     }
   }
 
@@ -285,6 +374,18 @@ import { CITY_QUOTE, HERO_HIGHLIGHTS, HERO_MEDIA } from '@/data/site';
     }
   }
 
+  @keyframes heroBokehDrift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.75;
+    }
+    50% {
+      transform: translate3d(24px, -18px, 0) scale(1.08);
+      opacity: 1;
+    }
+  }
+
   .hero-ken-burns {
     animation: heroKenBurns 26s ease-in-out infinite;
     will-change: transform;
@@ -294,9 +395,31 @@ import { CITY_QUOTE, HERO_HIGHLIGHTS, HERO_MEDIA } from '@/data/site';
     animation: heroPulseDot 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   }
 
+  .hero-sunray {
+    animation: heroBokehDrift 16s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .hero-bokeh-1 {
+    animation: heroBokehDrift 19s ease-in-out infinite reverse;
+    will-change: transform, opacity;
+  }
+
+  .hero-bokeh-2 {
+    animation: heroBokehDrift 22s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .hero-display-kicker {
+    filter: drop-shadow(0 4px 18px rgba(240, 194, 91, 0.22));
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hero-ken-burns,
-    .hero-pulse-dot {
+    .hero-pulse-dot,
+    .hero-sunray,
+    .hero-bokeh-1,
+    .hero-bokeh-2 {
       animation: none !important;
       transform: none !important;
       will-change: auto;

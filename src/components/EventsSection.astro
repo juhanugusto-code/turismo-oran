@@ -50,8 +50,9 @@ import { CULTURAL_EVENTS } from '@/data/events';
 
           return (
             <article
+              data-tilt-max={isLead || isSecond ? '3.5' : '4.2'}
               class:list={[
-                'group flex flex-col overflow-hidden rounded-3xl border border-parchment-200/90 bg-white/85 shadow-editorial transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-gold/50',
+                'card-luxury group flex flex-col overflow-hidden rounded-3xl border border-parchment-200/90 bg-white/90 shadow-editorial hover:border-amber-gold/55',
                 colSpanClass,
               ]}
             >

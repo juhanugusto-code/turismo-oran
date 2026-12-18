@@ -19,9 +19,15 @@ const ASSET_SPECS = [
     source: 'logo-gerencia-turismo-oran-transparente.png',
     output: 'logo-gerencia-turismo.webp',
     kind: 'logo',
+    trim: true,
     width: 900,
-    quality: 92,
+    quality: 94,
     alphaQuality: 100,
+  },
+  {
+    source: 'LOGO MUNICIAPAL.PNG',
+    output: 'oran-wordmark.webp',
+    kind: 'wordmark',
   },
   {
     source: 'LOGO MUNICIAPAL.PNG',
@@ -222,7 +228,64 @@ async function processAsset(spec) {
       })
       .jpeg({ quality: spec.quality, mozjpeg: true })
       .toBuffer();
+  } else if (spec.kind === 'wordmark') {
+    // Extract ONLY the official "Orán" lettering (white O, r, n + golden-amber á)
+    // from LOGO MUNICIAPAL.PNG, excluding the green teardrop and "municipalidad".
+    const { data, info } = await pipeline
+      .extract({ left: 176, top: 332, width: 552, height: 202 })
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+
+    const bgB = data[2]; // Exact background green blue-channel (~71)
+    const goldR = 243;
+    const goldG = 184;
+    const goldB = 79;
+    const out = Buffer.alloc(data.length);
+
+    for (let i = 0; i < data.length; i += 4) {
+      const r = data[i];
+      const b = data[i + 2];
+
+      if (r <= 3) {
+        out[i] = 0;
+        out[i + 1] = 0;
+        out[i + 2] = 0;
+        out[i + 3] = 0;
+        continue;
+      }
+
+      const bRatio = (b - bgB) / r;
+      if (bRatio > 0.35) {
+        // White letter pixel ("O", "r", "n") with color-unmixed anti-aliased alpha
+        const alphaFloat = Math.min(
+          1,
+          Math.max(0, (r / 255 + Math.max(0, b - bgB) / (255 - bgB)) * 0.5)
+        );
+        out[i] = 255;
+        out[i + 1] = 255;
+        out[i + 2] = 255;
+        out[i + 3] = Math.round(alphaFloat * 255);
+      } else {
+        // Golden-amber letter pixel ("á" + accent) with color-unmixed anti-aliased alpha
+        const alphaFloat = Math.min(1, Math.max(0, r / goldR));
+        out[i] = goldR;
+        out[i + 1] = goldG;
+        out[i + 2] = goldB;
+        out[i + 3] = Math.round(alphaFloat * 255);
+      }
+    }
+
+    outputBuffer = await sharp(out, {
+      raw: { width: info.width, height: info.height, channels: 4 },
+    })
+      .trim()
+      .webp({ lossless: true, effort: 6 })
+      .toBuffer();
   } else if (spec.kind === 'logo') {
+    if (spec.trim) {
+      pipeline = pipeline.trim();
+    }
     outputBuffer = await pipeline
       .resize({ width: spec.width, withoutEnlargement: true })
       .webp({

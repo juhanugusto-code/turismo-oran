@@ -104,7 +104,8 @@ import { CITY_IDENTITY, CITY_PILLARS, HISTORY_MILESTONES } from '@/data/site';
         <div class="relative mx-auto max-w-md lg:max-w-none">
           <!-- Main Portrait Frame: Yaguareté de las Yungas -->
           <figure
-            class="relative overflow-hidden rounded-3xl border border-parchment-200 bg-yungas-950 shadow-editorial"
+            data-parallax="0.06"
+            class="relative overflow-hidden rounded-3xl border border-parchment-200 bg-yungas-950 shadow-editorial will-change-transform"
           >
             <div class="aspect-[4/5] w-full overflow-hidden">
               <img
@@ -133,7 +134,8 @@ import { CITY_IDENTITY, CITY_PILLARS, HISTORY_MILESTONES } from '@/data/site';
 
           <!-- Overlapping Square Inset: Plaza y Lapachos -->
           <figure
-            class="relative -mt-16 ml-auto w-56 overflow-hidden rounded-2xl border-4 border-parchment-50 bg-yungas-900 shadow-editorial sm:w-64 lg:-ml-8 lg:-mt-28 lg:mr-auto"
+            data-parallax="-0.1"
+            class="relative -mt-16 ml-auto w-56 overflow-hidden rounded-2xl border-4 border-parchment-50 bg-yungas-900 shadow-editorial will-change-transform sm:w-64 lg:-ml-8 lg:-mt-28 lg:mr-auto"
           >
             <div class="aspect-square w-full overflow-hidden">
               <img
@@ -189,8 +191,9 @@ import { CITY_IDENTITY, CITY_PILLARS, HISTORY_MILESTONES } from '@/data/site';
 
             return (
               <article
+                data-tilt-max="4.5"
                 class:list={[
-                  'group relative aspect-[4/5] overflow-hidden rounded-3xl bg-yungas-950 shadow-editorial transition-transform duration-300 hover:-translate-y-1',
+                  'card-luxury group relative aspect-[4/5] overflow-hidden rounded-3xl bg-yungas-950 shadow-editorial',
                   isLapacho
                     ? 'ring-2 ring-lapacho-500/65 shadow-[0_14px_40px_-10px_rgba(200,75,130,0.34)]'
                     : 'ring-1 ring-yungas-900/10',

@@ -97,6 +97,8 @@ const aicaBiomeBadge = (ecoregion: string): string => {
               Ranking Argentina
             </dt>
             <dd
+              data-count-to={String(BIRDWATCHING_METRICS.nationalRank)}
+              data-count-prefix="#"
               class="mt-1.5 font-serif text-3xl font-semibold text-amber-glow tabular-nums-editorial sm:text-4xl"
             >
               #{BIRDWATCHING_METRICS.nationalRank}
@@ -111,6 +113,7 @@ const aicaBiomeBadge = (ecoregion: string): string => {
               Registradas
             </dt>
             <dd
+              data-count-to={String(BIRDWATCHING_METRICS.registeredSpecies)}
               class="mt-1.5 font-serif text-3xl font-semibold text-parchment-50 tabular-nums-editorial sm:text-4xl"
             >
               {BIRDWATCHING_METRICS.registeredSpecies}
@@ -125,6 +128,7 @@ const aicaBiomeBadge = (ecoregion: string): string => {
               Proyectadas
             </dt>
             <dd
+              data-count-to={String(BIRDWATCHING_METRICS.projectedSpecies)}
               class="mt-1.5 font-serif text-3xl font-semibold text-emerald-300 tabular-nums-editorial sm:text-4xl"
             >
               {BIRDWATCHING_METRICS.projectedSpecies}
@@ -141,7 +145,9 @@ const aicaBiomeBadge = (ecoregion: string): string => {
             <dd
               class="mt-1.5 font-serif text-3xl font-semibold text-parchment-50 tabular-nums-editorial sm:text-4xl"
             >
-              {BIRDWATCHING_METRICS.localAicasCount}
+              <span data-count-to={String(BIRDWATCHING_METRICS.localAicasCount)}>
+                {BIRDWATCHING_METRICS.localAicasCount}
+              </span>
               <span class="text-xl text-amber-glow">+ {BIRDWATCHING_METRICS.nearbyAicasCount}</span>
             </dd>
             <p class="mt-1 text-xs text-parchment-200/70">Locales y cercanías</p>
@@ -397,7 +403,7 @@ const aicaBiomeBadge = (ecoregion: string): string => {
 
       <div class="mt-7 grid grid-cols-1 gap-x-10 gap-y-4 md:grid-cols-2">
         {
-          BIRD_FAMILY_STATS.map((family) => {
+          BIRD_FAMILY_STATS.map((family, index) => {
             const widthPercent = Math.round((family.speciesCount / maxFamilyCount) * 100);
 
             return (
@@ -417,8 +423,8 @@ const aicaBiomeBadge = (ecoregion: string): string => {
                   aria-label={`${family.familyNameEs}: ${family.speciesCount} especies`}
                 >
                   <div
-                    class="h-full rounded-full bg-gradient-to-r from-oran-emerald via-emerald-400 to-amber-glow"
-                    style={`width: ${widthPercent}%`}
+                    class="bird-bar-fill h-full rounded-full bg-gradient-to-r from-oran-emerald via-emerald-400 to-amber-glow"
+                    style={`width: ${widthPercent}%; --bar-index: ${index};`}
                   />
                 </div>
               </div>

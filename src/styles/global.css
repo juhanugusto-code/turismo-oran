@@ -167,41 +167,265 @@
   font-feature-settings: "tnum" 1, "lnum" 1;
 }
 
-/* Scroll-reveal animation system */
+/* Scroll-reveal animation system — Luxury Editorial Choreography */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(28px) scale(0.985);
   transition:
-    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 .reveal-stagger > * {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(26px) scale(0.985);
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-stagger.is-visible > * {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
-.reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 40ms; }
-.reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 110ms; }
-.reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 180ms; }
-.reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 250ms; }
-.reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 320ms; }
-.reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 390ms; }
-.reveal-stagger.is-visible > *:nth-child(n + 7) { transition-delay: 440ms; }
+.reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 45ms; }
+.reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 120ms; }
+.reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 195ms; }
+.reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 270ms; }
+.reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 345ms; }
+.reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 420ms; }
+.reveal-stagger.is-visible > *:nth-child(n + 7) { transition-delay: 470ms; }
+
+/* Golden Scroll Progress Bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  pointer-events: none;
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--color-amber-gold) 0%, var(--color-amber-glow) 55%, var(--color-lapacho-500) 100%);
+  box-shadow: 0 0 12px rgba(240, 194, 91, 0.65);
+  will-change: transform;
+}
+
+/* Hero Choreographed Entrance (Masked Slide-Up + Blur-to-Sharp) */
+@keyframes heroEditorialReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.985);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.hero-enter-1,
+.hero-enter-2,
+.hero-enter-3,
+.hero-enter-4,
+.hero-enter-5 {
+  opacity: 0;
+  animation: heroEditorialReveal 0.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform, filter;
+}
+
+.hero-enter-1 { animation-delay: 60ms; }
+.hero-enter-2 { animation-delay: 170ms; }
+.hero-enter-3 { animation-delay: 290ms; }
+.hero-enter-4 { animation-delay: 410ms; }
+.hero-enter-5 { animation-delay: 520ms; }
+
+/* Luxury Primary CTA Shimmer Sweep */
+.btn-luxury-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    0 2px 6px rgba(7, 25, 17, 0.3),
+    0 12px 30px -6px rgba(214, 154, 45, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.btn-luxury-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.55) 48%,
+    rgba(255, 248, 225, 0.25) 54%,
+    transparent 74%
+  );
+  transform: translate3d(-125%, 0, 0);
+  transition: transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-luxury-shimmer:hover::after,
+.btn-luxury-shimmer:focus-visible::after {
+  transform: translate3d(125%, 0, 0);
+}
+
+/* Tactile 3D Tilt + Specular Spotlight Sheen */
+.card-luxury {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease;
+  will-change: transform;
+}
+
+.card-luxury::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 15;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(240, 194, 91, 0.22),
+    rgba(255, 255, 255, 0.08) 38%,
+    transparent 72%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.card-luxury[data-tilting="true"]::after,
+.card-luxury:hover::after {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .card-luxury:active {
+    transform: scale(0.985);
+  }
+}
+
+/* Destination Editorial Marquee Ribbon */
+@keyframes editorialMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.editorial-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: editorialMarquee 38s linear infinite;
+  will-change: transform;
+}
+
+.editorial-marquee:hover .editorial-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Animated Bird Family Progress Bars */
+.bird-bar-fill {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--bar-index, 0) * 65ms);
+  will-change: transform;
+}
+
+.is-visible .bird-bar-fill {
+  transform: scaleX(1);
+}
+
+/* 3D Glossy Tactile Social Media App Icon Tiles */
+.social-icon-3d {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 1rem;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+    inset 0 -3.5px 6px rgba(0, 0, 0, 0.36);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.35s ease;
+}
+
+.social-icon-3d::before {
+  content: "";
+  position: absolute;
+  top: -35%;
+  left: -15%;
+  right: -15%;
+  height: 75%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.04) 100%);
+  pointer-events: none;
+}
+
+.social-icon-whatsapp {
+  background: linear-gradient(145deg, #43f083 0%, #25d366 42%, #128c7e 100%);
+  box-shadow:
+    0 12px 26px -6px rgba(37, 211, 102, 0.52),
+    0 4px 10px -2px rgba(7, 25, 17, 0.55),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.62),
+    inset 0 -3.5px 6px rgba(7, 56, 36, 0.42);
+}
+
+.social-icon-instagram {
+  background: radial-gradient(circle at 28% 108%, #feda75 0%, #fa7e1e 28%, #d62976 58%, #962fbf 82%, #4f5bd5 100%);
+  box-shadow:
+    0 12px 26px -6px rgba(214, 41, 118, 0.52),
+    0 4px 10px -2px rgba(7, 25, 17, 0.55),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+    inset 0 -3.5px 6px rgba(45, 10, 56, 0.42);
+}
+
+.social-icon-facebook {
+  background: linear-gradient(155deg, #52a9ff 0%, #1877f2 48%, #0c4da2 100%);
+  box-shadow:
+    0 12px 26px -6px rgba(24, 119, 242, 0.52),
+    0 4px 10px -2px rgba(7, 25, 17, 0.55),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.62),
+    inset 0 -3.5px 6px rgba(5, 26, 74, 0.46);
+}
+
+.social-icon-tiktok {
+  background: linear-gradient(145deg, #242a2e 0%, #111518 55%, #050708 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    -3px 8px 22px -6px rgba(37, 244, 238, 0.45),
+    3px 10px 24px -6px rgba(254, 44, 85, 0.48),
+    0 4px 10px -2px rgba(0, 0, 0, 0.65),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.36),
+    inset 0 -3.5px 6px rgba(0, 0, 0, 0.65);
+}
+
+.group:hover .social-icon-3d {
+  transform: translateY(-6px) scale(1.06);
+  filter: brightness(1.06);
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -209,11 +433,34 @@
   }
 
   .reveal,
-  .reveal-stagger > * {
+  .reveal-stagger > *,
+  .hero-enter-1,
+  .hero-enter-2,
+  .hero-enter-3,
+  .hero-enter-4,
+  .hero-enter-5 {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
+    animation: none !important;
     transition: none !important;
     will-change: auto;
+  }
+
+  .editorial-marquee-track {
+    animation: none !important;
+  }
+
+  .bird-bar-fill {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+
+  .card-luxury,
+  .social-icon-3d,
+  .btn-luxury-shimmer::after {
+    transition: none !important;
+    transform: none !important;
   }
 }
 
