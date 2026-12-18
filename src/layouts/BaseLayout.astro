@@ -11,7 +11,7 @@ export interface Props {
 const {
   title = 'Turismo Orán — Gerencia de Turismo | San Ramón de la Nueva Orán, Salta',
   description = 'Portal oficial de la Gerencia de Turismo de San Ramón de la Nueva Orán, Salta. Descubrí la Selva de Yungas, el City Tour Casco Histórico, el Paraíso de las Aves (#1 de Argentina con 479 especies), gastronomía, alojamientos y cultura viva.',
-  ogImage = '/images/oran/og-turismo-oran.jpg',
+  ogImage = '/images/oran/og-whatsapp-turismo.jpg',
   canonicalUrl,
 } = Astro.props;
 ---
@@ -45,8 +45,9 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="800" />
+    <meta property="og:image:height" content="800" />
     <meta
       property="og:image:alt"
       content="Gerencia de Turismo — San Ramón de la Nueva Orán, Salta, Argentina"
