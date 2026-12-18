@@ -4,9 +4,10 @@ import type { DirectoryCategory, DirectoryItem } from './types';
  * Spanish category labels for the scalable tourism directory tabs.
  */
 export const DIRECTORY_CATEGORY_LABELS: Record<DirectoryCategory, string> = {
+  noche: 'Viví la Noche',
+  cultura: 'Cultura y Patrimonio',
   gastronomia: 'Gastronomía',
   alojamientos: 'Alojamientos',
-  'cultura-noche': 'Cultura y Noche',
   aventura: 'Aventura y Naturaleza',
 };
 
@@ -133,16 +134,16 @@ export const DIRECTORY_ITEMS: DirectoryItem[] = [
       'https://www.google.com/maps/search/?api=1&query=Eduardo+Arias+945+San+Ramon+de+la+Nueva+Oran+Salta',
   },
 
-  // Cultura y Noche
+  // Cultura y Patrimonio
   {
     id: 'casa-de-la-cultura-incaa',
     name: 'Casa de la Cultura / Espacio INCAA 3D',
-    category: 'cultura-noche',
+    category: 'cultura',
     subcategory: 'Centro cultural y cine',
     description:
       'Multiespacio referente del norte con cine en 3D, estrenos en simultáneo, talleres artísticos, exposiciones, anfiteatro y Punto Digital.',
-    image: '/images/oran/cultura-viva-noche.webp',
-    imageAlt: 'Actividad cultural nocturna en San Ramón de la Nueva Orán',
+    image: '/images/oran/casa-cultura.webp',
+    imageAlt: 'Fachada de la Casa de la Cultura y Espacio INCAA 3D en San Ramón de la Nueva Orán',
     tags: ['Espacio INCAA 3D', 'Talleres', 'Anfiteatro'],
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Casa+de+la+Cultura+San+Ramon+de+la+Nueva+Oran+Salta',
@@ -151,7 +152,7 @@ export const DIRECTORY_ITEMS: DirectoryItem[] = [
   {
     id: 'museo-regional-ex-estacion',
     name: 'Museo Regional / Ex Estación Orán',
-    category: 'cultura-noche',
+    category: 'cultura',
     subcategory: 'Patrimonio e historia',
     description:
       'Espacio de memoria ferroviaria e identidad histórica donde se preservan testimonios del desarrollo productivo y cultural de Orán.',
@@ -161,10 +162,12 @@ export const DIRECTORY_ITEMS: DirectoryItem[] = [
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Ex+Estacion+de+Ferrocarril+Oran+Salta',
   },
+
+  // Viví la Noche
   {
     id: 'blum-oran',
     name: 'Blum Orán',
-    category: 'cultura-noche',
+    category: 'noche',
     subcategory: 'Vida nocturna',
     description:
       'Espacio de encuentro nocturno con música y propuestas para disfrutar la energía joven de los fines de semana en la ciudad.',
@@ -173,7 +176,7 @@ export const DIRECTORY_ITEMS: DirectoryItem[] = [
   {
     id: 'la-tropi',
     name: 'La Tropi',
-    category: 'cultura-noche',
+    category: 'noche',
     subcategory: 'Música y entretenimiento',
     description:
       'Clásico de la noche oranense donde se reúnen ritmos tropicales, bailes y encuentros con amigos.',
@@ -182,7 +185,7 @@ export const DIRECTORY_ITEMS: DirectoryItem[] = [
   {
     id: 'voodoo-resto-bar',
     name: 'Voodoo Resto Bar',
-    category: 'cultura-noche',
+    category: 'noche',
     subcategory: 'Resto bar',
     description:
       'Propuesta nocturna que combina gastronomía, tragos y buena música para cerrar el día después de recorrer la ciudad.',

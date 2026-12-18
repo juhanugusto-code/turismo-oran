@@ -2,7 +2,7 @@
 import { DIRECTORY_ITEMS } from '@/data/directory';
 import type { DirectoryCategory } from '@/data/types';
 
-type DirectoryThemeId = 'noche' | 'gastronomia' | 'alojamientos' | 'aventura';
+type DirectoryThemeId = 'noche' | 'cultura' | 'gastronomia' | 'alojamientos' | 'aventura';
 
 interface ThemeConfig {
   id: DirectoryThemeId;
@@ -18,14 +18,25 @@ interface ThemeConfig {
 const themes: ThemeConfig[] = [
   {
     id: 'noche',
-    category: 'cultura-noche',
+    category: 'noche',
     pillLabel: 'Viví la Noche',
-    eyebrow: 'Boliches · Resto Bares · Cultura Nocturna',
+    eyebrow: 'Boliches · Resto Bares · Música y Encuentros',
     headlinePrimary: 'VIVÍ LA NOCHE',
     headlineAccent: 'EN ORÁN',
     subtitle:
-      'Boliches, resto bares, cine en 3D y espacios culturales que encienden el pulso nocturno del norte salteño.',
-    count: DIRECTORY_ITEMS.filter((i) => i.category === 'cultura-noche').length,
+      'Boliches, resto bares y música para disfrutar el pulso nocturno y los fines de semana en el norte salteño.',
+    count: DIRECTORY_ITEMS.filter((i) => i.category === 'noche').length,
+  },
+  {
+    id: 'cultura',
+    category: 'cultura',
+    pillLabel: 'Cultura y Patrimonio',
+    eyebrow: 'Cine 3D · Museos · Memoria Oranense',
+    headlinePrimary: 'CULTURA Y PATRIMONIO',
+    headlineAccent: 'DE ORÁN',
+    subtitle:
+      'Espacios emblemáticos que resguardan la memoria ferroviaria, el cine en 3D, los talleres artísticos y la identidad viva de la ciudad.',
+    count: DIRECTORY_ITEMS.filter((i) => i.category === 'cultura').length,
   },
   {
     id: 'gastronomia',
@@ -63,7 +74,8 @@ const themes: ThemeConfig[] = [
 ];
 
 const categoryToTheme: Record<DirectoryCategory, DirectoryThemeId> = {
-  'cultura-noche': 'noche',
+  noche: 'noche',
+  cultura: 'cultura',
   gastronomia: 'gastronomia',
   alojamientos: 'alojamientos',
   aventura: 'aventura',
@@ -72,13 +84,21 @@ const categoryToTheme: Record<DirectoryCategory, DirectoryThemeId> = {
 const getNightBadge = (id: string, subcategory: string): string => {
   if (id === 'blum-oran' || id === 'la-tropi') return 'BOLICHE';
   if (id === 'voodoo-resto-bar') return 'RESTO BAR';
-  if (id === 'casa-de-la-cultura-incaa' || id === 'museo-regional-ex-estacion') return 'CULTURA';
+  return subcategory.toUpperCase();
+};
+
+const getCultureBadge = (id: string, subcategory: string): string => {
+  if (id === 'casa-de-la-cultura-incaa') return 'CINE 3D · CULTURA';
+  if (id === 'museo-regional-ex-estacion') return 'MUSEO · PATRIMONIO';
   return subcategory.toUpperCase();
 };
 
 const getBadgeLabel = (item: (typeof DIRECTORY_ITEMS)[number]): string => {
-  if (item.category === 'cultura-noche') {
+  if (item.category === 'noche') {
     return getNightBadge(item.id, item.subcategory);
+  }
+  if (item.category === 'cultura') {
+    return getCultureBadge(item.id, item.subcategory);
   }
   return item.subcategory.toUpperCase();
 };
@@ -432,6 +452,83 @@ const getBadgeLabel = (item: (typeof DIRECTORY_ITEMS)[number]): string => {
   }
 
   /* =====================================================================
+     THEME 2: CULTURA (Cultura y Patrimonio de Orán — Plum Obsidian + Gold & Lapacho)
+     ===================================================================== */
+  .chameleon-directory[data-theme='cultura'] {
+    background-color: #190d16;
+  }
+
+  .chameleon-directory[data-theme='cultura'] .chameleon-grid {
+    background-image:
+      linear-gradient(to right, rgba(240, 194, 91, 0.075) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(200, 75, 130, 0.075) 1px, transparent 1px);
+  }
+
+  .chameleon-directory[data-theme='cultura'] .chameleon-aura-primary {
+    background: radial-gradient(circle, rgba(240, 194, 91, 0.24) 0%, rgba(200, 75, 130, 0.18) 54%, transparent 76%);
+  }
+
+  .chameleon-directory[data-theme='cultura'] .chameleon-aura-secondary {
+    background: radial-gradient(circle, rgba(200, 75, 130, 0.24) 0%, transparent 72%);
+  }
+
+  .chameleon-directory[data-theme='cultura'] .chameleon-eyebrow {
+    color: #f0c25b;
+  }
+
+  .chameleon-directory[data-theme='cultura'] .chameleon-headline-accent {
+    background: linear-gradient(90deg, #f0c25b 0%, #f598bf 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 24px rgba(240, 194, 91, 0.42));
+  }
+
+  .chameleon-directory[data-theme='cultura'] .chameleon-card {
+    background-color: #251320;
+    border-color: rgba(240, 194, 91, 0.24);
+  }
+
+  .chameleon-directory[data-theme='cultura'] .chameleon-card:hover {
+    border-color: rgba(240, 194, 91, 0.58);
+    box-shadow: 0 20px 44px -14px rgba(200, 75, 130, 0.36);
+  }
+
+  .chameleon-directory[data-theme='cultura'] .chameleon-card-banner {
+    background: linear-gradient(135deg, rgba(200, 75, 130, 0.28) 0%, rgba(37, 19, 32, 0.95) 75%);
+  }
+
+  .chameleon-directory[data-theme='cultura'] .chameleon-badge {
+    border-color: rgba(240, 194, 91, 0.5);
+    background-color: rgba(200, 75, 130, 0.28);
+    color: #fde6b0;
+  }
+
+  .chameleon-directory[data-theme='cultura'] .chameleon-pin-icon,
+  .chameleon-directory[data-theme='cultura'] .chameleon-card-monogram {
+    color: #f0c25b;
+  }
+
+  .chameleon-directory[data-theme='cultura'] .chameleon-cta {
+    border-color: rgba(240, 194, 91, 0.48);
+    background-color: rgba(200, 75, 130, 0.2);
+    color: #fde6b0;
+  }
+
+  .chameleon-directory[data-theme='cultura'] .chameleon-cta:hover {
+    background-color: #d69a2d;
+    border-color: #f0c25b;
+    color: #190d16;
+    box-shadow: 0 0 22px rgba(240, 194, 91, 0.45);
+  }
+
+  .chameleon-directory[data-theme='cultura'] .chameleon-callout-icon {
+    border-color: rgba(240, 194, 91, 0.42);
+    background-color: rgba(200, 75, 130, 0.22);
+    color: #f0c25b;
+  }
+
+  /* =====================================================================
      THEME 2: GASTRONOMIA (Sabores de Orán — Warm Espresso + Golden Amber)
      ===================================================================== */
   .chameleon-directory[data-theme='gastronomia'] {
@@ -680,6 +777,13 @@ const getBadgeLabel = (item: (typeof DIRECTORY_ITEMS)[number]): string => {
     box-shadow: 0 0 24px rgba(216, 110, 255, 0.42);
   }
 
+  .chameleon-pill[data-dir-filter='cultura'][data-active='true'] {
+    border-color: #f0c25b;
+    background-color: rgba(200, 75, 130, 0.34);
+    color: #ffffff;
+    box-shadow: 0 0 24px rgba(240, 194, 91, 0.36);
+  }
+
   .chameleon-pill[data-dir-filter='gastronomia'][data-active='true'] {
     border-color: #fbbf24;
     background-color: rgba(217, 119, 6, 0.34);
@@ -716,7 +820,7 @@ const getBadgeLabel = (item: (typeof DIRECTORY_ITEMS)[number]): string => {
     const countLabel = section.querySelector<HTMLElement>('[data-dir-count]');
 
     const applyTheme = (themeId: string): void => {
-      const validThemes = ['noche', 'gastronomia', 'alojamientos', 'aventura'];
+      const validThemes = ['noche', 'cultura', 'gastronomia', 'alojamientos', 'aventura'];
       const safeTheme = validThemes.includes(themeId) ? themeId : 'noche';
       section.setAttribute('data-theme', safeTheme);
 

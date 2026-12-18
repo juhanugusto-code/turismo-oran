@@ -207,19 +207,40 @@ describe('Birdwatching — Orán, Paraíso de las Aves', () => {
 });
 
 describe('Scalable Directory, Cultural Events & Curated Gallery', () => {
-  it('populates every directory category with unique verified items', () => {
+  it('populates all 5 directory categories cleanly, keeping nightlife separate from culture', () => {
     const categories: DirectoryCategory[] = [
+      'noche',
+      'cultura',
       'gastronomia',
       'alojamientos',
-      'cultura-noche',
       'aventura',
     ];
 
     for (const category of categories) {
       expect(DIRECTORY_CATEGORY_LABELS[category]).toBeTruthy();
       const items = DIRECTORY_ITEMS.filter((item) => item.category === category);
-      expect(items.length).toBeGreaterThanOrEqual(3);
+      expect(items.length).toBeGreaterThanOrEqual(2);
     }
+
+    const nightItems = DIRECTORY_ITEMS.filter((item) => item.category === 'noche');
+    expect(nightItems.map((item) => item.id)).toEqual([
+      'blum-oran',
+      'la-tropi',
+      'voodoo-resto-bar',
+    ]);
+    expect(nightItems.some((item) => item.id.includes('casa-de-la-cultura'))).toBe(false);
+    expect(nightItems.some((item) => item.id.includes('museo'))).toBe(false);
+
+    const cultureItems = DIRECTORY_ITEMS.filter((item) => item.category === 'cultura');
+    expect(cultureItems.map((item) => item.id)).toEqual([
+      'casa-de-la-cultura-incaa',
+      'museo-regional-ex-estacion',
+    ]);
+
+    const casaCultura = cultureItems.find((item) => item.id === 'casa-de-la-cultura-incaa');
+    expect(casaCultura?.image).toBe('/images/oran/casa-cultura.webp');
+    const museoRegional = cultureItems.find((item) => item.id === 'museo-regional-ex-estacion');
+    expect(museoRegional?.image).toBe('/images/oran/museo-estacion-oran.webp');
 
     const ids = new Set(DIRECTORY_ITEMS.map((item) => item.id));
     expect(ids.size).toBe(DIRECTORY_ITEMS.length);

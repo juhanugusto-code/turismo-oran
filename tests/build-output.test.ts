@@ -83,6 +83,8 @@ describe('Static build output verification (dist/)', () => {
 
     expect(html).toContain('Outfit');
     expect(html).toContain('VIVÍ LA NOCHE');
+    expect(html).toContain('CULTURA Y PATRIMONIO');
+    expect(html).toContain('data-dir-filter="cultura"');
     expect(html).toContain('SABORES');
     expect(html).toContain('HOSPEDAJES');
     expect(html).toContain('AVENTURA');

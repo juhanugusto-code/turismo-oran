@@ -136,9 +136,10 @@ export interface BirdwatchingMetrics {
 }
 
 export type DirectoryCategory =
+  | 'noche'
+  | 'cultura'
   | 'gastronomia'
   | 'alojamientos'
-  | 'cultura-noche'
   | 'aventura';
 
 export interface DirectoryItem {
