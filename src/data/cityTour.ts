@@ -1,4 +1,4 @@
-import type { ArtisanProduct, CircuitStop } from './types';
+import type { ArtisanProduct, CircuitStop, CityTourExperiencePhoto } from './types';
 
 /**
  * Editorial metadata for the official Casco Histórico walking & cultural circuit.
@@ -205,5 +205,79 @@ export const ARTISAN_PRODUCTS: ArtisanProduct[] = [
     name: 'Chancaca tradicional',
     category: 'Patrimonio dulce',
     description: 'Bloque sólido de jugo de caña cocido a fuego lento, presente en la mesa criolla del norte.',
+  },
+];
+
+/**
+ * Curated live excursion gallery ("Así se vive el City Tour") featuring real
+ * guided tour moments across nurseries, rose gardens, birdwatching stops,
+ * cane fields, and the Tecnicatura en Turismo host team.
+ */
+export const CITY_TOUR_EXPERIENCE_GALLERY: CityTourExperiencePhoto[] = [
+  {
+    id: 'ct-avistaje-retrato',
+    featured: true,
+    tag: 'Avistaje Guiado',
+    title: 'Observación de flora y aves',
+    caption:
+      'Conectar con la naturaleza oranense: experiencia guiada con binoculares bajo el marco de árboles frutales y lapachos.',
+    image: '/images/oran/ct-avistaje-retrato.webp',
+  },
+  {
+    id: 'ct-rosedal-lapachos',
+    featured: true,
+    tag: 'Viveros y Rosedales',
+    title: 'Postales entre rosas y lapachos',
+    caption:
+      'Recorrido por quintas y viveros locales donde el amarillo de los rosedales se funde con los lapachos rosados en flor.',
+    image: '/images/oran/ct-rosedal-lapachos.webp',
+  },
+  {
+    id: 'ct-avistaje-grupo',
+    tag: 'Naturaleza Viva',
+    title: 'Interpretación ambiental en grupo',
+    caption:
+      'Guías especializados acompañando la observación de aves nativas durante la parada natural del circuito.',
+    image: '/images/oran/ct-avistaje-grupo.webp',
+  },
+  {
+    id: 'ct-sendero-vivero',
+    tag: 'Paseo Familiar',
+    title: 'Caminatas por senderos y quintas',
+    caption:
+      'Un recorrido pensado para todas las edades descubriendo la riqueza botánica y productiva de Orán.',
+    image: '/images/oran/ct-sendero-vivero.webp',
+  },
+  {
+    id: 'ct-anfitriones-tecnicatura',
+    tag: 'Anfitriones Locales',
+    title: 'Equipo junto a la Tecnicatura en Turismo',
+    caption:
+      'Jóvenes anfitriones y coordinadores acompañando cada posta del City Tour con calidez e identidad oranense.',
+    image: '/images/oran/ct-anfitriones-tecnicatura.webp',
+  },
+  {
+    id: 'ct-arado-historico',
+    tag: 'Memoria Productiva',
+    title: 'Herramientas e historia agrícola',
+    caption:
+      'Demostración de antiguos implementos de labranza que narran las raíces productivas de nuestra tierra.',
+    image: '/images/oran/ct-arado-historico.webp',
+  },
+  {
+    id: 'ct-circuito-canero',
+    tag: 'Tradición Cañera',
+    title: 'Encuentro entre yungas y cañaverales',
+    caption:
+      'Vecinos y visitantes compartiendo la cosecha de caña dulce en el tramo rural del recorrido.',
+    image: '/images/oran/ct-circuito-canero.webp',
+  },
+  {
+    id: 'ct-bus-citricos',
+    tag: 'Excursión Accesible',
+    title: 'Sabores recién cosechados',
+    caption:
+      'Circuito grupal en transporte accesible regresando con cítricos frescos y productos directos de la quinta.',
+    image: '/images/oran/ct-bus-citricos.webp',
   },
 ];

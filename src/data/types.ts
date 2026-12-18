@@ -90,6 +90,15 @@ export interface ArtisanProduct {
   description: string;
 }
 
+export interface CityTourExperiencePhoto {
+  id: string;
+  title: string;
+  tag: string;
+  caption: string;
+  image: string;
+  featured?: boolean;
+}
+
 export type BirdCategory = 'yunguenas' | 'chaquenas' | 'migratorias';
 
 export interface BirdSpecies {

@@ -11,6 +11,7 @@ dist/
 # Raw local photography & editorial source assets (kept on disk, excluded from git)
 FOTOS/
 FOTOS NUEVAS/
+FOTITO/
 MATERIAL/
 
 # Root brand source PNGs (optimized derivatives live in public/images/oran/)

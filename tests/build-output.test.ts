@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { FEATURED_BIRDS } from '@/data/birds';
+import { CITY_TOUR_EXPERIENCE_GALLERY } from '@/data/cityTour';
 
 const distDir = path.join(process.cwd(), 'dist');
 const indexHtmlPath = path.join(distDir, 'index.html');
@@ -115,11 +116,37 @@ describe('Static build output verification (dist/)', () => {
     }
   });
 
-  it('does not leak raw FOTOS/, FOTOS NUEVAS/, or MATERIAL/ source paths into dist/index.html', () => {
+  it('ships all 8 City Tour live excursion ct-*.webp assets in dist/ and renders the showcase + lightbox', () => {
+    const html = fs.readFileSync(indexHtmlPath, 'utf-8');
+
+    expect(html).toContain('EXPERIENCIA GUIADA EN PRIMERA PERSONA');
+    expect(html).toContain('ASÍ SE VIVE EL');
+    expect(html).toContain('8 postales reales · Tocá cualquier foto para ampliar');
+    expect(html).toContain('id="city-tour-lightbox"');
+
+    expect(CITY_TOUR_EXPERIENCE_GALLERY).toHaveLength(8);
+
+    for (const photo of CITY_TOUR_EXPERIENCE_GALLERY) {
+      expect(photo.image).toMatch(/^\/images\/oran\/ct-[a-z0-9-]+\.webp$/);
+      expect(html, `Expected dist/index.html to render ${photo.image}`).toContain(photo.image);
+      expect(html, `Expected dist/index.html to render title "${photo.title}"`).toContain(
+        photo.title
+      );
+
+      const resolvedPath = path.join(distDir, photo.image.replace(/^\//, ''));
+      expect(
+        fs.existsSync(resolvedPath),
+        `Expected built City Tour gallery asset to exist in dist/: ${resolvedPath}`
+      ).toBe(true);
+    }
+  });
+
+  it('does not leak raw FOTOS/, FOTOS NUEVAS/, FOTITO/, or MATERIAL/ source paths into dist/index.html', () => {
     const html = fs.readFileSync(indexHtmlPath, 'utf-8');
 
     expect(html).not.toMatch(/FOTOS\//i);
     expect(html).not.toMatch(/FOTOS NUEVAS\//i);
+    expect(html).not.toMatch(/FOTITO\//i);
     expect(html).not.toMatch(/MATERIAL\//i);
   });
 });

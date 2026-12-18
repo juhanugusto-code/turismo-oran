@@ -261,6 +261,64 @@ const ASSET_SPECS = [
     width: 1000,
     quality: 84,
   },
+  // T10: 8 real City Tour excursion photos from FOTITO/Photos-1-001 (14)/ (READ-ONLY sources)
+  {
+    source: 'FOTITO/Photos-1-001 (14)/IMG_8072.JPG',
+    output: 'ct-avistaje-retrato.webp',
+    kind: 'photo',
+    width: 1200,
+    quality: 84,
+  },
+  {
+    source: 'FOTITO/Photos-1-001 (14)/IMG_8068.JPG',
+    output: 'ct-rosedal-lapachos.webp',
+    kind: 'photo',
+    width: 1200,
+    quality: 84,
+  },
+  {
+    source: 'FOTITO/Photos-1-001 (14)/IMG_8065.JPG',
+    output: 'ct-avistaje-grupo.webp',
+    kind: 'photo',
+    width: 1200,
+    quality: 84,
+  },
+  {
+    source: 'FOTITO/Photos-1-001 (14)/IMG_8070.JPG',
+    output: 'ct-sendero-vivero.webp',
+    kind: 'photo',
+    width: 1200,
+    quality: 84,
+  },
+  {
+    source: 'FOTITO/Photos-1-001 (14)/IMG_8071.JPG',
+    output: 'ct-anfitriones-tecnicatura.webp',
+    kind: 'photo',
+    width: 1200,
+    quality: 84,
+    crop: { leftPct: 0, topPct: 0, rightPct: 0, bottomPct: 0.08 },
+  },
+  {
+    source: 'FOTITO/Photos-1-001 (14)/IMG_8067.JPG',
+    output: 'ct-arado-historico.webp',
+    kind: 'photo',
+    width: 1200,
+    quality: 84,
+  },
+  {
+    source: 'FOTITO/Photos-1-001 (14)/IMG_8066.JPG',
+    output: 'ct-circuito-canero.webp',
+    kind: 'photo',
+    width: 1200,
+    quality: 84,
+  },
+  {
+    source: 'FOTITO/Photos-1-001 (14)/IMG_8069.JPG',
+    output: 'ct-bus-citricos.webp',
+    kind: 'photo',
+    width: 1200,
+    quality: 84,
+  },
 ];
 
 async function fileExists(filePath) {

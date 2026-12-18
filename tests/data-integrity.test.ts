@@ -15,6 +15,7 @@ import {
 import {
   ARTISAN_PRODUCTS,
   ARTISAN_SHOWCASE_IMAGE,
+  CITY_TOUR_EXPERIENCE_GALLERY,
   CITY_TOUR_META,
   CITY_TOUR_STOPS,
 } from '@/data/cityTour';
@@ -120,6 +121,37 @@ describe('City Tour — Casco Histórico & Paseo de Artesanos', () => {
     expect(names.some((n) => n.includes('mermeladas'))).toBe(true);
     expect(names.some((n) => n.includes('chancaca'))).toBe(true);
     expect(ARTISAN_SHOWCASE_IMAGE).toBe('/images/oran/artesanias-madera.webp');
+  });
+
+  it('curates all 8 live City Tour excursion photos with 2 featured leads and verified ct-*.webp assets', () => {
+    expect(CITY_TOUR_EXPERIENCE_GALLERY).toHaveLength(8);
+
+    const featured = CITY_TOUR_EXPERIENCE_GALLERY.filter((item) => item.featured);
+    expect(featured).toHaveLength(2);
+    expect(featured.map((item) => item.id)).toEqual([
+      'ct-avistaje-retrato',
+      'ct-rosedal-lapachos',
+    ]);
+
+    const expectedIds = [
+      'ct-avistaje-retrato',
+      'ct-rosedal-lapachos',
+      'ct-avistaje-grupo',
+      'ct-sendero-vivero',
+      'ct-anfitriones-tecnicatura',
+      'ct-arado-historico',
+      'ct-circuito-canero',
+      'ct-bus-citricos',
+    ];
+    expect(CITY_TOUR_EXPERIENCE_GALLERY.map((item) => item.id)).toEqual(expectedIds);
+
+    for (const photo of CITY_TOUR_EXPERIENCE_GALLERY) {
+      expect(photo.title.trim().length).toBeGreaterThan(5);
+      expect(photo.tag.trim().length).toBeGreaterThan(3);
+      expect(photo.caption.trim().length).toBeGreaterThan(20);
+      expect(photo.image).toBe(`/images/oran/${photo.id}.webp`);
+      assertLocalImageExists(photo.image);
+    }
   });
 });
 
@@ -311,6 +343,7 @@ describe('Local WebP asset integrity across all data modules', () => {
       HERO_MEDIA.secondary,
       ...CITY_PILLARS.map((p) => p.image),
       ...CITY_TOUR_STOPS.map((s) => s.image),
+      ...CITY_TOUR_EXPERIENCE_GALLERY.map((p) => p.image),
       ARTISAN_SHOWCASE_IMAGE,
       BIRDWATCHING_SHOWCASE_IMAGE,
       ...FEATURED_BIRDS.map((b) => b.image),

@@ -2,6 +2,7 @@
 import {
   ARTISAN_PRODUCTS,
   ARTISAN_SHOWCASE_IMAGE,
+  CITY_TOUR_EXPERIENCE_GALLERY,
   CITY_TOUR_META,
   CITY_TOUR_STOPS,
 } from '@/data/cityTour';
@@ -11,6 +12,18 @@ const heritageSubtitles: Record<string, string> = {
   cabildo: 'Jura de la Independencia · 15 de Agosto',
   culture: 'Cine 3D, Anfiteatro y Punto Digital',
 };
+
+const indexedExperienceGallery = CITY_TOUR_EXPERIENCE_GALLERY.map((photo, index) => ({
+  ...photo,
+  index,
+  numLabel: String(index + 1).padStart(2, '0'),
+}));
+
+const totalExperienceLabel = String(indexedExperienceGallery.length).padStart(2, '0');
+const featuredExperiencePhotos = indexedExperienceGallery.filter((photo) => photo.featured);
+const gridExperiencePhotos = indexedExperienceGallery.filter((photo) => !photo.featured);
+const mobileLeadPhoto = indexedExperienceGallery[0];
+const mobileCarouselPhotos = indexedExperienceGallery.slice(1);
 ---
 
 <section
@@ -429,6 +442,311 @@ const heritageSubtitles: Record<string, string> = {
       </div>
     </div>
 
+    <!-- Live Excursion Gallery: Así se vive el City Tour — Postales Reales del Recorrido -->
+    <div
+      class="mt-14 sm:mt-20 reveal"
+      aria-labelledby="city-tour-experiencia-titulo"
+      data-city-tour-gallery
+    >
+      <!-- Section Sub-Header -->
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl">
+          <p class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.22em] text-yungas-800">
+            <span
+              class="h-2 w-2 rounded-full bg-oran-emerald shadow-[0_0_10px_rgba(0,153,68,0.7)]"
+              aria-hidden="true"
+            />
+            EXPERIENCIA GUIADA EN PRIMERA PERSONA
+          </p>
+          <h3
+            id="city-tour-experiencia-titulo"
+            class="mt-2.5 font-display text-3xl font-black uppercase leading-[1.02] tracking-tight text-yungas-950 sm:text-5xl"
+          >
+            ASÍ SE VIVE EL{' '}
+            <span class="bg-gradient-to-r from-[#B37516] via-[#D69A2D] to-[#173F2B] bg-clip-text text-transparent">
+              CITY TOUR
+            </span>
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink-600 sm:text-base">
+            Postales reales del recorrido junto a vecinos, visitantes, guías ambientales y la
+            Tecnicatura en Turismo entre viveros, rosedales, cañaverales y reservas de Yungas.
+          </p>
+        </div>
+
+        <div class="shrink-0">
+          <span class="inline-flex items-center gap-2 rounded-full border border-amber-gold/40 bg-white/88 px-4 py-2 font-mono text-xs font-semibold text-yungas-950 shadow-sm backdrop-blur-md">
+            <svg
+              class="h-3.5 w-3.5 text-[#B37516]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+            <span>8 postales reales · Tocá cualquier foto para ampliar</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Desktop (md+) Editorial Bento Grid -->
+      <div class="mt-8 hidden md:block">
+        <!-- Top Row: 2 Featured Lead Showcase Cards (16:10) -->
+        <div class="grid md:grid-cols-2 gap-6">
+          {
+            featuredExperiencePhotos.map((photo) => (
+              <button
+                type="button"
+                data-ct-photo-trigger
+                data-ct-photo-index={photo.index}
+                data-tilt-max="1.8"
+                aria-label={`Ampliar postal ${photo.numLabel} de ${totalExperienceLabel}: ${photo.title}`}
+                class="card-luxury group relative aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-3xl border-2 border-white/95 bg-[#071A11] text-left ring-1 ring-amber-gold/35 shadow-[0_22px_55px_rgba(14,41,28,0.16)] focus-visible:outline-2 focus-visible:outline-amber-gold"
+              >
+                <img
+                  src={photo.image}
+                  alt={`${photo.title} — ${photo.caption}`}
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071A11]/92 via-[#071A11]/35 to-[#071A11]/10 transition-opacity duration-300 group-hover:opacity-95"
+                  aria-hidden="true"
+                />
+
+                <!-- Top Row Badges: Glowing Category Pill + Hover Expand Badge -->
+                <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-3">
+                  <span class="rounded-full border border-amber-glow/55 bg-[#071A11]/82 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-amber-glow shadow-[0_0_18px_rgba(240,194,91,0.28)] backdrop-blur-md">
+                    {photo.tag}
+                  </span>
+                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-[#071A11]/75 text-parchment-50 opacity-75 backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:border-amber-glow/75 group-hover:text-amber-glow group-hover:opacity-100">
+                    <svg
+                      class="h-4 w-4"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="15 3 21 3 21 9" />
+                      <polyline points="9 21 3 21 3 15" />
+                      <line x1="21" y1="3" x2="14" y2="10" />
+                      <line x1="3" y1="21" x2="10" y2="14" />
+                    </svg>
+                  </span>
+                </div>
+
+                <!-- Editorial Title & Caption Overlay -->
+                <div class="absolute inset-x-5 bottom-5">
+                  <p class="font-display text-xl font-extrabold leading-snug text-white lg:text-2xl">
+                    {photo.title}
+                  </p>
+                  <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-parchment-100/85 lg:text-sm">
+                    {photo.caption}
+                  </p>
+                </div>
+              </button>
+            ))
+          }
+        </div>
+
+        <!-- Bottom Row: 6 Excursion Cards in 3x2 (4:3) Grid -->
+        <div class="grid md:grid-cols-3 gap-5 mt-5">
+          {
+            gridExperiencePhotos.map((photo) => (
+              <button
+                type="button"
+                data-ct-photo-trigger
+                data-ct-photo-index={photo.index}
+                data-tilt-max="2"
+                aria-label={`Ampliar postal ${photo.numLabel} de ${totalExperienceLabel}: ${photo.title}`}
+                class="card-luxury group relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-2xl border-2 border-white/90 bg-[#071A11] text-left ring-1 ring-amber-gold/30 shadow-[0_16px_42px_rgba(14,41,28,0.13)] focus-visible:outline-2 focus-visible:outline-amber-gold"
+              >
+                <img
+                  src={photo.image}
+                  alt={`${photo.title} — ${photo.caption}`}
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071A11]/90 via-[#071A11]/25 to-transparent transition-opacity duration-300 group-hover:opacity-95"
+                  aria-hidden="true"
+                />
+
+                <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                  <span class="rounded-full border border-white/25 bg-[#071A11]/80 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-amber-glow backdrop-blur-md">
+                    {photo.tag}
+                  </span>
+                  <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#071A11]/75 text-parchment-50 opacity-0 backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:border-amber-glow/75 group-hover:text-amber-glow group-hover:opacity-100">
+                    <svg
+                      class="h-3.5 w-3.5"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="15 3 21 3 21 9" />
+                      <polyline points="9 21 3 21 3 15" />
+                      <line x1="21" y1="3" x2="14" y2="10" />
+                      <line x1="3" y1="21" x2="10" y2="14" />
+                    </svg>
+                  </span>
+                </div>
+
+                <div class="absolute inset-x-4 bottom-4">
+                  <p class="font-display text-base font-bold leading-snug text-white lg:text-lg">
+                    {photo.title}
+                  </p>
+                  <p class="mt-1 line-clamp-1 text-xs text-parchment-100/80">
+                    {photo.caption}
+                  </p>
+                </div>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Mobile (< md) App-Like Experience: Full-Width Lead Card + Touch Snap-Carousel -->
+      <div class="mt-6 md:hidden">
+        {
+          mobileLeadPhoto && (
+            <button
+              type="button"
+              data-ct-photo-trigger
+              data-ct-photo-index={mobileLeadPhoto.index}
+              aria-label={`Ampliar postal ${mobileLeadPhoto.numLabel} de ${totalExperienceLabel}: ${mobileLeadPhoto.title}`}
+              class="card-luxury group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border-2 border-white/95 bg-[#071A11] text-left ring-1 ring-amber-gold/35 shadow-[0_18px_44px_rgba(14,41,28,0.16)]"
+            >
+              <img
+                src={mobileLeadPhoto.image}
+                alt={`${mobileLeadPhoto.title} — ${mobileLeadPhoto.caption}`}
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-active:scale-105"
+              />
+              <div
+                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071A11]/92 via-[#071A11]/30 to-transparent"
+                aria-hidden="true"
+              />
+
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span class="rounded-full border border-amber-glow/55 bg-[#071A11]/85 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-amber-glow shadow-[0_0_14px_rgba(240,194,91,0.28)] backdrop-blur-md">
+                  {mobileLeadPhoto.tag}
+                </span>
+                <span class="rounded-full border border-white/20 bg-[#071A11]/75 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-parchment-100 backdrop-blur-md tabular-nums-editorial">
+                  01 / {totalExperienceLabel}
+                </span>
+              </div>
+
+              <div class="absolute inset-x-4 bottom-3.5">
+                <p class="font-display text-lg font-extrabold leading-snug text-white">
+                  {mobileLeadPhoto.title}
+                </p>
+                <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-parchment-100/85">
+                  {mobileLeadPhoto.caption}
+                </p>
+              </div>
+            </button>
+          )
+        }
+
+        <!-- Sleek One-Thumb Swipe Cue -->
+        <div class="mt-4 mb-2.5 flex items-center justify-between px-0.5">
+          <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-yungas-800">
+            <span class="h-1.5 w-1.5 rounded-full bg-amber-gold" aria-hidden="true" />
+            Deslizá las postales reales
+          </span>
+          <span class="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#9E6814] tabular-nums-editorial">
+            <span>02 — {totalExperienceLabel}</span>
+            <svg
+              class="h-3.5 w-3.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+          </span>
+        </div>
+
+        <!-- Horizontal Touch Snap-Carousel for Remaining 7 Cards -->
+        <div
+          class="flex gap-3.5 overflow-x-auto snap-x snap-mandatory pb-3 -mx-4 px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          role="region"
+          aria-label="Carrusel táctil de postales del City Tour"
+        >
+          {
+            mobileCarouselPhotos.map((photo) => (
+              <button
+                type="button"
+                data-ct-photo-trigger
+                data-ct-photo-index={photo.index}
+                aria-label={`Ampliar postal ${photo.numLabel} de ${totalExperienceLabel}: ${photo.title}`}
+                class="card-luxury group relative aspect-[4/3] w-[78vw] max-w-[310px] shrink-0 snap-center overflow-hidden rounded-2xl border-2 border-white/90 bg-[#071A11] text-left ring-1 ring-amber-gold/30 shadow-[0_14px_34px_rgba(14,41,28,0.14)]"
+              >
+                <img
+                  src={photo.image}
+                  alt={`${photo.title} — ${photo.caption}`}
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-active:scale-105"
+                />
+                <div
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071A11]/90 via-[#071A11]/25 to-transparent"
+                  aria-hidden="true"
+                />
+
+                <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                  <span class="rounded-full border border-white/25 bg-[#071A11]/80 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.13em] text-amber-glow backdrop-blur-md">
+                    {photo.tag}
+                  </span>
+                  <span class="rounded-full border border-white/20 bg-[#071A11]/75 px-2 py-0.5 font-mono text-[10px] font-semibold text-parchment-100 backdrop-blur-md tabular-nums-editorial">
+                    {photo.numLabel} / {totalExperienceLabel}
+                  </span>
+                </div>
+
+                <div class="absolute inset-x-3.5 bottom-3.5">
+                  <p class="font-display text-base font-bold leading-snug text-white">
+                    {photo.title}
+                  </p>
+                  <p class="mt-0.5 line-clamp-1 text-xs text-parchment-100/80">
+                    {photo.caption}
+                  </p>
+                </div>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
     <!-- Stop 6 Spotlight Sub-Card: El Cedral & Paseo de Artesanos y Productores -->
     <div
       data-tilt-max="1.8"
@@ -558,6 +876,140 @@ const heritageSubtitles: Record<string, string> = {
       </div>
     </div>
   </div>
+
+  <!-- Dedicated Accessible Fullscreen Lightbox for City Tour Live Experience Gallery -->
+  <dialog
+    id="city-tour-lightbox"
+    aria-modal="true"
+    aria-labelledby="ct-lightbox-title"
+    data-ct-lightbox
+    class="m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 text-parchment-50 backdrop:bg-black/88 backdrop:backdrop-blur-md"
+  >
+    <div
+      class="flex h-full w-full flex-col justify-between bg-[#05110B]/90 p-4 sm:p-6 lg:p-8"
+      data-ct-lightbox-surface
+    >
+      <!-- Top Bar: 01 / 08 Index Badge + Tag Pill + Close Button -->
+      <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span
+            data-ct-lightbox-counter
+            class="rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-xs font-bold text-parchment-50 backdrop-blur-md tabular-nums-editorial"
+          >
+            01 / {totalExperienceLabel}
+          </span>
+          <span
+            data-ct-lightbox-tag
+            class="rounded-full border border-amber-glow/45 bg-amber-gold/20 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-amber-glow backdrop-blur-md"
+          >
+            City Tour
+          </span>
+        </div>
+
+        <button
+          type="button"
+          data-ct-lightbox-close
+          aria-label="Cerrar postal ampliada del City Tour"
+          class="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-yungas-950/85 text-parchment-50 backdrop-blur-md transition-all duration-200 hover:border-amber-glow hover:text-amber-glow active:scale-95"
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Center Image Stage + Tactile Prev / Next Controls -->
+      <div
+        class="relative mx-auto my-3 flex min-h-0 w-full max-w-6xl flex-1 items-center justify-center"
+        data-ct-lightbox-stage
+      >
+        <button
+          type="button"
+          data-ct-lightbox-prev
+          aria-label="Postal anterior del City Tour"
+          class="absolute left-0 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-yungas-950/85 text-parchment-50 shadow-lg backdrop-blur-md transition-all duration-200 hover:border-amber-glow hover:text-amber-glow active:scale-95 sm:left-2 sm:h-12 sm:w-12"
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+
+        <figure
+          class="flex max-h-full max-w-5xl flex-col items-center justify-center px-12 sm:px-16"
+          data-ct-lightbox-figure
+        >
+          <img
+            src={indexedExperienceGallery[0]?.image ?? ''}
+            alt={indexedExperienceGallery[0]?.title ?? ''}
+            data-ct-lightbox-img
+            class="max-h-[64dvh] w-auto max-w-full rounded-2xl border border-white/20 object-contain shadow-[0_24px_70px_rgba(0,0,0,0.65)] sm:max-h-[72dvh]"
+          />
+        </figure>
+
+        <button
+          type="button"
+          data-ct-lightbox-next
+          aria-label="Siguiente postal del City Tour"
+          class="absolute right-0 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-yungas-950/85 text-parchment-50 shadow-lg backdrop-blur-md transition-all duration-200 hover:border-amber-glow hover:text-amber-glow active:scale-95 sm:right-2 sm:h-12 sm:w-12"
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Caption Footer -->
+      <div class="mx-auto max-w-2xl text-center">
+        <h4
+          id="ct-lightbox-title"
+          data-ct-lightbox-title
+          class="font-display text-xl font-extrabold text-white sm:text-2xl"
+        >
+          {indexedExperienceGallery[0]?.title ?? ''}
+        </h4>
+        <p
+          data-ct-lightbox-caption
+          class="mt-1.5 text-sm leading-relaxed text-parchment-100/85 sm:text-base"
+        >
+          {indexedExperienceGallery[0]?.caption ?? ''}
+        </p>
+      </div>
+    </div>
+  </dialog>
+
+  <script
+    type="application/json"
+    data-ct-gallery-json
+    set:html={JSON.stringify(indexedExperienceGallery)}
+  />
 </section>
 
 <style>
@@ -641,6 +1093,12 @@ const heritageSubtitles: Record<string, string> = {
     animation: stopPanelReveal 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
+  #city-tour-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .stop-panel-animate {
       animation: none !important;
@@ -651,73 +1109,205 @@ const heritageSubtitles: Record<string, string> = {
 <script is:inline>
   (() => {
     const explorer = document.querySelector('[data-city-tour-explorer]');
-    if (!explorer) return;
+    if (explorer) {
+      const tabs = Array.from(explorer.querySelectorAll('[data-stop-tab]'));
+      const panels = Array.from(explorer.querySelectorAll('[data-stop-panel]'));
+      const jumpButtons = Array.from(explorer.querySelectorAll('[data-stop-jump]'));
 
-    const tabs = Array.from(explorer.querySelectorAll('[data-stop-tab]'));
-    const panels = Array.from(explorer.querySelectorAll('[data-stop-panel]'));
-    const jumpButtons = Array.from(explorer.querySelectorAll('[data-stop-jump]'));
+      if (tabs.length && panels.length) {
+        const activateStop = (targetIndex, focusTab = false) => {
+          const safeIndex = ((targetIndex % tabs.length) + tabs.length) % tabs.length;
 
-    if (!tabs.length || !panels.length) return;
+          tabs.forEach((tab, idx) => {
+            const isActive = idx === safeIndex;
+            tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            tab.setAttribute('data-active', isActive ? 'true' : 'false');
+            tab.setAttribute('tabindex', isActive ? '0' : '-1');
 
-    const activateStop = (targetIndex, focusTab = false) => {
-      const safeIndex = ((targetIndex % tabs.length) + tabs.length) % tabs.length;
+            if (isActive && focusTab) {
+              tab.focus();
+              tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+          });
 
-      tabs.forEach((tab, idx) => {
-        const isActive = idx === safeIndex;
-        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        tab.setAttribute('data-active', isActive ? 'true' : 'false');
-        tab.setAttribute('tabindex', isActive ? '0' : '-1');
+          panels.forEach((panel, idx) => {
+            const isActive = idx === safeIndex;
+            panel.hidden = !isActive;
+            panel.classList.remove('stop-panel-animate');
+            if (isActive) {
+              void panel.offsetWidth;
+              panel.classList.add('stop-panel-animate');
+            }
+          });
+        };
 
-        if (isActive && focusTab) {
-          tab.focus();
-          tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-        }
-      });
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const index = Number(tab.getAttribute('data-stop-index') || 0);
+            activateStop(index, false);
+          });
 
-      panels.forEach((panel, idx) => {
-        const isActive = idx === safeIndex;
-        panel.hidden = !isActive;
-        panel.classList.remove('stop-panel-animate');
-        if (isActive) {
-          void panel.offsetWidth;
-          panel.classList.add('stop-panel-animate');
-        }
-      });
+          tab.addEventListener('keydown', (event) => {
+            const current = Number(tab.getAttribute('data-stop-index') || 0);
+            if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+              event.preventDefault();
+              activateStop(current + 1, true);
+            } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+              event.preventDefault();
+              activateStop(current - 1, true);
+            } else if (event.key === 'Home') {
+              event.preventDefault();
+              activateStop(0, true);
+            } else if (event.key === 'End') {
+              event.preventDefault();
+              activateStop(tabs.length - 1, true);
+            }
+          });
+        });
+
+        jumpButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const index = Number(btn.getAttribute('data-stop-jump') || 0);
+            activateStop(index, false);
+            const activeTab = tabs[index];
+            if (activeTab) {
+              activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+          });
+        });
+      }
+    }
+
+    // City Tour Live Experience Lightbox
+    const section = document.getElementById('city-tour');
+    if (!section) return;
+
+    const jsonEl = section.querySelector('[data-ct-gallery-json]');
+    const dialog = section.querySelector('#city-tour-lightbox');
+    if (!jsonEl || !dialog) return;
+
+    let photos = [];
+    try {
+      photos = JSON.parse(jsonEl.textContent || '[]');
+    } catch {
+      photos = [];
+    }
+    if (!photos.length) return;
+
+    const triggers = Array.from(section.querySelectorAll('[data-ct-photo-trigger]'));
+    const surface = dialog.querySelector('[data-ct-lightbox-surface]');
+    const stage = dialog.querySelector('[data-ct-lightbox-stage]');
+    const figure = dialog.querySelector('[data-ct-lightbox-figure]');
+    const imgEl = dialog.querySelector('[data-ct-lightbox-img]');
+    const counterEl = dialog.querySelector('[data-ct-lightbox-counter]');
+    const tagEl = dialog.querySelector('[data-ct-lightbox-tag]');
+    const titleEl = dialog.querySelector('[data-ct-lightbox-title]');
+    const captionEl = dialog.querySelector('[data-ct-lightbox-caption]');
+    const prevBtn = dialog.querySelector('[data-ct-lightbox-prev]');
+    const nextBtn = dialog.querySelector('[data-ct-lightbox-next]');
+    const closeBtn = dialog.querySelector('[data-ct-lightbox-close]');
+
+    let currentIndex = 0;
+    let lastTrigger = null;
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    const totalPad = String(photos.length).padStart(2, '0');
+
+    const renderPhoto = (targetIndex) => {
+      const safeIdx = ((targetIndex % photos.length) + photos.length) % photos.length;
+      currentIndex = safeIdx;
+      const item = photos[safeIdx];
+      if (!item) return;
+
+      const currentPad = String(safeIdx + 1).padStart(2, '0');
+      if (imgEl) {
+        imgEl.setAttribute('src', item.image);
+        imgEl.setAttribute('alt', `${item.title} — ${item.caption}`);
+      }
+      if (counterEl) counterEl.textContent = `${currentPad} / ${totalPad}`;
+      if (tagEl) tagEl.textContent = item.tag;
+      if (titleEl) titleEl.textContent = item.title;
+      if (captionEl) captionEl.textContent = item.caption;
     };
 
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const index = Number(tab.getAttribute('data-stop-index') || 0);
-        activateStop(index, false);
-      });
+    const openLightbox = (index, triggerEl) => {
+      lastTrigger = triggerEl || null;
+      renderPhoto(index);
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    };
 
-      tab.addEventListener('keydown', (event) => {
-        const current = Number(tab.getAttribute('data-stop-index') || 0);
-        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-          event.preventDefault();
-          activateStop(current + 1, true);
-        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-          event.preventDefault();
-          activateStop(current - 1, true);
-        } else if (event.key === 'Home') {
-          event.preventDefault();
-          activateStop(0, true);
-        } else if (event.key === 'End') {
-          event.preventDefault();
-          activateStop(tabs.length - 1, true);
-        }
-      });
+    const closeLightbox = () => {
+      if (dialog.open) {
+        dialog.close();
+      }
+    };
+
+    dialog.addEventListener('close', () => {
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus({ preventScroll: true });
+      }
     });
 
-    jumpButtons.forEach((btn) => {
+    triggers.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const index = Number(btn.getAttribute('data-stop-jump') || 0);
-        activateStop(index, false);
-        const activeTab = tabs[index];
-        if (activeTab) {
-          activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-        }
+        const index = Number(btn.getAttribute('data-ct-photo-index') || 0);
+        openLightbox(index, btn);
       });
     });
+
+    if (prevBtn) prevBtn.addEventListener('click', () => renderPhoto(currentIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => renderPhoto(currentIndex + 1));
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        renderPhoto(currentIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        renderPhoto(currentIndex + 1);
+      } else if (event.key === 'Escape') {
+        closeLightbox();
+      }
+    });
+
+    dialog.addEventListener('click', (event) => {
+      const target = event.target;
+      if (target === dialog || target === surface || target === stage || target === figure) {
+        closeLightbox();
+      }
+    });
+
+    dialog.addEventListener(
+      'touchstart',
+      (event) => {
+        const touch = event.changedTouches && event.changedTouches[0];
+        if (!touch) return;
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+      },
+      { passive: true }
+    );
+
+    dialog.addEventListener(
+      'touchend',
+      (event) => {
+        const touch = event.changedTouches && event.changedTouches[0];
+        if (!touch) return;
+        const deltaX = touch.clientX - touchStartX;
+        const deltaY = touch.clientY - touchStartY;
+        if (Math.abs(deltaX) >= 42 && Math.abs(deltaX) > Math.abs(deltaY)) {
+          if (deltaX > 0) {
+            renderPhoto(currentIndex - 1);
+          } else {
+            renderPhoto(currentIndex + 1);
+          }
+        }
+      },
+      { passive: true }
+    );
   })();
 </script>
