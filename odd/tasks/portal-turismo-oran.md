@@ -76,7 +76,13 @@ The current `oran.gob.ar/turismo/` page is a generic WordPress/Elementor directo
     6. Rebuild `src/components/DirectorySection.astro` with **Chameleon Thematic Sub-Tabs** inspired by the municipal *Viví la Noche* reference but elevated to luxury polish: switching between **Viví la Noche** (neon violet/fuchsia dark grid + glowing title), **Gastronomía** (warm copper/amber dark gourmet + real dish photos), **Alojamientos** (midnight sapphire + champagne boutique), and **Aventura y Naturaleza** (emerald Yungas glow) dynamically transforms the entire section's theme, glow, typography accent, and card styling!
     7. Update tests (`tests/data-integrity.test.ts`, `tests/build-output.test.ts`), rebuild `dist/`, and verify 100% green.
   - **Applicable Checks**: `npm run optimize:assets`, `npm run build`, `npm test`, `npx astro check`.
-  - **Evidence**: Commit `61f1547` on `feat/portal-turismo-oran`. `npm run optimize:assets` -> 34 assets (13 new photos from `FOTOS NUEVAS/`, `hero-fondo-oran.webp` 371.4 KB); `npm run build` -> 1.22s; `npm test` -> 19/19 passed; `npx astro check` -> 0 errors, 0 warnings.
+  - **Evidence**: Commit `61f1547` on `feat/portal-turismo-oran` (followed by refinements `0669cbd`, `67814fa`, `6c1efee`, `6ded561`). `npm run optimize:assets` -> 34 assets; `npm run build` -> 1.11s; `npm test` -> 19/19 passed; `npx astro check` -> 0 errors, 0 warnings.
+
+- [x] **T10 — City Tour Live Experience Gallery (`FOTITO` 8 Real Excursion Photos + Bento/Swipe Showcase + Lightbox)**
+  - **Route**: `delegated` (multi-file asset pipeline, typed data, interactive Bento/Swipe + Lightbox gallery inside `CityTourSection.astro`, and tests; Writer trigger).
+  - **Scope**: Add `FOTITO/` to `.gitignore`; optimize all 8 real excursion photos (`FOTITO/Photos-1-001 (14)/IMG_8065.JPG`..`IMG_8072.JPG`) in `scripts/optimize-assets.mjs` into `public/images/oran/ct-*.webp`; add `CityTourPhoto` and `CITY_TOUR_EXPERIENCE_GALLERY` in `src/data/types.ts` and `src/data/cityTour.ts`; integrate the **"Así se vive el City Tour — Postales Reales del Recorrido"** module inside `src/components/CityTourSection.astro` (2 large featured lead cards + 6-card grid on desktop, smooth touch snap-carousel on mobile, and accessible `<dialog>` fullscreen lightbox with swipe/keyboard support); update `tests/data-integrity.test.ts` and `tests/build-output.test.ts`.
+  - **Applicable Checks**: `npm run optimize:assets`, `npm run build`, `npm test`, `npx astro check`.
+  - **Evidence**: Commit `7b1cb53` on `feat/portal-turismo-oran`. `npm run optimize:assets` -> 42 assets (all 8 `ct-*.webp` 164.1–244.4 KB); `npm run build` -> 1 page built to `dist/`; `npm test` -> 21/21 passed; `npx astro check` -> 0 errors, 0 warnings.
 
 ## Progress & Verification Log
 
