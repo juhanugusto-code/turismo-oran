@@ -1,0 +1,110 @@
+---
+import '@/styles/global.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  canonicalUrl?: string;
+}
+
+const {
+  title = 'Turismo Orán — Gerencia de Turismo | San Ramón de la Nueva Orán, Salta',
+  description = 'Portal oficial de la Gerencia de Turismo de San Ramón de la Nueva Orán, Salta. Descubrí la Selva de Yungas, el City Tour Casco Histórico, el Paraíso de las Aves (#1 de Argentina con 479 especies), gastronomía, alojamientos y cultura viva.',
+  ogImage = '/images/oran/og-turismo-oran.jpg',
+  canonicalUrl,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0E291C" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="Turismo Orán, San Ramón de la Nueva Orán, Salta, Selva de Yungas, Avistaje de Aves, Birdwatching Argentina, City Tour Orán, El Cedral, Gerencia de Turismo Orán"
+    />
+    <meta name="author" content="Gerencia de Turismo — Municipalidad de San Ramón de la Nueva Orán" />
+
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/oran/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/oran/favicon.png" />
+
+    <!-- OpenGraph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Turismo Orán — Municipalidad de Orán" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Gerencia de Turismo — San Ramón de la Nueva Orán, Salta, Argentina"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Google Fonts: Fraunces (Optical Serif), Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-parchment-50 text-ink-900 antialiased pb-24 md:pb-0">
+    <a
+      href="#contenido-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-yungas-950 focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-parchment-50 focus:shadow-float"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <slot />
+
+    <script is:inline>
+      (() => {
+        const revealNodes = document.querySelectorAll('.reveal, .reveal-stagger');
+        if (!revealNodes.length) return;
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+          revealNodes.forEach((node) => node.classList.add('is-visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px',
+          }
+        );
+
+        revealNodes.forEach((node) => observer.observe(node));
+      })();
+    </script>
+  </body>
+</html>

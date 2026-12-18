@@ -1,0 +1,27 @@
+{
+  "name": "portal-turismo-oran",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portal Web Oficial de la Gerencia de Turismo — Municipalidad de San Ramón de la Nueva Orán, Salta, Argentina.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/optimize-assets.mjs && astro build",
+    "preview": "astro preview",
+    "optimize:assets": "node scripts/optimize-assets.mjs",
+    "check": "astro check",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "astro": "^5.7.10",
+    "tailwindcss": "^4.1.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/node": "^26.6.12",
+    "sharp": "^0.34.1",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}
