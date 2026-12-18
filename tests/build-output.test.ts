@@ -72,10 +72,52 @@ describe('Static build output verification (dist/)', () => {
     expect(html).toContain('https://ebird.org/');
   });
 
-  it('does not leak raw FOTOS/ or MATERIAL/ source paths into dist/index.html', () => {
+  it('renders all 5 app tab panels, Outfit display font, Chameleon directory themes, and all 13 new photos', () => {
+    const html = fs.readFileSync(indexHtmlPath, 'utf-8');
+
+    for (const tabId of ['inicio', 'city-tour', 'aves', 'explorar', 'eventos']) {
+      expect(html, `Expected tab panel "${tabId}" in dist/index.html`).toContain(
+        `data-tab-panel="${tabId}"`
+      );
+    }
+
+    expect(html).toContain('Outfit');
+    expect(html).toContain('VIVÍ LA NOCHE');
+    expect(html).toContain('SABORES');
+    expect(html).toContain('HOSPEDAJES');
+    expect(html).toContain('AVENTURA');
+
+    const newT7Assets = [
+      '/images/oran/hero-fondo-oran.webp',
+      '/images/oran/iglesia-catedral.webp',
+      '/images/oran/plaza-pizarro.webp',
+      '/images/oran/monumento-fundador.webp',
+      '/images/oran/antiguo-cabildo.webp',
+      '/images/oran/casa-cultura.webp',
+      '/images/oran/corsos-color-nuevo.webp',
+      '/images/oran/festi-mango.webp',
+      '/images/oran/fiesta-patronal.webp',
+      '/images/oran/folclorisimo.webp',
+      '/images/oran/gastro-j-lomitos.webp',
+      '/images/oran/gastro-mira-como-te-como.webp',
+      '/images/oran/gastro-pena-grande.webp',
+    ];
+
+    for (const assetUrl of newT7Assets) {
+      expect(html, `Expected dist/index.html to reference ${assetUrl}`).toContain(assetUrl);
+      const resolvedPath = path.join(distDir, assetUrl.replace(/^\//, ''));
+      expect(
+        fs.existsSync(resolvedPath),
+        `Expected built T7 asset to exist on disk: ${resolvedPath}`
+      ).toBe(true);
+    }
+  });
+
+  it('does not leak raw FOTOS/, FOTOS NUEVAS/, or MATERIAL/ source paths into dist/index.html', () => {
     const html = fs.readFileSync(indexHtmlPath, 'utf-8');
 
     expect(html).not.toMatch(/FOTOS\//i);
+    expect(html).not.toMatch(/FOTOS NUEVAS\//i);
     expect(html).not.toMatch(/MATERIAL\//i);
   });
 });

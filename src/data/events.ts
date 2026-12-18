@@ -16,8 +16,8 @@ export const CULTURAL_EVENTS: CulturalEvent[] = [
       'Despliegue de vestuarios artesanales y música en vivo',
       'Convocatoria regional que reúne a familias y visitantes',
     ],
-    image: '/images/oran/corsos-pareja.webp',
-    imageAlt: 'Pareja con vestuario tradicional durante los Corsos Color de Orán',
+    image: '/images/oran/corsos-color-nuevo.webp',
+    imageAlt: 'Despliegue de comparsas y trajes en los Corsos Color de Orán',
     featured: true,
   },
   {
@@ -48,8 +48,8 @@ export const CULTURAL_EVENTS: CulturalEvent[] = [
       'Feria de productores, artesanos y emprendedores locales',
       'Escenario abierto con artistas y danzas del norte',
     ],
-    image: '/images/oran/cultura-viva-noche.webp',
-    imageAlt: 'Noche de música, gastronomía y encuentro comunitario en Orán',
+    image: '/images/oran/festi-mango.webp',
+    imageAlt: 'Festi Mango Orán, celebración de sabores tropicales y música del norte',
   },
   {
     id: 'folclorisimo',
@@ -63,8 +63,8 @@ export const CULTURAL_EVENTS: CulturalEvent[] = [
       'Referentes consagrados y nuevos talentos de la región',
       'Atmósfera peñera y hospitalidad oranense',
     ],
-    image: '/images/oran/hero-pimpim-culture.webp',
-    imageAlt: 'Expresión artística y danza tradicional en escenario oranense',
+    image: '/images/oran/folclorisimo.webp',
+    imageAlt: 'Escenario y danza tradicional en el festival Folclorísimo de Orán',
   },
   {
     id: 'fiesta-patronal-san-ramon-nonato',
@@ -78,8 +78,8 @@ export const CULTURAL_EVENTS: CulturalEvent[] = [
       'Celebraciones religiosas en la Iglesia Catedral y Plaza General Pizarro',
       'Actos oficiales, desfiles y espectáculos abiertos a la comunidad',
     ],
-    image: '/images/oran/plaza-catedral-lapachos.webp',
-    imageAlt: 'Plaza General Pizarro y Catedral de Orán rodeadas de lapachos en flor',
+    image: '/images/oran/fiesta-patronal.webp',
+    imageAlt: 'Fiesta Patronal de San Ramón Nonato y aniversario fundacional de Orán',
     featured: true,
   },
 ];

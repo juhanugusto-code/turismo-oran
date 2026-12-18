@@ -58,11 +58,11 @@ const {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <!-- Google Fonts: Fraunces (Optical Serif), Plus Jakarta Sans, JetBrains Mono -->
+    <!-- Google Fonts: Outfit (Modern Bold Display), Plus Jakarta Sans, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -150,33 +150,39 @@ const {
         window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
 
         // 3. Animated Eased Number Counters
-        const counterNodes = document.querySelectorAll('[data-count-to]');
-        if (counterNodes.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
-          const animateCounter = (el) => {
-            const target = parseInt(el.getAttribute('data-count-to') || '0', 10);
-            if (!Number.isFinite(target) || target <= 0) return;
-            const prefix = el.getAttribute('data-count-prefix') || '';
-            const suffix = el.getAttribute('data-count-suffix') || '';
-            const duration = target > 1000 ? 1250 : target > 100 ? 1100 : 850;
-            const startValue = target >= 1700 ? target - 120 : 0;
-            const startTime = performance.now();
+        const animateCounter = (el) => {
+          if (el.getAttribute('data-counted') === 'true') return;
+          const target = parseInt(el.getAttribute('data-count-to') || '0', 10);
+          if (!Number.isFinite(target) || target <= 0) return;
+          el.setAttribute('data-counted', 'true');
+          const prefix = el.getAttribute('data-count-prefix') || '';
+          const suffix = el.getAttribute('data-count-suffix') || '';
+          if (prefersReducedMotion) {
+            el.textContent = `${prefix}${target}${suffix}`;
+            return;
+          }
+          const duration = target > 1000 ? 1250 : target > 100 ? 1100 : 850;
+          const startValue = target >= 1700 ? target - 120 : 0;
+          const startTime = performance.now();
 
-            const tick = (now) => {
-              const elapsed = now - startTime;
-              const t = Math.min(1, elapsed / duration);
-              const eased = 1 - Math.pow(1 - t, 3);
-              const current = Math.round(startValue + (target - startValue) * eased);
-              el.textContent = `${prefix}${current}${suffix}`;
-              if (t < 1) {
-                window.requestAnimationFrame(tick);
-              } else {
-                el.textContent = `${prefix}${target}${suffix}`;
-              }
-            };
-
-            window.requestAnimationFrame(tick);
+          const tick = (now) => {
+            const elapsed = now - startTime;
+            const t = Math.min(1, elapsed / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            const current = Math.round(startValue + (target - startValue) * eased);
+            el.textContent = `${prefix}${current}${suffix}`;
+            if (t < 1) {
+              window.requestAnimationFrame(tick);
+            } else {
+              el.textContent = `${prefix}${target}${suffix}`;
+            }
           };
 
+          window.requestAnimationFrame(tick);
+        };
+
+        const counterNodes = document.querySelectorAll('[data-count-to]');
+        if (counterNodes.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
           const counterObserver = new IntersectionObserver(
             (entries) => {
               entries.forEach((entry) => {
@@ -192,7 +198,138 @@ const {
           counterNodes.forEach((node) => counterObserver.observe(node));
         }
 
-        // 4. Tactile 3D Tilt + Specular Spotlight Sheen on Desktop Pointer Hover
+        // 4. Premium 5-Tab App Navigation Controller
+        const tabPanels = Array.from(document.querySelectorAll('[data-tab-panel]'));
+        if (tabPanels.length) {
+          const validTabs = new Set(tabPanels.map((panel) => panel.getAttribute('data-tab-panel')));
+          const headerEl = document.querySelector('[data-site-header]');
+          const navLinks = Array.from(document.querySelectorAll('[data-nav-link], [data-dock-link]'));
+
+          const triggerPanelAnimations = (panel) => {
+            panel.querySelectorAll('.reveal, .reveal-stagger').forEach((node) => {
+              node.classList.add('is-visible');
+            });
+            panel.querySelectorAll('[data-count-to]').forEach((counter) => {
+              animateCounter(counter);
+            });
+          };
+
+          const switchAppTab = (rawTabId, options = {}) => {
+            const { scrollToTop = true, updateHash = true, scrollTargetId = null, directoryTheme = null } = options;
+            const targetTab = validTabs.has(rawTabId) ? rawTabId : 'inicio';
+
+            tabPanels.forEach((panel) => {
+              const panelId = panel.getAttribute('data-tab-panel');
+              const isMatch = panelId === targetTab;
+              if (isMatch) {
+                panel.classList.remove('tab-panel-hidden');
+                panel.removeAttribute('aria-hidden');
+                panel.classList.remove('tab-panel-enter');
+                void panel.offsetWidth;
+                panel.classList.add('tab-panel-enter');
+                triggerPanelAnimations(panel);
+              } else {
+                panel.classList.add('tab-panel-hidden');
+                panel.setAttribute('aria-hidden', 'true');
+                panel.classList.remove('tab-panel-enter');
+              }
+            });
+
+            navLinks.forEach((link) => {
+              const linkTab = link.getAttribute('data-switch-tab');
+              const isActive = linkTab === targetTab;
+              link.setAttribute('data-active', isActive ? 'true' : 'false');
+              if (isActive) {
+                link.setAttribute('aria-current', 'page');
+              } else {
+                link.removeAttribute('aria-current');
+              }
+            });
+
+            if (headerEl) {
+              headerEl.setAttribute('data-solid', targetTab === 'inicio' ? 'false' : 'true');
+            }
+
+            if (directoryTheme && targetTab === 'explorar') {
+              window.dispatchEvent(
+                new CustomEvent('oran:directory-theme', { detail: { theme: directoryTheme } })
+              );
+            }
+
+            if (updateHash && window.history && window.history.replaceState) {
+              const hash = scrollTargetId ? `#${scrollTargetId}` : `#${targetTab}`;
+              if (window.location.hash !== hash) {
+                window.history.replaceState(null, '', hash);
+              }
+            }
+
+            if (scrollTargetId) {
+              const targetEl = document.getElementById(scrollTargetId);
+              if (targetEl) {
+                window.requestAnimationFrame(() => {
+                  targetEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+                });
+              }
+            } else if (scrollToTop) {
+              window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            }
+
+            scheduleScrollUpdate();
+          };
+
+          // Delegate clicks on any [data-switch-tab] trigger across the entire page
+          document.addEventListener('click', (event) => {
+            const trigger = event.target instanceof Element ? event.target.closest('[data-switch-tab]') : null;
+            if (!trigger) return;
+            const tabId = trigger.getAttribute('data-switch-tab');
+            if (!tabId || !validTabs.has(tabId)) return;
+            event.preventDefault();
+            const directoryTheme = trigger.getAttribute('data-directory-theme');
+            const scrollTargetId = trigger.getAttribute('data-scroll-target');
+            switchAppTab(tabId, {
+              scrollToTop: !scrollTargetId,
+              updateHash: true,
+              scrollTargetId,
+              directoryTheme,
+            });
+          });
+
+          // Resolve initial URL hash on load
+          const resolveHash = (hashValue, isInitial = false) => {
+            const clean = (hashValue || '').replace(/^#/, '').trim();
+            if (!clean || clean === 'inicio' || clean === 'identidad') {
+              switchAppTab('inicio', {
+                scrollToTop: !isInitial && clean === 'inicio',
+                updateHash: false,
+                scrollTargetId: clean === 'identidad' ? 'identidad' : null,
+              });
+              return;
+            }
+            if (clean === 'contacto') {
+              if (isInitial) {
+                switchAppTab('inicio', { scrollToTop: false, updateHash: false, scrollTargetId: 'contacto' });
+              } else {
+                const contactEl = document.getElementById('contacto');
+                contactEl?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+              }
+              return;
+            }
+            if (clean === 'galeria') {
+              switchAppTab('eventos', { scrollToTop: false, updateHash: false, scrollTargetId: 'galeria' });
+              return;
+            }
+            if (validTabs.has(clean)) {
+              switchAppTab(clean, { scrollToTop: !isInitial, updateHash: false });
+              return;
+            }
+            switchAppTab('inicio', { scrollToTop: false, updateHash: false });
+          };
+
+          resolveHash(window.location.hash, true);
+          window.addEventListener('hashchange', () => resolveHash(window.location.hash, false));
+        }
+
+        // 5. Tactile 3D Tilt + Specular Spotlight Sheen on Desktop Pointer Hover
         const supportsFineHover =
           !prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 

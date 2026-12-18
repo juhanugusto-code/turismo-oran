@@ -9,19 +9,158 @@ import EventsSection from '@/components/EventsSection.astro';
 import DirectorySection from '@/components/DirectorySection.astro';
 import GallerySection from '@/components/GallerySection.astro';
 import ContactFooter from '@/components/ContactFooter.astro';
+
+const portalCards = [
+  {
+    tab: 'city-tour',
+    eyebrow: '6 Postas · Casco Histórico',
+    title: 'City Tour Orán',
+    description: 'Catedral, Plaza Pizarro, Antiguo Cabildo, Casa de la Cultura y El Cedral.',
+    image: '/images/oran/iglesia-catedral.webp',
+    imageAlt: 'Iglesia Catedral de San Ramón Nonato en el Casco Histórico de Orán',
+    accentBorder: 'hover:border-amber-glow/75',
+    badgeClass: 'bg-amber-gold/90 text-yungas-950',
+  },
+  {
+    tab: 'aves',
+    eyebrow: '#1 de Argentina · 479 Especies',
+    title: 'Paraíso de las Aves',
+    description: '7 AICAS, 12 familias y 24 especies emblemáticas de Yungas y Chaco.',
+    image: '/images/oran/birds/tucan-grande.webp',
+    imageAlt: 'Tucán Grande en la Selva de Yungas de Orán, Salta',
+    accentBorder: 'hover:border-emerald-400/75',
+    badgeClass: 'bg-emerald-400/90 text-yungas-950',
+  },
+  {
+    tab: 'explorar',
+    eyebrow: 'Noche · Gastronomía · Hoteles',
+    title: 'Explorar Orán',
+    description: 'Viví la Noche, peñas y sabores locales, hospedajes y turismo aventura.',
+    image: '/images/oran/gastro-pena-grande.webp',
+    imageAlt: 'Gastronomía regional y vida nocturna en San Ramón de la Nueva Orán',
+    accentBorder: 'hover:border-[#E28BFF]/80',
+    badgeClass: 'bg-[#E28BFF] text-[#0B0614]',
+  },
+  {
+    tab: 'eventos',
+    eyebrow: 'Calendario Anual & Postales',
+    title: 'Eventos y Galería',
+    description: 'Corsos Color, Festi Mango, Folclorísimo, 31 de Agosto y galería visual.',
+    image: '/images/oran/corsos-color-nuevo.webp',
+    imageAlt: 'Corsos Color y fiestas populares de San Ramón de la Nueva Orán',
+    accentBorder: 'hover:border-lapacho-500/80',
+    badgeClass: 'bg-lapacho-500 text-white',
+  },
+];
 ---
 
 <BaseLayout>
   <Header />
 
   <main id="contenido-principal">
-    <HeroSection />
-    <IdentitySection />
-    <CityTourSection />
-    <BirdwatchingSection />
-    <EventsSection />
-    <DirectorySection />
-    <GallerySection />
+    <!-- TAB 1: INICIO -->
+    <div data-tab-panel="inicio">
+      <HeroSection />
+
+      <!-- 4 Premium Quick-Launch Portal Cards -->
+      <section
+        aria-labelledby="accesos-rapidos-titulo"
+        class="relative bg-[#07150E] py-14 text-parchment-50 sm:py-20"
+      >
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-amber-glow">
+                Navegación directa · 1 clic
+              </p>
+              <h2
+                id="accesos-rapidos-titulo"
+                class="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+              >
+                Elegí cómo vivir Orán hoy
+              </h2>
+            </div>
+            <p class="max-w-md text-sm text-parchment-200/75">
+              Ingresá directamente a cada sección del portal oficial sin desplazamientos interminables.
+            </p>
+          </div>
+
+          <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {
+              portalCards.map((card) => (
+                <a
+                  href={`#${card.tab}`}
+                  data-switch-tab={card.tab}
+                  class:list={[
+                    'card-modern group relative flex min-h-[290px] flex-col justify-end overflow-hidden border border-white/15 bg-yungas-950 p-5 text-left transition-all duration-300',
+                    card.accentBorder,
+                  ]}
+                >
+                  <img
+                    src={card.image}
+                    alt={card.imageAlt}
+                    width="720"
+                    height="540"
+                    loading="lazy"
+                    decoding="async"
+                    class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                  />
+                  <div
+                    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07150E]/95 via-[#07150E]/45 to-black/15 transition-opacity duration-300 group-hover:opacity-95"
+                    aria-hidden="true"
+                  />
+
+                  <div class="relative z-10 flex flex-col items-start">
+                    <span
+                      class:list={[
+                        'rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] shadow-sm',
+                        card.badgeClass,
+                      ]}
+                    >
+                      {card.eyebrow}
+                    </span>
+                    <h3 class="mt-3 font-display text-2xl font-extrabold leading-tight text-white">
+                      {card.title}
+                    </h3>
+                    <p class="mt-1.5 text-xs leading-relaxed text-parchment-100/85 sm:text-sm">
+                      {card.description}
+                    </p>
+                    <span class="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-amber-glow transition-transform duration-300 group-hover:translate-x-1">
+                      <span>Explorar sección</span>
+                      <span aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <IdentitySection />
+    </div>
+
+    <!-- TAB 2: CITY TOUR -->
+    <div data-tab-panel="city-tour" class="tab-panel-hidden" aria-hidden="true">
+      <CityTourSection />
+    </div>
+
+    <!-- TAB 3: PARAÍSO DE LAS AVES -->
+    <div data-tab-panel="aves" class="tab-panel-hidden" aria-hidden="true">
+      <BirdwatchingSection />
+    </div>
+
+    <!-- TAB 4: EXPLORAR ORÁN (CHAMELEON THEMATIC DIRECTORY) -->
+    <div data-tab-panel="explorar" class="tab-panel-hidden" aria-hidden="true">
+      <DirectorySection />
+    </div>
+
+    <!-- TAB 5: EVENTOS Y GALERÍA -->
+    <div data-tab-panel="eventos" class="tab-panel-hidden" aria-hidden="true">
+      <EventsSection />
+      <GallerySection />
+    </div>
+
     <ContactFooter />
   </main>
 </BaseLayout>

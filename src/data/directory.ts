@@ -20,9 +20,11 @@ export const DIRECTORY_ITEMS: DirectoryItem[] = [
     id: 'la-pena-grande',
     name: 'La Peña Grande',
     category: 'gastronomia',
-    subcategory: 'Cocina regional y peña',
+    subcategory: 'Peña & Tradición',
     description:
       'Clásico punto de encuentro para disfrutar sabores tradicionales del norte salteño en un ambiente cálido y festivo.',
+    image: '/images/oran/gastro-pena-grande.webp',
+    imageAlt: 'La Peña Grande en San Ramón de la Nueva Orán, cocina regional y tradición',
     tags: ['Cocina regional', 'Ambiente familiar', 'Tradición'],
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=La+Pena+Grande+San+Ramon+de+la+Nueva+Oran+Salta',
@@ -32,10 +34,12 @@ export const DIRECTORY_ITEMS: DirectoryItem[] = [
     id: 'mira-como-te-como',
     name: 'Mirá Como Te Como',
     category: 'gastronomia',
-    subcategory: 'Restaurante y minutas',
+    subcategory: 'Café & Confitería',
     description:
       'Propuesta gastronómica céntrica en la esquina de España y Pizarro, ideal para almuerzos y cenas durante la estadía en Orán.',
     address: 'España y Pizarro, Orán',
+    image: '/images/oran/gastro-mira-como-te-como.webp',
+    imageAlt: 'Mirá Como Te Como en España y Pizarro, gastronomía céntrica en Orán',
     tags: ['Céntrico', 'Almuerzos y cenas', 'Sabores locales'],
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Espana+y+Pizarro+San+Ramon+de+la+Nueva+Oran+Salta',
@@ -44,10 +48,12 @@ export const DIRECTORY_ITEMS: DirectoryItem[] = [
     id: 'j-lomitos',
     name: 'J Lomitos',
     category: 'gastronomia',
-    subcategory: 'Sandwichería y gastronomía casual',
+    subcategory: 'Fast Food & Café',
     description:
       'Referente local para una cena relajada en el centro oranense, reconocido por sus lomitos y atención ágil.',
     address: 'Cnel. Egües 270, Orán',
+    image: '/images/oran/gastro-j-lomitos.webp',
+    imageAlt: 'J Lomitos en Cnel. Egües 270, sandwichería y gastronomía casual en Orán',
     tags: ['Gastronomía casual', 'Noche', 'Centro'],
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Coronel+Egues+270+San+Ramon+de+la+Nueva+Oran+Salta',

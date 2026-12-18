@@ -168,6 +168,99 @@ const ASSET_SPECS = [
     quality: 82,
     crop: { leftPct: 0.07, topPct: 0.07, rightPct: 0.07, bottomPct: 0.07 },
   },
+  // T7: 13 new real photos from FOTOS NUEVAS/ (READ-ONLY sources)
+  {
+    source: 'FOTOS NUEVAS/FONDO .png',
+    output: 'hero-fondo-oran.webp',
+    kind: 'photo',
+    width: 1920,
+    quality: 86,
+    maxBytes: 380 * 1024,
+  },
+  {
+    source: 'FOTOS NUEVAS/IGLESIA CATEDRAL.jpg',
+    output: 'iglesia-catedral.webp',
+    kind: 'photo',
+    width: 1200,
+    quality: 84,
+  },
+  {
+    source: 'FOTOS NUEVAS/PLAZA PIZARRO.jpg',
+    output: 'plaza-pizarro.webp',
+    kind: 'photo',
+    width: 1200,
+    quality: 84,
+  },
+  {
+    source: 'FOTOS NUEVAS/MONUMENTO GARCIA DE LEON.jpg',
+    output: 'monumento-fundador.webp',
+    kind: 'photo',
+    width: 1200,
+    quality: 84,
+  },
+  {
+    source: 'FOTOS NUEVAS/ANTIGUO CABILDO.jpg',
+    output: 'antiguo-cabildo.webp',
+    kind: 'photo',
+    width: 1200,
+    quality: 84,
+  },
+  {
+    source: 'FOTOS NUEVAS/CASA DE LA CULTURA.jpg',
+    output: 'casa-cultura.webp',
+    kind: 'photo',
+    width: 1200,
+    quality: 84,
+  },
+  {
+    source: 'FOTOS NUEVAS/CORSOS COLOR ORAN.jpg',
+    output: 'corsos-color-nuevo.webp',
+    kind: 'photo',
+    width: 1200,
+    quality: 84,
+  },
+  {
+    source: 'FOTOS NUEVAS/FESTI_MANGO_ORAN_CANVA.pdf (6).png',
+    output: 'festi-mango.webp',
+    kind: 'photo',
+    width: 1000,
+    quality: 84,
+  },
+  {
+    source: 'FOTOS NUEVAS/fiesta patronal san ramon nonato.jpg',
+    output: 'fiesta-patronal.webp',
+    kind: 'photo',
+    width: 1000,
+    quality: 84,
+  },
+  {
+    source: 'FOTOS NUEVAS/folcklorisimo.jpg',
+    output: 'folclorisimo.webp',
+    kind: 'photo',
+    width: 1200,
+    quality: 84,
+  },
+  {
+    source: 'FOTOS NUEVAS/J LOMITOS.jpg',
+    output: 'gastro-j-lomitos.webp',
+    kind: 'photo',
+    width: 900,
+    quality: 84,
+  },
+  {
+    source: 'FOTOS NUEVAS/MIRA COMO TE COMO.jpg',
+    output: 'gastro-mira-como-te-como.webp',
+    kind: 'photo',
+    width: 900,
+    quality: 84,
+  },
+  {
+    source: 'FOTOS NUEVAS/peña grande.jpg',
+    output: 'gastro-pena-grande.webp',
+    kind: 'photo',
+    width: 1000,
+    quality: 84,
+  },
 ];
 
 async function fileExists(filePath) {
@@ -295,7 +388,8 @@ async function processAsset(spec) {
       })
       .toBuffer();
   } else {
-    // Photo: resize and ensure compressed WebP stays cleanly under 250 KB.
+    // Photo: resize and ensure compressed WebP stays cleanly under byte budget.
+    const maxBytes = spec.maxBytes ?? MAX_PHOTO_BYTES;
     const resizedBuffer = await pipeline
       .resize({ width: spec.width, withoutEnlargement: true })
       .toBuffer();
@@ -305,14 +399,14 @@ async function processAsset(spec) {
       .webp({ quality, effort: 6, smartSubsample: true })
       .toBuffer();
 
-    while (outputBuffer.length > MAX_PHOTO_BYTES && quality > 64) {
+    while (outputBuffer.length > maxBytes && quality > 64) {
       quality -= 4;
       outputBuffer = await sharp(resizedBuffer)
         .webp({ quality, effort: 6, smartSubsample: true })
         .toBuffer();
     }
 
-    if (outputBuffer.length > MAX_PHOTO_BYTES) {
+    if (outputBuffer.length > maxBytes) {
       const compactWidth = Math.round(spec.width * 0.88);
       outputBuffer = await pipeline
         .resize({ width: compactWidth, withoutEnlargement: true })

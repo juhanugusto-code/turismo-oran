@@ -38,8 +38,9 @@ export const BRAND_LOGOS = {
  * Primary hero showcase photography in public/images/oran/.
  */
 export const HERO_MEDIA = {
-  primary: '/images/oran/hero-yungas-river.webp',
-  primaryAlt: 'Río de montaña rodeado de selva de Yungas en el departamento Orán, Salta',
+  primary: '/images/oran/hero-fondo-oran.webp',
+  primaryAlt:
+    'Collage oficial de San Ramón de la Nueva Orán: Catedral, Tucán Grande, folclore, avistaje de aves, Corsos Color, canotaje, enduro y cultura Pim Pim',
   secondary: '/images/oran/hero-pimpim-culture.webp',
   secondaryAlt: 'Expresión cultural del Pim Pim y tradición viva de Orán',
 } as const;

@@ -21,8 +21,9 @@
   --color-ink-900: #151E19;
   --color-ink-600: #4A5A51;
 
-  /* Editorial Typography */
-  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  /* Modern Bold Display & Editorial Typography */
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Outfit", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -54,10 +55,11 @@
   h1,
   h2,
   h3,
-  .font-editorial {
-    font-family: var(--font-serif);
+  .font-editorial,
+  .font-display {
+    font-family: var(--font-display);
     font-optical-sizing: auto;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
   ::selection {
@@ -464,6 +466,55 @@
   }
 }
 
+/* Modern 2026 Glass Card Utility */
+.card-modern {
+  position: relative;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 2px 6px rgba(7, 25, 17, 0.08),
+    0 16px 38px -12px rgba(7, 25, 17, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition:
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease;
+}
+
+.card-modern:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 6px 14px rgba(7, 25, 17, 0.14),
+    0 24px 48px -12px rgba(7, 25, 17, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* 5-Tab App Panel Visibility & Entrance Animation */
+.tab-panel-hidden {
+  display: none;
+}
+
+@keyframes tabPanelEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tab-panel-enter {
+  animation: tabPanelEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel-enter {
+    animation: none !important;
+  }
+}
+
 /* Subtle header scroll state transition */
 [data-site-header] {
   transition:
@@ -473,23 +524,27 @@
     padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-site-header][data-scrolled="true"] {
-  background-color: rgba(7, 25, 17, 0.9);
+[data-site-header][data-scrolled="true"],
+[data-site-header][data-solid="true"] {
+  background-color: rgba(7, 21, 14, 0.92);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-color: rgba(240, 194, 91, 0.16);
   box-shadow:
-    0 2px 6px rgba(7, 25, 17, 0.22),
-    0 14px 36px -8px rgba(7, 25, 17, 0.42),
+    0 2px 6px rgba(7, 25, 17, 0.24),
+    0 14px 36px -8px rgba(7, 25, 17, 0.44),
     inset 0 1px 0 rgba(251, 248, 242, 0.08);
 }
 
 /* Mobile bottom dock active state */
 [data-dock-link][data-active="true"] {
-  background-color: rgba(214, 154, 45, 0.2);
+  background-color: rgba(214, 154, 45, 0.24);
   color: var(--color-amber-glow);
+  box-shadow: inset 0 0 0 1px rgba(240, 194, 91, 0.35);
 }
 
 [data-nav-link][data-active="true"] {
+  background-color: rgba(214, 154, 45, 0.2);
   color: var(--color-amber-glow);
+  box-shadow: inset 0 0 0 1px rgba(240, 194, 91, 0.42);
 }

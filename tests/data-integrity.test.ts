@@ -108,6 +108,8 @@ describe('City Tour — Casco Histórico & Paseo de Artesanos', () => {
     for (const stop of CITY_TOUR_STOPS) {
       expect(stop.description.length).toBeGreaterThan(40);
       expect(stop.highlights.length).toBeGreaterThanOrEqual(2);
+      expect(stop.hasLandmarkPhoto, `Expected real landmark photo on stop: ${stop.name}`).toBe(true);
+      assertLocalImageExists(stop.image);
     }
   });
 
@@ -249,6 +251,37 @@ describe('Scalable Directory, Cultural Events & Curated Gallery', () => {
 });
 
 describe('Local WebP asset integrity across all data modules', () => {
+  it('wires all 13 new real photos across hero, city tour, events, and gastronomy', () => {
+    expect(HERO_MEDIA.primary).toBe('/images/oran/hero-fondo-oran.webp');
+    assertLocalImageExists(HERO_MEDIA.primary);
+
+    const expectedCityTourImages = [
+      '/images/oran/iglesia-catedral.webp',
+      '/images/oran/plaza-pizarro.webp',
+      '/images/oran/monumento-fundador.webp',
+      '/images/oran/antiguo-cabildo.webp',
+      '/images/oran/casa-cultura.webp',
+      '/images/oran/el-cedral-arroyo.webp',
+    ];
+    expect(CITY_TOUR_STOPS.map((s) => s.image)).toEqual(expectedCityTourImages);
+
+    const eventImages = CULTURAL_EVENTS.map((e) => e.image);
+    expect(eventImages).toContain('/images/oran/corsos-color-nuevo.webp');
+    expect(eventImages).toContain('/images/oran/festi-mango.webp');
+    expect(eventImages).toContain('/images/oran/folclorisimo.webp');
+    expect(eventImages).toContain('/images/oran/fiesta-patronal.webp');
+    expect(eventImages).toContain('/images/oran/arete-guasu.webp');
+
+    const gastroImages = DIRECTORY_ITEMS.filter((i) => i.category === 'gastronomia').map(
+      (i) => i.image
+    );
+    expect(gastroImages).toEqual([
+      '/images/oran/gastro-pena-grande.webp',
+      '/images/oran/gastro-mira-como-te-como.webp',
+      '/images/oran/gastro-j-lomitos.webp',
+    ]);
+  });
+
   it('verifies that every referenced /images/oran/ asset exists on disk', () => {
     const referencedImages: string[] = [
       BRAND_LOGOS.gerencia,
