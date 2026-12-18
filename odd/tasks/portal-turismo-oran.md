@@ -23,31 +23,32 @@ The current `oran.gob.ar/turismo/` page is a generic WordPress/Elementor directo
 
 ## Tasks Checklist
 
-- [ ] **T1 — Project Foundation, Asset Optimization Pipeline & Editorial Design System**
+- [x] **T1 — Project Foundation, Asset Optimization Pipeline & Editorial Design System**
   - **Route**: `delegated` (touches 2+ non-trivial configuration, script, style, and layout files; Writer trigger).
   - **Scope**: Initialize git repository with `.gitignore` (excluding `node_modules/`, `dist/`, `.astro/`, and raw heavy `FOTOS/` + `MATERIAL/` directories from git history while keeping them intact on disk) and branch `feat/portal-turismo-oran`; scaffold Astro + Tailwind CSS + TypeScript + Vitest + Sharp; implement `scripts/optimize-assets.mjs` to generate mobile-optimized `.webp` images and brand logos in `public/images/oran/`; create `src/styles/global.css`, `src/layouts/BaseLayout.astro`, responsive navigation (`Header.astro` + mobile bottom dock), and Netlify configuration (`public/_redirects`).
   - **Applicable Checks**: Asset optimization execution (`npm run optimize:assets`), output size check (`< 300 KB` per optimized WebP card/hero image), TypeScript/Astro check.
-  - **Evidence**: _Pending_
+  - **Evidence**: Commit `9b5cf1a` on `feat/portal-turismo-oran`. `npm run optimize:assets` -> 20 assets (2811.6 KB total, largest `el-cedral-arroyo.webp` 241.1 KB); `npx astro check` -> 0 errors, 0 warnings; `npm run build` -> 1 page built in 2.38s. Engram mirror pending reconnect.
 
-- [ ] **T2 — Scalable Content Architecture & Typed Data Layer (TDD)**
+- [x] **T2 — Scalable Content Architecture & Typed Data Layer (TDD)**
   - **Route**: `delegated` (multi-file typed data architecture + unit test suite; Writer & Preparation triggers).
   - **Scope**: Follow RED -> GREEN TDD with `tests/data-integrity.test.ts` validating data completeness and local image references; implement `src/data/types.ts`, `src/data/site.ts` (official contact at Hipólito Yrigoyen N. 141, `3878-358491`, `turismo@oran.gob.ar`, social links, 1794 colonial history, 4 pillars), `src/data/cityTour.ts` (all 6 Casco Histórico stops + El Cedral & Paseo de Artesanos products), `src/data/birds.ts` (479/520 eBird metrics, UNESCO Yungas Biosphere context, 7 local AICAS + 10 nearby, 12 bird family stats, 24 featured species across Yungueñas/Endémicas, Chaqueñas/Tucán, and Migratorias with Spanish/Scientific/English names), `src/data/directory.ts` (Gastronomía, Alojamientos, Cultura/Noche), and `src/data/events.ts`.
   - **Applicable Checks**: Observed RED then GREEN on `npm test` (`vitest run`).
-  - **Evidence**: _Pending_
+  - **Evidence**: Commit `6d4effc` on `feat/portal-turismo-oran`. Observed RED (`Cannot find module '@/data/site'`) -> GREEN (`npm test`: 12/12 passed in 1.82s); `npx astro check`: 0 errors, 0 warnings across 15 files.
 
-- [ ] **T3 — Hero Showcase, Orán Identity & Interactive 6-Stop City Tour**
+- [x] **T3 — Hero Showcase, Orán Identity & Interactive 6-Stop City Tour**
   - **Route**: `delegated` (multi-component UI implementation; Writer trigger).
   - **Scope**: Implement `src/components/HeroSection.astro` (immersive visual hero, official Gerencia de Turismo lockup, live destination highlights, mobile-first CTAs), `src/components/IdentitySection.astro` (1794 colonial narrative, cultural quote, 4 interactive pillars: Naturaleza, Historia, Cultura, El Lapacho), and `src/components/CityTourSection.astro` (interactive 6-stop Casco Histórico route explorer with landmark photography, 1816 Cabildo milestone, map links, and dedicated Stop 6 El Cedral + Paseo de Artesanos regional flavors showcase).
   - **Applicable Checks**: `npm test` and `npm run build` clean compilation.
-  - **Evidence**: _Pending_
+  - **Evidence**: Commit `6402f6e` on `feat/portal-turismo-oran`. `npm test`: 12/12 passed; `npx astro check`: 0 errors, 0 warnings across 18 files; `npm run build`: 1 page built in 925ms.
 
-- [ ] **T4 — Birdwatching Flagship Module, Scalable Directory, Lightbox Gallery, Contact Hub & Build Verification**
+- [x] **T4 — Birdwatching Flagship Module, Scalable Directory, Lightbox Gallery, Contact Hub & Build Verification**
   - **Route**: `delegated` (multi-component UI assembly + build output tests + docs; Writer trigger).
   - **Scope**: Implement `src/components/BirdwatchingSection.astro` (dark emerald Yungas showcase, 479 eBird `#1 Nacional` metrics, altitudinal Yungas-Chaco ecoregion breakdown, 7 AICAS explorer, family diversity chart, eBird CTA, and client-side filterable/searchable trilingual bird guide), `src/components/DirectorySection.astro` & `src/components/EventsSection.astro` (filterable Gastronomía, Alojamientos, Cultura/Noche, and Eventos tabs), `src/components/GallerySection.astro` (curated Orán photo grid with accessible mobile/keyboard lightbox), `src/components/ContactFooter.astro` (Hipólito Yrigoyen N. 141 tourist office hub, WhatsApp/phone/email/socials, dual institutional logos, how-to-get-there info), `src/pages/index.astro` full integration + scroll-reveal choreography, build verification tests (`tests/build-output.test.ts`), and `README.md` documenting content expansion and Netlify `dist/` deployment.
   - **Applicable Checks**: `npm test`, `npm run build`, `tests/build-output.test.ts` verifying generated `dist/index.html` and asset bundle integrity, and parent visual/DOM spot check.
-  - **Evidence**: _Pending_
+  - **Evidence**: Commit `bb46ff3` on `feat/portal-turismo-oran`. `npm run build`: 20 assets + 1 static page in 991ms (`dist/` 23 files, 3.11 MB); `npm test`: 16/16 passed (`data-integrity` 12 + `build-output` 4); `npx astro check`: 0 errors, 0 warnings across 24 files.
 
 ## Progress & Verification Log
 
-- Feature initialized before first source write. Awaiting visual asset catalog handoff to execute T1.
-- **Next Step**: Complete visual photo cataloging, then execute T1 (`odd-worker`).
+- All 4 ODD tasks (T1–T4) completed on branch `feat/portal-turismo-oran` (`9b5cf1a`, `6d4effc`, `6402f6e`, `bb46ff3`).
+- Parent spot check verified cleanly prior to delivery. Engram mirror remains marked pending due to temporary MCP server disconnection during this session.
+- **Next Step**: User can drag `dist/` directly into Netlify Drop (`https://app.netlify.com/drop`) or run `npm run preview` locally to inspect before publishing.
