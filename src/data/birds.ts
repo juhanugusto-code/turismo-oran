@@ -169,6 +169,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Spizaetus isidori',
     commonNameEn: 'Black-and-chestnut Eagle',
     category: 'yunguenas',
+    image: '/images/oran/birds/aguila-poma.webp',
     habitatNote: 'Rapaz emblemática de la selva montana y quebradas bien conservadas de las Yungas.',
     featuredHighlight: true,
   },
@@ -178,6 +179,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Chiroxiphia boliviana',
     commonNameEn: 'Yungas Manakin',
     category: 'yunguenas',
+    image: '/images/oran/birds/bailarin-yungueno.webp',
     habitatNote: 'Habitante del sotobosque húmedo de Yungas, célebre por sus despliegues de cortejo.',
     featuredHighlight: true,
   },
@@ -187,6 +189,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Pyrrhura molinae',
     commonNameEn: 'Green-cheeked Parakeet',
     category: 'yunguenas',
+    image: '/images/oran/birds/chiripepe-cabeza-parda.webp',
     habitatNote: 'Bandadas bulliciosas que recorren el dosel de la selva pedemontana y montana.',
   },
   {
@@ -195,6 +198,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Primolius auricollis',
     commonNameEn: 'Yellow-collared Macaw',
     category: 'yunguenas',
+    image: '/images/oran/birds/maracana-cuello-dorado.webp',
     habitatNote: 'Guacamayo mediano de llamativo collar dorado, observable en bordes de selva y valles.',
   },
   {
@@ -203,6 +207,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Spizaetus melanoleucus',
     commonNameEn: 'Black-and-white Hawk-Eagle',
     category: 'yunguenas',
+    image: '/images/oran/birds/aguila-viuda.webp',
     habitatNote: 'Elegante águila blanca y negra que planea sobre bosques pedemontanos y ríos selváticos.',
   },
   {
@@ -211,6 +216,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Leptotila megalura',
     commonNameEn: 'Large-tailed Dove',
     category: 'yunguenas',
+    image: '/images/oran/birds/yeruti-yunguena.webp',
     habitatNote: 'Paloma especialista de las selvas serranas y bosques montanos húmedos del noroeste.',
   },
   {
@@ -219,6 +225,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Penelope bridgesi',
     commonNameEn: 'Dusky-legged Guan',
     category: 'yunguenas',
+    image: '/images/oran/birds/pava-de-monte-yunguena.webp',
     habitatNote: 'Ave frugívora clave en la dispersión de semillas dentro de la selva de Yungas.',
   },
   {
@@ -227,6 +234,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Psarocolius decumanus',
     commonNameEn: 'Crested Oropendola',
     category: 'yunguenas',
+    image: '/images/oran/birds/yapu.webp',
     habitatNote: 'Reconocible por sus colonias de nidos colgantes tejidos en lo alto de los árboles selváticos.',
   },
   {
@@ -235,6 +243,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Chondrohierax uncinatus',
     commonNameEn: 'Hook-billed Kite',
     category: 'yunguenas',
+    image: '/images/oran/birds/milano-pico-garfio.webp',
     habitatNote: 'Rapaz de bosques húmedos y galerías fluviales, especializada en capturar caracoles arbóreos.',
   },
   {
@@ -243,6 +252,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Merganetta armata',
     commonNameEn: 'Torrent Duck',
     category: 'yunguenas',
+    image: '/images/oran/birds/pato-de-torrente.webp',
     habitatNote: 'Experto nadador de ríos de montaña cristalinos y rápidos correntosos de las sierras.',
     featuredHighlight: true,
   },
@@ -252,6 +262,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Trogon curucui',
     commonNameEn: 'Blue-crowned Trogon',
     category: 'yunguenas',
+    image: '/images/oran/birds/surucua-aurora.webp',
     habitatNote: 'Ave de plumaje iridiscente y vientre rojo intenso que habita estratos medios de la selva.',
     featuredHighlight: true,
   },
@@ -261,6 +272,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Chlorospingus flavopectus',
     commonNameEn: 'Common Chlorospingus',
     category: 'yunguenas',
+    image: '/images/oran/birds/frutero-yungueno.webp',
     habitatNote: 'Frecuente en bandadas mixtas que recorren la selva montana y el bosque de neblina.',
   },
   {
@@ -269,6 +281,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Colaptes rubiginosus',
     commonNameEn: 'Golden-olive Woodpecker',
     category: 'yunguenas',
+    image: '/images/oran/birds/carpintero-dorado-gris.webp',
     habitatNote: 'Carpintero característico de los estratos medios y altos de las selvas serranas.',
   },
   {
@@ -277,6 +290,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Momotus momota',
     commonNameEn: 'Amazonian Motmot',
     category: 'yunguenas',
+    image: '/images/oran/birds/burgo.webp',
     habitatNote: 'Inconfundible por su cola en forma de raqueta y su canto grave en barrancas selváticas.',
   },
   {
@@ -285,6 +299,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Sarcoramphus papa',
     commonNameEn: 'King Vulture',
     category: 'yunguenas',
+    image: '/images/oran/birds/jote-real.webp',
     habitatNote: 'Majestuoso planeador de alas blancas y cabeza multicolor sobre valles y selvas extensas.',
     featuredHighlight: true,
   },
@@ -294,6 +309,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Falco rufigularis',
     commonNameEn: 'Bat Falcon',
     category: 'yunguenas',
+    image: '/images/oran/birds/halcon-negro-chico.webp',
     habitatNote: 'Ágil cazador crepuscular de bordes de selva, ríos abiertos y claros de Yungas.',
   },
   {
@@ -302,6 +318,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Microstilbon burmeisteri',
     commonNameEn: 'Slender-tailed Woodstar',
     category: 'yunguenas',
+    image: '/images/oran/birds/picaflor-enano.webp',
     habitatNote: 'Uno de los colibríes más pequeños de Sudamérica, joya buscada por observadores en las Yungas.',
   },
 
@@ -312,6 +329,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Ramphastos toco',
     commonNameEn: 'Toco Toucan',
     category: 'chaquenas',
+    image: '/images/oran/birds/tucan-grande.webp',
     habitatNote: 'Ícono inconfundible de la región, visible incluso en las arboledas y plazas de Orán.',
     featuredHighlight: true,
   },
@@ -321,6 +339,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Furnarius cristatus',
     commonNameEn: 'Crested Hornero',
     category: 'chaquenas',
+    image: '/images/oran/birds/hornerito-copeton.webp',
     habitatNote: 'Pequeño constructor de nidos de barro típico del Chaco seco y bosques de transición.',
   },
   {
@@ -329,6 +348,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Eudromia formosa',
     commonNameEn: 'Quebracho Crested-Tinamou',
     category: 'chaquenas',
+    image: '/images/oran/birds/martineta-chaquena.webp',
     habitatNote: 'Especie emblemática de los quebrachales y abras del Chaco Árido en el este oranense.',
   },
   {
@@ -337,6 +357,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Chordeiles nacunda',
     commonNameEn: 'Nacunda Nighthawk',
     category: 'chaquenas',
+    image: '/images/oran/birds/nacunda.webp',
     habitatNote: 'Atajacaminos de gran porte que sobrevuela campos abiertos y ríos al atardecer.',
   },
 
@@ -347,6 +368,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Empidonax alnorum',
     commonNameEn: 'Alder Flycatcher',
     category: 'migratorias',
+    image: '/images/oran/birds/mosqueta-boreal.webp',
     habitatNote: 'Visitante estival procedente de Norteamérica que descansa en vegetación ribereña y arbustales.',
   },
   {
@@ -355,6 +377,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Catharus ustulatus',
     commonNameEn: "Swainson's Thrush",
     category: 'migratorias',
+    image: '/images/oran/birds/zorzalito-boreal.webp',
     habitatNote: 'Migrador de larga distancia que elige los bosques húmedos de Yungas durante el verano austral.',
     featuredHighlight: true,
   },
@@ -364,6 +387,7 @@ export const FEATURED_BIRDS: BirdSpecies[] = [
     scientificName: 'Calidris himantopus',
     commonNameEn: 'Stilt Sandpiper',
     category: 'migratorias',
+    image: '/images/oran/birds/playero-zancudo.webp',
     habitatNote: 'Ave playera migratoria ártica presente en lagunas, bañados y playas fluviales de la región.',
   },
 ];

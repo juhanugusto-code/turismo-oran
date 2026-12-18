@@ -98,6 +98,7 @@ export interface BirdSpecies {
   scientificName: string;
   commonNameEn: string;
   category: BirdCategory;
+  image: string;
   habitatNote: string;
   featuredHighlight?: boolean;
 }

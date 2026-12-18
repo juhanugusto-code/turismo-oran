@@ -189,6 +189,8 @@ describe('Birdwatching — Orán, Paraíso de las Aves', () => {
       expect(bird.commonNameEn.trim().length).toBeGreaterThan(2);
       expect(bird.scientificName.trim().split(/\s+/).length).toBe(2);
       expect(bird.habitatNote.trim().length).toBeGreaterThan(15);
+      expect(bird.image).toBe(`/images/oran/birds/${bird.id}.webp`);
+      assertLocalImageExists(bird.image);
       // Ensure known PDF brochure typos are fixed
       expect(bird.scientificName).not.toContain('Raaphastos');
       expect(bird.commonNameEn).not.toContain('Hawk-Eaglested-Tinamou');
@@ -257,6 +259,7 @@ describe('Local WebP asset integrity across all data modules', () => {
       ...CITY_TOUR_STOPS.map((s) => s.image),
       ARTISAN_SHOWCASE_IMAGE,
       BIRDWATCHING_SHOWCASE_IMAGE,
+      ...FEATURED_BIRDS.map((b) => b.image),
       ...DIRECTORY_ITEMS.flatMap((d) => (d.image ? [d.image] : [])),
       ...CULTURAL_EVENTS.map((e) => e.image),
       ...GALLERY_PHOTOS.map((g) => g.image),
