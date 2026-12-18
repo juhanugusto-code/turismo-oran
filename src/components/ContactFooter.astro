@@ -1,0 +1,347 @@
+---
+import { BRAND_LOGOS, CITY_IDENTITY, CITY_QUOTE, OFFICIAL_CONTACT } from '@/data/site';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer
+  id="contacto"
+  class="relative border-t border-amber-glow/20 bg-yungas-950 pt-16 pb-28 text-parchment-50 sm:pt-24 md:pb-14"
+  aria-labelledby="contacto-titulo"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Section Eyebrow & Heading -->
+    <div class="max-w-3xl reveal">
+      <p class="font-mono text-xs font-medium uppercase tracking-[0.22em] text-amber-glow">
+        Información turística oficial
+      </p>
+      <h2
+        id="contacto-titulo"
+        class="mt-3 font-serif text-3xl font-semibold leading-[1.08] text-parchment-50 sm:text-5xl"
+      >
+        Planificá tu visita a Orán
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-parchment-100/80">
+        Contactá a la Gerencia de Turismo para consultas sobre circuitos, guías de avistaje de aves,
+        calendario de eventos y servicios habilitados.
+      </p>
+    </div>
+
+    <!-- Top Practical 2-Column Card: Oficina de Informes + Cómo llegar & Redes -->
+    <div
+      class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8 reveal"
+    >
+      <!-- Left: Oficina de Turismo -->
+      <div
+        class="flex flex-col justify-between rounded-3xl border border-amber-glow/25 bg-yungas-900/85 p-6 shadow-canopy sm:p-8 lg:col-span-7"
+      >
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span
+              class="inline-flex items-center gap-2 rounded-full border border-oran-emerald/40 bg-oran-emerald/15 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-300"
+            >
+              <span class="h-2 w-2 rounded-full bg-oran-emerald" aria-hidden="true"></span>
+              Oficina de Informes
+            </span>
+            <span class="font-mono text-xs text-parchment-200/70">Atención al visitante</span>
+          </div>
+
+          <h3 class="mt-4 font-serif text-2xl font-semibold text-parchment-50 sm:text-3xl">
+            Oficina de Turismo — Gerencia de Turismo
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-parchment-100/80">
+            {OFFICIAL_CONTACT.officeHours}
+          </p>
+
+          <!-- Official Address -->
+          <div class="mt-5 flex items-start gap-3 rounded-2xl border border-parchment-50/12 bg-yungas-950/65 p-4">
+            <svg
+              class="mt-0.5 h-5 w-5 shrink-0 text-amber-glow"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-parchment-200/65">
+                Dirección oficial
+              </p>
+              <p class="mt-0.5 text-sm font-semibold text-parchment-50 sm:text-base">
+                {OFFICIAL_CONTACT.address}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <!-- WhatsApp One-Tap CTA -->
+          <a
+            href={OFFICIAL_CONTACT.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-oran-emerald px-5 py-3 text-sm font-semibold text-white shadow-[0_0_24px_rgba(0,153,68,0.4)] transition-all hover:brightness-110"
+          >
+            <svg
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+              />
+            </svg>
+            <span>Escribir por WhatsApp</span>
+          </a>
+
+          <!-- Phone Call -->
+          <a
+            href={OFFICIAL_CONTACT.phoneHref}
+            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-amber-glow/40 bg-amber-gold/15 px-5 py-3 text-sm font-semibold text-amber-glow transition-colors hover:bg-amber-gold hover:text-yungas-950"
+          >
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+            <span class="tabular-nums-editorial">Llamar · {OFFICIAL_CONTACT.phoneDisplay}</span>
+          </a>
+
+          <!-- Email -->
+          <a
+            href={`mailto:${OFFICIAL_CONTACT.email}`}
+            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-parchment-50/18 bg-yungas-950/70 px-5 py-2.5 text-sm font-medium text-parchment-50 transition-colors hover:border-amber-glow/50 hover:text-amber-glow"
+          >
+            <svg
+              class="h-4 w-4 text-amber-glow"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span>{OFFICIAL_CONTACT.email}</span>
+          </a>
+
+          <!-- Google Maps -->
+          <a
+            href={OFFICIAL_CONTACT.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-parchment-50/18 bg-yungas-950/70 px-5 py-2.5 text-sm font-medium text-parchment-50 transition-colors hover:border-amber-glow/50 hover:text-amber-glow"
+          >
+            <svg
+              class="h-4 w-4 text-amber-glow"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Abrir en Google Maps</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Cómo llegar + Redes Oficiales -->
+      <div
+        class="flex flex-col justify-between rounded-3xl border border-parchment-50/12 bg-yungas-900/65 p-6 shadow-canopy sm:p-8 lg:col-span-5"
+      >
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-amber-glow">
+            Ubicación estratégica
+          </p>
+          <h3 class="mt-2 font-serif text-2xl font-semibold text-parchment-50">
+            Cómo llegar a Orán
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-parchment-100/80">
+            San Ramón de la Nueva Orán se encuentra a <strong class="font-semibold text-parchment-50"
+              >{CITY_IDENTITY.distanceFromSalta}</strong
+            >, con acceso directo por <strong class="font-semibold text-amber-glow"
+              >{CITY_IDENTITY.accessRoute}</strong
+            >. Es la puerta de entrada natural a la Reserva de Biósfera de las Yungas y al norte
+            argentino.
+          </p>
+
+          <!-- Official Portal Link -->
+          <a
+            href={OFFICIAL_CONTACT.officialPortal}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-flex items-center gap-2 font-mono text-xs font-semibold text-amber-glow transition-colors hover:text-parchment-50"
+          >
+            <span>Portal municipal: oran.gob.ar/turismo/</span>
+            <svg
+              class="h-3.5 w-3.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Official Social Networks -->
+        <div class="mt-6 border-t border-parchment-50/12 pt-5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-parchment-200/70">
+            Redes oficiales de Turismo Orán
+          </p>
+          <div class="mt-3 flex flex-col gap-2.5">
+            <a
+              href={OFFICIAL_CONTACT.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex min-h-11 items-center justify-between rounded-xl border border-parchment-50/15 bg-yungas-950/65 px-4 py-2.5 text-sm font-medium text-parchment-50 transition-colors hover:border-amber-glow/50 hover:text-amber-glow"
+            >
+              <span class="inline-flex items-center gap-3">
+                <svg
+                  class="h-4 w-4 text-amber-glow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                <span>Instagram</span>
+              </span>
+              <span class="font-mono text-xs text-parchment-200/75">@turismooran</span>
+            </a>
+
+            <a
+              href={OFFICIAL_CONTACT.tiktok}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex min-h-11 items-center justify-between rounded-xl border border-parchment-50/15 bg-yungas-950/65 px-4 py-2.5 text-sm font-medium text-parchment-50 transition-colors hover:border-amber-glow/50 hover:text-amber-glow"
+            >
+              <span class="inline-flex items-center gap-3">
+                <svg
+                  class="h-4 w-4 text-amber-glow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                </svg>
+                <span>TikTok</span>
+              </span>
+              <span class="font-mono text-xs text-parchment-200/75">@turismooran</span>
+            </a>
+
+            <a
+              href={OFFICIAL_CONTACT.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex min-h-11 items-center justify-between rounded-xl border border-parchment-50/15 bg-yungas-950/65 px-4 py-2.5 text-sm font-medium text-parchment-50 transition-colors hover:border-amber-glow/50 hover:text-amber-glow"
+            >
+              <span class="inline-flex items-center gap-3">
+                <svg
+                  class="h-4 w-4 text-amber-glow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+                <span>Facebook</span>
+              </span>
+              <span class="font-mono text-xs text-parchment-200/75">gerenciadeturismooran</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider-gold my-12 opacity-45" aria-hidden="true"></div>
+
+    <!-- Bottom Institutional Brand Lockup & Official Quote -->
+    <div
+      class="flex flex-col items-center justify-between gap-8 text-center lg:flex-row lg:text-left"
+    >
+      <!-- Dual Brand Lockup -->
+      <div class="flex flex-wrap items-center justify-center gap-5 lg:justify-start">
+        <div class="rounded-2xl bg-parchment-50/95 px-4 py-2.5 shadow-sm">
+          <img
+            src={BRAND_LOGOS.gerencia}
+            alt="Logo oficial Gerencia de Turismo de Orán"
+            width="160"
+            height="48"
+            loading="lazy"
+            decoding="async"
+            class="h-10 w-auto object-contain sm:h-11"
+          />
+        </div>
+        <div class="rounded-2xl bg-parchment-50/95 px-4 py-2.5 shadow-sm">
+          <img
+            src={BRAND_LOGOS.municipalidad}
+            alt="Logo oficial Municipalidad de San Ramón de la Nueva Orán"
+            width="160"
+            height="48"
+            loading="lazy"
+            decoding="async"
+            class="h-10 w-auto object-contain sm:h-11"
+          />
+        </div>
+      </div>
+
+      <!-- Official Quote & Copyright -->
+      <div class="max-w-xl lg:text-right">
+        <p class="font-serif text-base italic text-amber-glow sm:text-lg">
+          “{CITY_QUOTE}”
+        </p>
+        <p class="mt-2 font-mono text-xs text-parchment-200/70">
+          © {currentYear} Municipalidad de San Ramón de la Nueva Orán · Gerencia de Turismo
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,128 @@
+---
+import { CULTURAL_EVENTS } from '@/data/events';
+---
+
+<section
+  id="eventos"
+  class="relative bg-parchment-50 bg-grain py-20 text-ink-900 sm:py-28"
+  aria-labelledby="eventos-titulo"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between reveal">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs font-medium uppercase tracking-[0.22em] text-yungas-700">
+          Calendario cultural y fiestas populares
+        </p>
+        <h2
+          id="eventos-titulo"
+          class="mt-3 font-serif text-3xl font-semibold leading-[1.08] text-yungas-950 sm:text-5xl"
+        >
+          Tradición, música y encuentro todo el año
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-ink-600 sm:text-lg">
+          Desde el estallido de color de los Corsos y el legado ancestral del Arete Guasu hasta el
+          31 de agosto fundacional, cada estación celebra la identidad viva de Orán.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-amber-gold/40 bg-parchment-100 px-4 py-2 font-mono text-xs font-medium text-yungas-950"
+        >
+          <span class="h-2 w-2 rounded-full bg-lapacho-500" aria-hidden="true"></span>
+          5 celebraciones emblemáticas
+        </span>
+      </div>
+    </div>
+
+    <!-- Asymmetric Editorial Magazine Grid (2 Featured Top + 3 Balanced Bottom = 5 Events) -->
+    <div class="mt-10 grid grid-cols-1 gap-6 lg:mt-12 lg:grid-cols-12 reveal-stagger">
+      {
+        CULTURAL_EVENTS.map((event, index) => {
+          const isLead = index === 0;
+          const isSecond = index === 1;
+          const colSpanClass = isLead
+            ? 'lg:col-span-7'
+            : isSecond
+              ? 'lg:col-span-5'
+              : 'lg:col-span-4';
+
+          return (
+            <article
+              class:list={[
+                'group flex flex-col overflow-hidden rounded-3xl border border-parchment-200/90 bg-white/85 shadow-editorial transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-gold/50',
+                colSpanClass,
+              ]}
+            >
+              <!-- Event Photography -->
+              <div
+                class:list={[
+                  'relative overflow-hidden bg-yungas-950',
+                  isLead
+                    ? 'aspect-[16/10] sm:aspect-[16/9]'
+                    : isSecond
+                      ? 'aspect-[16/10] lg:aspect-[5/4]'
+                      : 'aspect-[16/10]',
+                ]}
+              >
+                <img
+                  src={event.image}
+                  alt={event.imageAlt}
+                  width="960"
+                  height="640"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-yungas-950/75 via-yungas-950/15 to-transparent"
+                  aria-hidden="true"
+                />
+
+                <!-- Season Pill in Amber-Gold + Category Tag -->
+                <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-gold px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-yungas-950 shadow-sm">
+                    {event.seasonLabel}
+                  </span>
+                  <span class="rounded-full border border-parchment-50/25 bg-yungas-950/75 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-parchment-50 backdrop-blur-md">
+                    {event.category}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Editorial Copy & Highlights -->
+              <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                <div>
+                  <h3
+                    class:list={[
+                      'font-serif font-semibold leading-tight text-yungas-950 transition-colors group-hover:text-yungas-700',
+                      isLead ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl',
+                    ]}
+                  >
+                    {event.name}
+                  </h3>
+                  <p class="mt-3 text-sm leading-relaxed text-ink-600 sm:text-base">
+                    {event.description}
+                  </p>
+                </div>
+
+                <ul class="mt-5 space-y-2 border-t border-parchment-200/80 pt-4">
+                  {event.highlights.map((highlight) => (
+                    <li class="flex items-start gap-2.5 text-xs leading-relaxed text-ink-900 sm:text-sm">
+                      <span
+                        class="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 rounded-[1px] bg-amber-gold"
+                        aria-hidden="true"
+                      />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

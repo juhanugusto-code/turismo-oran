@@ -1,0 +1,317 @@
+---
+import { DIRECTORY_CATEGORY_LABELS, DIRECTORY_ITEMS } from '@/data/directory';
+import type { DirectoryCategory } from '@/data/types';
+
+const orderedCategories: DirectoryCategory[] = [
+  'gastronomia',
+  'alojamientos',
+  'cultura-noche',
+  'aventura',
+];
+
+const categoryTabs: Array<{ id: 'all' | DirectoryCategory; label: string; count: number }> = [
+  { id: 'all', label: 'Todos', count: DIRECTORY_ITEMS.length },
+  ...orderedCategories.map((cat) => ({
+    id: cat,
+    label: DIRECTORY_CATEGORY_LABELS[cat],
+    count: DIRECTORY_ITEMS.filter((item) => item.category === cat).length,
+  })),
+];
+
+const categoryAccentClasses: Record<DirectoryCategory, string> = {
+  gastronomia: 'border-amber-gold/40 bg-amber-gold/15 text-yungas-950',
+  alojamientos: 'border-yungas-800/20 bg-yungas-900/10 text-yungas-900',
+  'cultura-noche': 'border-lapacho-500/30 bg-lapacho-100 text-lapacho-500',
+  aventura: 'border-oran-emerald/30 bg-oran-emerald/12 text-yungas-800',
+};
+---
+
+<section
+  id="explorar"
+  class="relative border-y border-parchment-200/85 bg-parchment-100 py-20 text-ink-900 sm:py-28"
+  aria-labelledby="explorar-titulo"
+  data-directory-section
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="max-w-3xl reveal">
+      <p class="font-mono text-xs font-medium uppercase tracking-[0.22em] text-yungas-700">
+        Guía de servicios y experiencias
+      </p>
+      <h2
+        id="explorar-titulo"
+        class="mt-3 font-serif text-3xl font-semibold leading-[1.08] text-yungas-950 sm:text-5xl"
+      >
+        Explorar Orán
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-600 sm:text-lg">
+        Dónde comer, hospedarse y vivir la ciudad: descubrí propuestas gastronómicas, alojamientos
+        céntricos, espacios culturales y turismo activo en el corazón del norte salteño.
+      </p>
+    </div>
+
+    <!-- Accessible Category Filter Tabs -->
+    <div class="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:items-center sm:justify-between">
+      <div
+        role="tablist"
+        aria-label="Filtrar directorio turístico de Orán"
+        class="flex gap-2 overflow-x-auto pb-1.5 sm:flex-wrap sm:overflow-visible sm:pb-0"
+      >
+        {
+          categoryTabs.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-dir-filter={tab.id}
+              data-active={idx === 0 ? 'true' : 'false'}
+              class="directory-tab inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all sm:text-sm"
+            >
+              <span>{tab.label}</span>
+              <span class="directory-tab-count rounded-full px-2 py-0.5 font-mono text-[11px] tabular-nums-editorial">
+                {tab.count}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <p
+        class="font-mono text-xs text-ink-600 tabular-nums-editorial"
+        aria-live="polite"
+        data-dir-count
+      >
+        Mostrando {DIRECTORY_ITEMS.length} propuestas
+      </p>
+    </div>
+
+    <!-- Directory Cards Grid -->
+    <div
+      class="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+      data-dir-grid
+    >
+      {
+        DIRECTORY_ITEMS.map((item) => (
+          <article
+            data-dir-card
+            data-dir-category={item.category}
+            class="group flex flex-col overflow-hidden rounded-2xl border border-parchment-200/90 bg-parchment-50 shadow-editorial transition-all duration-200 hover:-translate-y-0.5 hover:border-yungas-700/35"
+          >
+            {item.image && (
+              <div class="relative aspect-[16/10] w-full overflow-hidden bg-yungas-950">
+                <img
+                  src={item.image}
+                  alt={item.imageAlt ?? item.name}
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-yungas-950/60 via-transparent to-transparent"
+                  aria-hidden="true"
+                />
+                <span class="absolute bottom-3 left-3 rounded-full bg-yungas-950/80 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-amber-glow backdrop-blur-md">
+                  {item.subcategory}
+                </span>
+              </div>
+            )}
+
+            <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span
+                    class:list={[
+                      'inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider',
+                      categoryAccentClasses[item.category],
+                    ]}
+                  >
+                    {DIRECTORY_CATEGORY_LABELS[item.category]}
+                  </span>
+                  {!item.image && (
+                    <span class="font-mono text-[11px] text-ink-600">{item.subcategory}</span>
+                  )}
+                </div>
+
+                <h3 class="mt-3 font-serif text-xl font-semibold leading-snug text-yungas-950 transition-colors group-hover:text-yungas-700">
+                  {item.name}
+                </h3>
+
+                <p class="mt-2 text-sm leading-relaxed text-ink-600">{item.description}</p>
+
+                {item.address && (
+                  <p class="mt-3.5 inline-flex items-center gap-1.5 text-xs font-medium text-yungas-900">
+                    <svg
+                      class="h-3.5 w-3.5 shrink-0 text-amber-gold"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span>{item.address}</span>
+                  </p>
+                )}
+              </div>
+
+              <div class="mt-5 border-t border-parchment-200/80 pt-4">
+                <ul class="flex flex-wrap gap-1.5">
+                  {item.tags.map((tag) => (
+                    <li class="rounded-full bg-parchment-100 px-2.5 py-1 font-mono text-[11px] text-ink-600">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="mt-4">
+                  {item.mapsUrl ? (
+                    <a
+                      href={item.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold text-yungas-800 transition-colors hover:text-amber-gold"
+                    >
+                      <span>Ver en Google Maps</span>
+                      <svg
+                        class="h-3.5 w-3.5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M7 17 17 7" />
+                        <path d="M7 7h10v10" />
+                      </svg>
+                    </a>
+                  ) : (
+                    <a
+                      href="#contacto"
+                      class="inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold text-yungas-800 transition-colors hover:text-amber-gold"
+                    >
+                      <span>Consultar en Oficina de Turismo</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Local Business / Provider Growth Callout -->
+    <div
+      class="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-yungas-800/15 bg-parchment-50/90 p-5 shadow-sm sm:flex-row sm:items-center sm:p-6 reveal"
+    >
+      <div class="flex items-start gap-3.5">
+        <span
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-yungas-900 text-amber-glow"
+          aria-hidden="true"
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+        </span>
+        <div>
+          <p class="font-serif text-base font-semibold text-yungas-950 sm:text-lg">
+            ¿Tenés un emprendimiento turístico en Orán?
+          </p>
+          <p class="mt-0.5 text-sm text-ink-600">
+            Sumalo al directorio oficial contactando a la Gerencia de Turismo.
+          </p>
+        </div>
+      </div>
+
+      <a
+        href="#contacto"
+        class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-yungas-900 px-5 py-2.5 text-xs font-semibold text-parchment-50 transition-colors hover:bg-yungas-800 sm:text-sm"
+      >
+        <span>Contactar a la Gerencia</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .directory-tab {
+    border-color: var(--color-parchment-200);
+    background-color: var(--color-parchment-50);
+    color: var(--color-ink-900);
+  }
+
+  .directory-tab:hover {
+    border-color: rgba(31, 87, 58, 0.35);
+    background-color: #ffffff;
+  }
+
+  .directory-tab .directory-tab-count {
+    background-color: var(--color-parchment-100);
+    color: var(--color-ink-600);
+  }
+
+  .directory-tab[data-active='true'] {
+    border-color: var(--color-yungas-900);
+    background-color: var(--color-yungas-900);
+    color: var(--color-parchment-50);
+  }
+
+  .directory-tab[data-active='true'] .directory-tab-count {
+    background-color: rgba(240, 194, 91, 0.22);
+    color: var(--color-amber-glow);
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>('[data-directory-section]');
+  if (section) {
+    const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-dir-filter]'));
+    const cards = Array.from(section.querySelectorAll<HTMLElement>('[data-dir-card]'));
+    const countLabel = section.querySelector<HTMLElement>('[data-dir-count]');
+
+    const applyFilter = (category: string): void => {
+      let visibleCount = 0;
+
+      for (const button of buttons) {
+        const isSelected = button.dataset.dirFilter === category;
+        button.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        button.setAttribute('data-active', isSelected ? 'true' : 'false');
+      }
+
+      for (const card of cards) {
+        const isMatch = category === 'all' || card.dataset.dirCategory === category;
+        card.hidden = !isMatch;
+        if (isMatch) visibleCount += 1;
+      }
+
+      if (countLabel) {
+        countLabel.textContent = `Mostrando ${visibleCount} ${visibleCount === 1 ? 'propuesta' : 'propuestas'}`;
+      }
+    };
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        applyFilter(button.dataset.dirFilter ?? 'all');
+      });
+    }
+  }
+</script>

@@ -1,0 +1,400 @@
+---
+import { GALLERY_PHOTOS } from '@/data/gallery';
+import type { GalleryAspect } from '@/data/types';
+
+const uniqueCategories = Array.from(new Set(GALLERY_PHOTOS.map((photo) => photo.category)));
+
+const bentoSpanClass: Record<GalleryAspect, string> = {
+  wide: 'col-span-2 md:col-span-2 aspect-[16/9]',
+  landscape: 'col-span-2 sm:col-span-1 md:col-span-1 aspect-[4/3]',
+  square: 'col-span-1 aspect-square',
+  portrait: 'col-span-1 md:row-span-2 aspect-[3/4] md:aspect-auto md:h-full',
+};
+---
+
+<section
+  id="galeria"
+  class="relative bg-yungas-900 py-20 text-parchment-50 sm:py-28"
+  aria-labelledby="galeria-titulo"
+  data-gallery-section
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between reveal">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs font-medium uppercase tracking-[0.22em] text-amber-glow">
+          Postales del norte salteño
+        </p>
+        <h2
+          id="galeria-titulo"
+          class="mt-3 font-serif text-3xl font-semibold leading-[1.08] text-parchment-50 sm:text-5xl"
+        >
+          Galería de Orán
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-parchment-100/80 sm:text-lg">
+          Selva de Yungas, lapachos en flor, fiestas populares y avifauna en una selección
+          fotográfica para descubrir la luz y la escala de nuestro territorio.
+        </p>
+      </div>
+      <p class="font-mono text-xs text-parchment-200/70">
+        Tocá cualquier postal para ver en pantalla completa
+      </p>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div
+      role="tablist"
+      aria-label="Filtrar galería fotográfica por categoría"
+      class="mt-8 flex gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0"
+    >
+      <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        data-gallery-filter="all"
+        data-active="true"
+        class="gallery-filter-btn inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 py-2 text-xs font-semibold transition-all sm:text-sm"
+      >
+        Todas ({GALLERY_PHOTOS.length})
+      </button>
+      {
+        uniqueCategories.map((category) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-gallery-filter={category}
+            data-active="false"
+            class="gallery-filter-btn inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 py-2 text-xs font-semibold transition-all sm:text-sm"
+          >
+            {category}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Responsive Editorial Bento Grid -->
+    <div
+      class="mt-7 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 md:auto-rows-[230px]"
+      data-gallery-grid
+    >
+      {
+        GALLERY_PHOTOS.map((photo, index) => (
+          <button
+            type="button"
+            data-gallery-item
+            data-gallery-index={index}
+            data-gallery-category={photo.category}
+            data-gallery-src={photo.image}
+            data-gallery-alt={photo.imageAlt}
+            data-gallery-title={photo.title}
+            data-gallery-caption={photo.caption}
+            class:list={[
+              'group relative overflow-hidden rounded-2xl border border-parchment-50/12 bg-yungas-950 text-left shadow-canopy focus-visible:outline-2 focus-visible:outline-amber-glow',
+              bentoSpanClass[photo.aspect],
+            ]}
+            aria-label={`Abrir fotografía: ${photo.title}`}
+          >
+            <img
+              src={photo.image}
+              alt={photo.imageAlt}
+              width="900"
+              height="700"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-yungas-950/90 via-yungas-950/20 to-transparent opacity-85 transition-opacity duration-300 group-hover:opacity-95"
+              aria-hidden="true"
+            />
+
+            <div class="absolute top-3 left-3">
+              <span class="rounded-full border border-parchment-50/20 bg-yungas-950/75 px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-amber-glow backdrop-blur-md">
+                {photo.category}
+              </span>
+            </div>
+
+            <div class="absolute inset-x-3.5 bottom-3.5">
+              <p class="font-serif text-sm font-semibold leading-snug text-parchment-50 sm:text-base">
+                {photo.title}
+              </p>
+              <p class="mt-0.5 hidden line-clamp-1 text-xs text-parchment-100/75 sm:block">
+                {photo.caption}
+              </p>
+            </div>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Accessible Fullscreen Lightbox Dialog -->
+  <dialog
+    id="galeria-lightbox"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    data-gallery-lightbox
+    class="m-0 h-dvh max-h-none w-screen max-w-none bg-yungas-950/95 p-0 text-parchment-50 backdrop:bg-yungas-950/90"
+  >
+    <div
+      class="flex h-full w-full flex-col justify-between p-4 sm:p-6 lg:p-8"
+      data-lightbox-surface
+    >
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span
+            data-lightbox-category
+            class="rounded-full border border-amber-glow/35 bg-amber-gold/15 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-glow"
+          >
+            Galería
+          </span>
+          <span
+            data-lightbox-counter
+            class="font-mono text-xs text-parchment-200/75 tabular-nums-editorial"
+          >
+            1 / {GALLERY_PHOTOS.length}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          data-lightbox-close
+          aria-label="Cerrar galería"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-parchment-50/20 bg-yungas-900/90 text-parchment-50 transition-colors hover:border-amber-glow hover:text-amber-glow"
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Main Image Stage + Prev / Next Controls -->
+      <div class="relative my-4 flex min-h-0 flex-1 items-center justify-center">
+        <button
+          type="button"
+          data-lightbox-prev
+          aria-label="Foto anterior"
+          class="absolute left-0 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-parchment-50/20 bg-yungas-950/80 text-parchment-50 backdrop-blur-md transition-colors hover:border-amber-glow hover:text-amber-glow sm:left-2 sm:h-12 sm:w-12"
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+
+        <figure class="flex max-h-full max-w-5xl flex-col items-center justify-center px-12 sm:px-16">
+          <img
+            src=""
+            alt=""
+            data-lightbox-img
+            class="max-h-[65dvh] w-auto max-w-full rounded-2xl border border-parchment-50/15 object-contain shadow-canopy sm:max-h-[72dvh]"
+          />
+        </figure>
+
+        <button
+          type="button"
+          data-lightbox-next
+          aria-label="Foto siguiente"
+          class="absolute right-0 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-parchment-50/20 bg-yungas-950/80 text-parchment-50 backdrop-blur-md transition-colors hover:border-amber-glow hover:text-amber-glow sm:right-2 sm:h-12 sm:w-12"
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Caption Footer -->
+      <div class="mx-auto max-w-2xl text-center">
+        <h3 id="lightbox-title" data-lightbox-title class="font-serif text-xl font-semibold text-parchment-50 sm:text-2xl">
+          &nbsp;
+        </h3>
+        <p data-lightbox-caption class="mt-1.5 text-sm leading-relaxed text-parchment-100/80">
+          &nbsp;
+        </p>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<style>
+  .gallery-filter-btn {
+    border-color: rgba(251, 248, 242, 0.16);
+    background-color: rgba(7, 25, 17, 0.55);
+    color: rgba(251, 248, 242, 0.85);
+  }
+
+  .gallery-filter-btn:hover {
+    border-color: rgba(240, 194, 91, 0.45);
+    color: var(--color-parchment-50);
+  }
+
+  .gallery-filter-btn[data-active='true'] {
+    border-color: var(--color-amber-glow);
+    background-color: var(--color-amber-gold);
+    color: var(--color-yungas-950);
+  }
+
+  dialog::backdrop {
+    background: rgba(7, 25, 17, 0.92);
+    backdrop-filter: blur(8px);
+  }
+</style>
+
+<script>
+  const gallerySection = document.querySelector<HTMLElement>('[data-gallery-section]');
+  if (gallerySection) {
+    const filterButtons = Array.from(
+      gallerySection.querySelectorAll<HTMLButtonElement>('[data-gallery-filter]')
+    );
+    const items = Array.from(
+      gallerySection.querySelectorAll<HTMLButtonElement>('[data-gallery-item]')
+    );
+    const dialog = gallerySection.querySelector<HTMLDialogElement>('[data-gallery-lightbox]');
+    const surface = gallerySection.querySelector<HTMLElement>('[data-lightbox-surface]');
+    const imgEl = gallerySection.querySelector<HTMLImageElement>('[data-lightbox-img]');
+    const titleEl = gallerySection.querySelector<HTMLElement>('[data-lightbox-title]');
+    const captionEl = gallerySection.querySelector<HTMLElement>('[data-lightbox-caption]');
+    const categoryEl = gallerySection.querySelector<HTMLElement>('[data-lightbox-category]');
+    const counterEl = gallerySection.querySelector<HTMLElement>('[data-lightbox-counter]');
+    const prevBtn = gallerySection.querySelector<HTMLButtonElement>('[data-lightbox-prev]');
+    const nextBtn = gallerySection.querySelector<HTMLButtonElement>('[data-lightbox-next]');
+    const closeBtn = gallerySection.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+
+    let activeVisibleItems: HTMLButtonElement[] = [...items];
+    let currentVisibleIdx = 0;
+    let touchStartX = 0;
+
+    const renderLightboxItem = (visibleIndex: number): void => {
+      if (activeVisibleItems.length === 0) return;
+      const safeIdx =
+        ((visibleIndex % activeVisibleItems.length) + activeVisibleItems.length) %
+        activeVisibleItems.length;
+      currentVisibleIdx = safeIdx;
+      const item = activeVisibleItems[safeIdx];
+      if (!item) return;
+
+      if (imgEl) {
+        imgEl.src = item.dataset.gallerySrc ?? '';
+        imgEl.alt = item.dataset.galleryAlt ?? '';
+      }
+      if (titleEl) titleEl.textContent = item.dataset.galleryTitle ?? '';
+      if (captionEl) captionEl.textContent = item.dataset.galleryCaption ?? '';
+      if (categoryEl) categoryEl.textContent = item.dataset.galleryCategory ?? '';
+      if (counterEl) {
+        counterEl.textContent = `${safeIdx + 1} / ${activeVisibleItems.length}`;
+      }
+    };
+
+    const openLightbox = (clickedItem: HTMLButtonElement): void => {
+      if (!dialog) return;
+      const idx = activeVisibleItems.indexOf(clickedItem);
+      renderLightboxItem(idx >= 0 ? idx : 0);
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    };
+
+    const closeLightbox = (): void => {
+      if (dialog?.open) {
+        dialog.close();
+      }
+    };
+
+    for (const btn of filterButtons) {
+      btn.addEventListener('click', () => {
+        const category = btn.dataset.galleryFilter ?? 'all';
+        for (const other of filterButtons) {
+          const isSelected = other === btn;
+          other.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          other.setAttribute('data-active', isSelected ? 'true' : 'false');
+        }
+
+        activeVisibleItems = [];
+        for (const item of items) {
+          const isMatch = category === 'all' || item.dataset.galleryCategory === category;
+          item.hidden = !isMatch;
+          if (isMatch) activeVisibleItems.push(item);
+        }
+      });
+    }
+
+    for (const item of items) {
+      item.addEventListener('click', () => openLightbox(item));
+    }
+
+    prevBtn?.addEventListener('click', () => renderLightboxItem(currentVisibleIdx - 1));
+    nextBtn?.addEventListener('click', () => renderLightboxItem(currentVisibleIdx + 1));
+    closeBtn?.addEventListener('click', closeLightbox);
+
+    dialog?.addEventListener('keydown', (event: KeyboardEvent) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        renderLightboxItem(currentVisibleIdx - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        renderLightboxItem(currentVisibleIdx + 1);
+      } else if (event.key === 'Escape') {
+        closeLightbox();
+      }
+    });
+
+    surface?.addEventListener('click', (event: MouseEvent) => {
+      if (event.target === surface) {
+        closeLightbox();
+      }
+    });
+
+    surface?.addEventListener(
+      'touchstart',
+      (event: TouchEvent) => {
+        touchStartX = event.changedTouches[0]?.clientX ?? 0;
+      },
+      { passive: true }
+    );
+
+    surface?.addEventListener(
+      'touchend',
+      (event: TouchEvent) => {
+        const touchEndX = event.changedTouches[0]?.clientX ?? 0;
+        const deltaX = touchEndX - touchStartX;
+        if (Math.abs(deltaX) >= 45) {
+          if (deltaX > 0) {
+            renderLightboxItem(currentVisibleIdx - 1);
+          } else {
+            renderLightboxItem(currentVisibleIdx + 1);
+          }
+        }
+      },
+      { passive: true }
+    );
+  }
+</script>

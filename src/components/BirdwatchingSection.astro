@@ -1,0 +1,702 @@
+---
+import {
+  AICA_SITES,
+  BIRDWATCHING_METRICS,
+  BIRDWATCHING_SHOWCASE_IMAGE,
+  BIRD_CATEGORY_LABELS,
+  BIRD_FAMILY_STATS,
+  ECOREGION_BANDS,
+  FEATURED_BIRDS,
+} from '@/data/birds';
+import type { BirdCategory } from '@/data/types';
+
+const maxFamilyCount = Math.max(...BIRD_FAMILY_STATS.map((f) => f.speciesCount));
+
+const categoryCounts: Record<'all' | BirdCategory, number> = {
+  all: FEATURED_BIRDS.length,
+  yunguenas: FEATURED_BIRDS.filter((b) => b.category === 'yunguenas').length,
+  chaquenas: FEATURED_BIRDS.filter((b) => b.category === 'chaquenas').length,
+  migratorias: FEATURED_BIRDS.filter((b) => b.category === 'migratorias').length,
+};
+
+const filterTabs: Array<{ id: 'all' | BirdCategory; label: string; count: number }> = [
+  { id: 'all', label: 'Todas', count: categoryCounts.all },
+  { id: 'yunguenas', label: BIRD_CATEGORY_LABELS.yunguenas, count: categoryCounts.yunguenas },
+  { id: 'chaquenas', label: BIRD_CATEGORY_LABELS.chaquenas, count: categoryCounts.chaquenas },
+  { id: 'migratorias', label: BIRD_CATEGORY_LABELS.migratorias, count: categoryCounts.migratorias },
+];
+
+const categoryBadgeClasses: Record<BirdCategory, string> = {
+  yunguenas: 'border-emerald-400/30 bg-emerald-500/15 text-emerald-200',
+  chaquenas: 'border-amber-glow/35 bg-amber-gold/15 text-amber-glow',
+  migratorias: 'border-sky-400/35 bg-sky-500/15 text-sky-200',
+};
+
+const aicaBiomeBadge = (ecoregion: string): string => {
+  if (ecoregion.includes('Chaco')) {
+    return 'border-amber-glow/35 bg-amber-gold/15 text-amber-glow';
+  }
+  if (ecoregion.includes('Puna')) {
+    return 'border-sky-400/35 bg-sky-500/15 text-sky-200';
+  }
+  return 'border-emerald-400/30 bg-emerald-500/15 text-emerald-200';
+};
+---
+
+<section
+  id="aves"
+  class="relative overflow-hidden bg-yungas-950 py-20 text-parchment-50 sm:py-28"
+  aria-labelledby="aves-titulo"
+>
+  <!-- Ambient Canopy & Amber Radial Glows -->
+  <div
+    class="pointer-events-none absolute -top-40 left-1/4 h-[520px] w-[520px] rounded-full bg-oran-emerald/15 blur-[130px]"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none absolute right-0 bottom-1/4 h-[460px] w-[460px] rounded-full bg-amber-gold/12 blur-[140px]"
+    aria-hidden="true"
+  />
+
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- 1. Flagship Header + Editorial Wildlife Card -->
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Left Editorial Copy & 4 Metrics -->
+      <div class="lg:col-span-7 reveal">
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-amber-glow/30 bg-yungas-900/80 px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-amber-glow"
+        >
+          <span class="h-1.5 w-1.5 rounded-full bg-oran-emerald" aria-hidden="true"></span>
+          Reserva de Biósfera de las Yungas · UNESCO {BIRDWATCHING_METRICS.unescoYear}
+        </p>
+
+        <h2
+          id="aves-titulo"
+          class="mt-5 font-serif text-4xl font-semibold leading-[1.05] text-parchment-50 sm:text-5xl lg:text-6xl"
+        >
+          Orán, Paraíso de las Aves
+        </h2>
+
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-parchment-100/85 sm:text-lg">
+          Ubicado en el encuentro entre las selvas nubladas de las Yungas y el monte chaqueño, el
+          departamento Orán ocupa el <strong class="font-semibold text-amber-glow"
+            >#1 en el ranking nacional</strong
+          > de diversidad ornitológica en Argentina: <strong class="font-semibold text-parchment-50"
+            >{BIRDWATCHING_METRICS.registeredSpecies} especies registradas en eBird</strong
+          > y una proyección científica de hasta <strong class="font-semibold text-parchment-50"
+            >{BIRDWATCHING_METRICS.projectedSpecies} especies</strong
+          >.
+        </p>
+
+        <!-- 4 Crisp Metric Cards -->
+        <dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          <div
+            class="rounded-2xl border border-amber-glow/25 bg-yungas-900/75 p-4 shadow-canopy backdrop-blur-sm"
+          >
+            <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-parchment-200/75">
+              Ranking Argentina
+            </dt>
+            <dd
+              class="mt-1.5 font-serif text-3xl font-semibold text-amber-glow tabular-nums-editorial sm:text-4xl"
+            >
+              #{BIRDWATCHING_METRICS.nationalRank}
+            </dd>
+            <p class="mt-1 text-xs text-parchment-200/70">Nacional en eBird</p>
+          </div>
+
+          <div
+            class="rounded-2xl border border-parchment-50/12 bg-yungas-900/75 p-4 shadow-canopy backdrop-blur-sm"
+          >
+            <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-parchment-200/75">
+              Registradas
+            </dt>
+            <dd
+              class="mt-1.5 font-serif text-3xl font-semibold text-parchment-50 tabular-nums-editorial sm:text-4xl"
+            >
+              {BIRDWATCHING_METRICS.registeredSpecies}
+            </dd>
+            <p class="mt-1 text-xs text-parchment-200/70">Especies en eBird</p>
+          </div>
+
+          <div
+            class="rounded-2xl border border-parchment-50/12 bg-yungas-900/75 p-4 shadow-canopy backdrop-blur-sm"
+          >
+            <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-parchment-200/75">
+              Proyectadas
+            </dt>
+            <dd
+              class="mt-1.5 font-serif text-3xl font-semibold text-emerald-300 tabular-nums-editorial sm:text-4xl"
+            >
+              {BIRDWATCHING_METRICS.projectedSpecies}
+            </dd>
+            <p class="mt-1 text-xs text-parchment-200/70">Potencial total</p>
+          </div>
+
+          <div
+            class="rounded-2xl border border-parchment-50/12 bg-yungas-900/75 p-4 shadow-canopy backdrop-blur-sm"
+          >
+            <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-parchment-200/75">
+              Áreas AICAS
+            </dt>
+            <dd
+              class="mt-1.5 font-serif text-3xl font-semibold text-parchment-50 tabular-nums-editorial sm:text-4xl"
+            >
+              {BIRDWATCHING_METRICS.localAicasCount}
+              <span class="text-xl text-amber-glow">+ {BIRDWATCHING_METRICS.nearbyAicasCount}</span>
+            </dd>
+            <p class="mt-1 text-xs text-parchment-200/70">Locales y cercanías</p>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Right Framed Editorial Wildlife Card -->
+      <div class="lg:col-span-5 reveal">
+        <div
+          class="relative overflow-hidden rounded-3xl border border-amber-glow/25 bg-yungas-900/90 p-3 shadow-canopy"
+        >
+          <div class="relative overflow-hidden rounded-2xl">
+            <div class="aspect-[4/3] w-full overflow-hidden sm:aspect-[5/4]">
+              <img
+                src={BIRDWATCHING_SHOWCASE_IMAGE}
+                alt="Avifauna silvestre en los paisajes naturales del departamento Orán, Salta"
+                width="960"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </div>
+
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-yungas-950/90 via-yungas-950/15 to-transparent"
+              aria-hidden="true"
+            />
+
+            <!-- Floating eBird Badge -->
+            <div class="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-2">
+              <span
+                class="inline-flex items-center gap-1.5 rounded-full border border-oran-emerald/45 bg-yungas-950/85 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-300 backdrop-blur-md"
+              >
+                <span class="h-2 w-2 rounded-full bg-oran-emerald" aria-hidden="true"></span>
+                eBird · AR-A-OR
+              </span>
+              <span
+                class="rounded-full border border-amber-glow/35 bg-yungas-950/80 px-3 py-1 font-mono text-[11px] font-semibold text-amber-glow backdrop-blur-md"
+              >
+                #1 Argentina
+              </span>
+            </div>
+
+            <div class="absolute inset-x-4 bottom-4">
+              <p class="font-serif text-lg font-semibold text-parchment-50 sm:text-xl">
+                Registro científico en tiempo real
+              </p>
+              <p class="mt-1 text-xs leading-relaxed text-parchment-100/80">
+                Consultá avistajes recientes, mapas de distribución y listados actualizados del
+                departamento Orán en la plataforma internacional eBird.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-3 flex flex-col gap-2.5 p-2 sm:flex-row sm:items-center sm:justify-between">
+            <a
+              href={BIRDWATCHING_METRICS.ebirdUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-amber-gold px-5 py-2.5 text-sm font-semibold text-yungas-950 transition-colors hover:bg-amber-glow"
+            >
+              <span>Explorar lista completa en eBird</span>
+              <svg
+                class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider-canopy my-14 opacity-40 sm:my-16" aria-hidden="true"></div>
+
+    <!-- 2. Altitudinal Ecoregions & 7 Local AICAS -->
+    <div class="space-y-12">
+      <!-- Stepped Altitudinal Strip -->
+      <div class="reveal">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-amber-glow">
+              Gradiente altitudinal y biomas
+            </p>
+            <h3 class="mt-1.5 font-serif text-2xl font-semibold text-parchment-50 sm:text-3xl">
+              Cinco pisos ecológicos en un solo territorio
+            </h3>
+          </div>
+          <p class="max-w-md text-sm text-parchment-200/80">
+            Del oeste selvático de las Yungas a los bosques secos chaqueños del este, cada estrato
+            alberga comunidades de aves únicas.
+          </p>
+        </div>
+
+        <ol class="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5 reveal-stagger">
+          {
+            ECOREGION_BANDS.map((band, index) => {
+              const isChaco = band.zone === 'chaco';
+              const stepNum = String(index + 1).padStart(2, '0');
+
+              return (
+                <li
+                  class:list={[
+                    'relative flex flex-col justify-between rounded-2xl border p-4 transition-colors sm:p-5',
+                    isChaco
+                      ? 'border-amber-glow/35 bg-gradient-to-b from-amber-gold/15 to-yungas-900/85'
+                      : 'border-emerald-400/20 bg-gradient-to-b from-yungas-800/75 to-yungas-900/90',
+                  ]}
+                >
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span
+                        class:list={[
+                          'font-mono text-[11px] font-semibold uppercase tracking-[0.16em] tabular-nums-editorial',
+                          isChaco ? 'text-amber-glow' : 'text-emerald-300',
+                        ]}
+                      >
+                        Piso {stepNum}
+                      </span>
+                      <span
+                        class:list={[
+                          'rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider',
+                          isChaco
+                            ? 'bg-amber-gold/20 text-amber-glow'
+                            : 'bg-oran-emerald/20 text-emerald-200',
+                        ]}
+                      >
+                        {isChaco ? 'Chaco' : 'Yungas'}
+                      </span>
+                    </div>
+                    <h4 class="mt-3 font-serif text-lg font-semibold leading-snug text-parchment-50">
+                      {band.name}
+                    </h4>
+                    <p class="mt-1 font-mono text-[11px] text-parchment-200/70">
+                      {band.altitudeLabel}
+                    </p>
+                    <p class="mt-2.5 text-xs leading-relaxed text-parchment-100/80">
+                      {band.description}
+                    </p>
+                  </div>
+                </li>
+              );
+            })
+          }
+        </ol>
+      </div>
+
+      <!-- 7 Local AICAS Grid -->
+      <div class="reveal">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-amber-glow">
+              Áreas Importantes para la Conservación de las Aves
+            </p>
+            <h3 class="mt-1.5 font-serif text-2xl font-semibold text-parchment-50 sm:text-3xl">
+              7 AICAS en el departamento Orán
+            </h3>
+          </div>
+          <span
+            class="inline-flex w-fit items-center gap-2 rounded-full border border-amber-glow/35 bg-amber-gold/15 px-4 py-1.5 font-mono text-xs font-medium text-amber-glow"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-amber-glow" aria-hidden="true"></span>
+            + {BIRDWATCHING_METRICS.nearbyAicasCount} AICAS adicionales en cercanías
+          </span>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4 reveal-stagger">
+          {
+            AICA_SITES.map((aica, idx) => (
+              <article class="flex flex-col justify-between rounded-2xl border border-parchment-50/12 bg-yungas-900/70 p-4 transition-colors hover:border-amber-glow/35 hover:bg-yungas-900 sm:p-5">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[11px] text-parchment-200/60 tabular-nums-editorial">
+                      AICA 0{idx + 1}
+                    </span>
+                    <span
+                      class:list={[
+                        'rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider',
+                        aicaBiomeBadge(aica.ecoregion),
+                      ]}
+                    >
+                      {aica.ecoregion}
+                    </span>
+                  </div>
+                  <h4 class="mt-2.5 font-serif text-base font-semibold leading-snug text-parchment-50 sm:text-lg">
+                    {aica.name}
+                  </h4>
+                  <p class="mt-2 text-xs leading-relaxed text-parchment-100/75">
+                    {aica.description}
+                  </p>
+                </div>
+              </article>
+            ))
+          }
+
+          <!-- 8th Summary Card: +10 Nearby AICAS -->
+          <div
+            class="flex flex-col justify-between rounded-2xl border border-dashed border-amber-glow/35 bg-yungas-950/60 p-4 sm:p-5"
+          >
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-amber-glow">
+                Corredor Regional
+              </span>
+              <p class="mt-2 font-serif text-2xl font-semibold text-parchment-50">
+                +{BIRDWATCHING_METRICS.nearbyAicasCount} AICAS cercanas
+              </p>
+              <p class="mt-2 text-xs leading-relaxed text-parchment-100/75">
+                Desde Orán como base operativa se accede en jornadas cortas a una decena de sitios
+                adicionales de observación en el norte salteño y jujeño.
+              </p>
+            </div>
+            <a
+              href="#contacto"
+              class="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-amber-glow transition-colors hover:text-parchment-50"
+            >
+              <span>Consultar guías y salidas</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider-canopy my-14 opacity-40 sm:my-16" aria-hidden="true"></div>
+
+    <!-- 3. Bird Family Diversity Visualization (12 Families) -->
+    <div
+      class="rounded-3xl border border-parchment-50/12 bg-yungas-900/65 p-6 shadow-canopy sm:p-8 lg:p-10 reveal"
+    >
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-amber-glow">
+            Riqueza taxonómica destacada
+          </p>
+          <h3 class="mt-1.5 font-serif text-2xl font-semibold text-parchment-50 sm:text-3xl">
+            12 familias de aves emblemáticas en Orán
+          </h3>
+        </div>
+        <p class="font-mono text-xs text-parchment-200/75">
+          Cantidad de especies registradas por grupo
+        </p>
+      </div>
+
+      <div class="mt-7 grid grid-cols-1 gap-x-10 gap-y-4 md:grid-cols-2">
+        {
+          BIRD_FAMILY_STATS.map((family) => {
+            const widthPercent = Math.round((family.speciesCount / maxFamilyCount) * 100);
+
+            return (
+              <div class="space-y-1.5">
+                <div class="flex items-baseline justify-between gap-3">
+                  <span class="text-sm font-medium text-parchment-50">{family.familyNameEs}</span>
+                  <span class="font-mono text-sm font-semibold text-amber-glow tabular-nums-editorial">
+                    {family.speciesCount} <span class="text-xs font-normal text-parchment-200/70">esp.</span>
+                  </span>
+                </div>
+                <div
+                  class="h-2.5 w-full overflow-hidden rounded-full bg-yungas-950/90"
+                  role="progressbar"
+                  aria-valuenow={family.speciesCount}
+                  aria-valuemin={0}
+                  aria-valuemax={maxFamilyCount}
+                  aria-label={`${family.familyNameEs}: ${family.speciesCount} especies`}
+                >
+                  <div
+                    class="h-full rounded-full bg-gradient-to-r from-oran-emerald via-emerald-400 to-amber-glow"
+                    style={`width: ${widthPercent}%`}
+                  />
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <!-- 4. Interactive Trilingual Birdwatching Field Guide (24 Featured Species) -->
+    <div class="mt-14 sm:mt-16 reveal" data-bird-guide>
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-amber-glow">
+            Guía de campo trilingüe · Español · Científico · English
+          </p>
+          <h3 class="mt-1.5 font-serif text-3xl font-semibold text-parchment-50 sm:text-4xl">
+            24 especies imperdibles para observar
+          </h3>
+          <p class="mt-2 text-sm text-parchment-100/80 sm:text-base">
+            Filtrá por ambiente o buscá por nombre común en español, nombre científico en latín o
+            nombre en inglés utilizado por observadores internacionales.
+          </p>
+        </div>
+
+        <!-- Instant Search Input -->
+        <div class="w-full lg:max-w-sm">
+          <label for="bird-search-input" class="sr-only">
+            Buscar ave por nombre común, científico o en inglés
+          </label>
+          <div class="relative">
+            <svg
+              class="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-parchment-200/60"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              id="bird-search-input"
+              type="search"
+              autocomplete="off"
+              placeholder="Buscar por nombre común, científico o en inglés..."
+              data-bird-search
+              class="min-h-11 w-full rounded-full border border-parchment-50/20 bg-yungas-900/85 py-2.5 pr-4 pl-11 text-sm text-parchment-50 placeholder:text-parchment-200/55 focus:border-amber-glow focus:bg-yungas-900 focus:outline-none"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Tabs + Live Count -->
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          role="tablist"
+          aria-label="Filtrar especies de aves por ambiente"
+          class="flex gap-2 overflow-x-auto pb-1.5 sm:flex-wrap sm:overflow-visible sm:pb-0"
+        >
+          {
+            filterTabs.map((tab, idx) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-bird-filter={tab.id}
+                data-active={idx === 0 ? 'true' : 'false'}
+                class="bird-filter-tab inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all sm:text-sm"
+              >
+                <span>{tab.label}</span>
+                <span class="bird-filter-count rounded-full px-2 py-0.5 font-mono text-[11px] tabular-nums-editorial">
+                  {tab.count}
+                </span>
+              </button>
+            ))
+          }
+        </div>
+
+        <p
+          class="font-mono text-xs text-parchment-200/75 tabular-nums-editorial"
+          aria-live="polite"
+          data-bird-results-count
+        >
+          Mostrando {FEATURED_BIRDS.length} de {FEATURED_BIRDS.length} especies
+        </p>
+      </div>
+
+      <!-- 24 Species Grid -->
+      <div
+        class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        data-bird-grid
+      >
+        {
+          FEATURED_BIRDS.map((bird) => {
+            const searchBlob =
+              `${bird.commonNameEs} ${bird.scientificName} ${bird.commonNameEn} ${bird.habitatNote}`.toLowerCase();
+
+            return (
+              <article
+                data-bird-card
+                data-bird-category={bird.category}
+                data-bird-search-text={searchBlob}
+                class="group flex flex-col justify-between rounded-2xl border border-parchment-50/12 bg-yungas-900/75 p-5 transition-all duration-200 hover:border-amber-glow/40 hover:bg-yungas-900"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span
+                      class:list={[
+                        'inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider',
+                        categoryBadgeClasses[bird.category],
+                      ]}
+                    >
+                      {BIRD_CATEGORY_LABELS[bird.category]}
+                    </span>
+                    {bird.featuredHighlight && (
+                      <span
+                        class="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-amber-glow"
+                        title="Especie emblema de Orán"
+                      >
+                        <svg
+                          class="h-3 w-3 fill-amber-glow"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+                        </svg>
+                        Emblema
+                      </span>
+                    )}
+                  </div>
+
+                  <h4 class="mt-3 font-serif text-xl font-semibold leading-snug text-parchment-50 transition-colors group-hover:text-amber-glow">
+                    {bird.commonNameEs}
+                  </h4>
+
+                  <p class="mt-1 font-serif text-sm italic text-amber-glow/90">
+                    {bird.scientificName}
+                  </p>
+
+                  <p class="mt-0.5 font-mono text-xs text-parchment-200/75">
+                    {bird.commonNameEn}
+                  </p>
+                </div>
+
+                <p class="mt-3.5 border-t border-parchment-50/10 pt-3 text-xs leading-relaxed text-parchment-100/80">
+                  {bird.habitatNote}
+                </p>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <!-- Empty Search State -->
+      <div
+        hidden
+        data-bird-empty
+        class="mt-6 rounded-2xl border border-dashed border-parchment-50/20 bg-yungas-900/50 p-8 text-center"
+      >
+        <p class="font-serif text-lg font-semibold text-parchment-50">
+          No encontramos especies con ese criterio
+        </p>
+        <p class="mt-1.5 text-sm text-parchment-200/75">
+          Probá con otro nombre común, científico (ej. <span class="italic">Ramphastos toco</span>)
+          o en inglés (ej. <span class="font-mono">Eagle</span>).
+        </p>
+        <button
+          type="button"
+          data-bird-reset
+          class="mt-4 inline-flex min-h-11 items-center justify-center rounded-full border border-amber-glow/40 bg-amber-gold/15 px-5 py-2 text-xs font-semibold text-amber-glow transition-colors hover:bg-amber-gold hover:text-yungas-950"
+        >
+          Ver las 24 especies
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bird-filter-tab {
+    border-color: rgba(251, 248, 242, 0.16);
+    background-color: rgba(14, 41, 28, 0.72);
+    color: rgba(251, 248, 242, 0.85);
+  }
+
+  .bird-filter-tab:hover {
+    border-color: rgba(240, 194, 91, 0.45);
+    color: var(--color-parchment-50);
+  }
+
+  .bird-filter-tab .bird-filter-count {
+    background-color: rgba(7, 25, 17, 0.75);
+    color: rgba(251, 248, 242, 0.8);
+  }
+
+  .bird-filter-tab[data-active='true'] {
+    border-color: var(--color-amber-glow);
+    background-color: var(--color-amber-gold);
+    color: var(--color-yungas-950);
+  }
+
+  .bird-filter-tab[data-active='true'] .bird-filter-count {
+    background-color: rgba(7, 25, 17, 0.16);
+    color: var(--color-yungas-950);
+  }
+</style>
+
+<script>
+  const normalizeText = (value: string): string =>
+    value
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+
+  const guide = document.querySelector<HTMLElement>('[data-bird-guide]');
+  if (guide) {
+    const filterButtons = Array.from(
+      guide.querySelectorAll<HTMLButtonElement>('[data-bird-filter]')
+    );
+    const searchInput = guide.querySelector<HTMLInputElement>('[data-bird-search]');
+    const cards = Array.from(guide.querySelectorAll<HTMLElement>('[data-bird-card]'));
+    const countLabel = guide.querySelector<HTMLElement>('[data-bird-results-count]');
+    const emptyState = guide.querySelector<HTMLElement>('[data-bird-empty]');
+    const resetButton = guide.querySelector<HTMLButtonElement>('[data-bird-reset]');
+
+    let activeCategory = 'all';
+    const totalCount = cards.length;
+
+    const applyFilters = (): void => {
+      const query = normalizeText(searchInput?.value ?? '');
+      let visibleCount = 0;
+
+      for (const card of cards) {
+        const cardCategory = card.dataset.birdCategory ?? '';
+        const cardText = normalizeText(card.dataset.birdSearchText ?? '');
+        const matchesCategory = activeCategory === 'all' || cardCategory === activeCategory;
+        const matchesQuery = query.length === 0 || cardText.includes(query);
+        const isVisible = matchesCategory && matchesQuery;
+
+        card.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      }
+
+      if (countLabel) {
+        countLabel.textContent = `Mostrando ${visibleCount} de ${totalCount} especies`;
+      }
+      if (emptyState) {
+        emptyState.hidden = visibleCount > 0;
+      }
+    };
+
+    const setActiveCategory = (category: string): void => {
+      activeCategory = category;
+      for (const button of filterButtons) {
+        const isSelected = button.dataset.birdFilter === category;
+        button.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        button.setAttribute('data-active', isSelected ? 'true' : 'false');
+      }
+      applyFilters();
+    };
+
+    for (const button of filterButtons) {
+      button.addEventListener('click', () => {
+        setActiveCategory(button.dataset.birdFilter ?? 'all');
+      });
+    }
+
+    searchInput?.addEventListener('input', applyFilters);
+
+    resetButton?.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      setActiveCategory('all');
+      searchInput?.focus();
+    });
+  }
+</script>
