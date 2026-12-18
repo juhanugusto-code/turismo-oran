@@ -65,6 +65,19 @@ The current `oran.gob.ar/turismo/` page is a generic WordPress/Elementor directo
   - **Applicable Checks**: `npm run build`, `npm test`, `npx astro check`, visual spot-check of `logo-gerencia-turismo.webp` and `oran-wordmark.webp`.
   - **Evidence**: Commit `bc50cfe` on `feat/portal-turismo-oran`. `npm run optimize:assets` -> `logo-gerencia-turismo.webp` (900x294) + `oran-wordmark.webp` (533x189, zero green halo, visually verified); `npm run build` -> 1.62s; `npm test` -> 17/17 passed; `npx astro check` -> 0 errors, 0 warnings.
 
+- [x] **T7 — New Real Photos (`FOTOS NUEVAS`), Premium Tabbed App Navigation, Modern Typography & Chameleon Thematic Directory**
+  - **Route**: `delegated` (multi-file asset pipeline, typography, tabbed layout navigation, hero clarity, and chameleon thematic directory overhaul; Writer trigger).
+  - **Scope**:
+    1. Add `FOTOS NUEVAS/` to `.gitignore` and optimize all 13 new real photos in `scripts/optimize-assets.mjs` into `public/images/oran/` (`hero-fondo-oran.webp`, `iglesia-catedral.webp`, `plaza-pizarro.webp`, `monumento-fundador.webp`, `antiguo-cabildo.webp`, `casa-cultura.webp`, `corsos-color-nuevo.webp`, `festi-mango.webp`, `fiesta-patronal.webp`, `folclorisimo.webp`, `gastro-j-lomitos.webp`, `gastro-mira-como-te-como.webp`, `gastro-pena-grande.webp`).
+    2. Replace `Fraunces` old-style serif on cards/headings with modern geometric `Outfit` (weights 500–900) + `Plus Jakarta Sans` across `BaseLayout.astro`, `global.css`, and components.
+    3. Update `HeroSection.astro` to showcase `hero-fondo-oran.webp` (`FONDO .png`) brightly and clearly (removing the heavy dark-green veil; using only a light top gradient + sleek frosted bottom/left vignette so the collage shines!).
+    4. Convert the endless vertical scroll into a **Premium 5-Tab App Experience** (`Inicio`, `City Tour`, `Aves`, `Explorar`, `Eventos y Galería`) controlled seamlessly by the desktop Header, mobile bottom dock, Hero CTA buttons, and quick-launch portal cards on `Inicio` (with URL hash sync, smooth top-of-view transition, and `ContactFooter` anchored cleanly below).
+    5. Wire all 6 real landmark photos into `src/data/cityTour.ts` (`hasLandmarkPhoto: true` for all 6 stops!), all 4 new event photos into `src/data/events.ts`, and all 3 real gastronomy photos into `src/data/directory.ts`.
+    6. Rebuild `src/components/DirectorySection.astro` with **Chameleon Thematic Sub-Tabs** inspired by the municipal *Viví la Noche* reference but elevated to luxury polish: switching between **Viví la Noche** (neon violet/fuchsia dark grid + glowing title), **Gastronomía** (warm copper/amber dark gourmet + real dish photos), **Alojamientos** (midnight sapphire + champagne boutique), and **Aventura y Naturaleza** (emerald Yungas glow) dynamically transforms the entire section's theme, glow, typography accent, and card styling!
+    7. Update tests (`tests/data-integrity.test.ts`, `tests/build-output.test.ts`), rebuild `dist/`, and verify 100% green.
+  - **Applicable Checks**: `npm run optimize:assets`, `npm run build`, `npm test`, `npx astro check`.
+  - **Evidence**: Commit `61f1547` on `feat/portal-turismo-oran`. `npm run optimize:assets` -> 34 assets (13 new photos from `FOTOS NUEVAS/`, `hero-fondo-oran.webp` 371.4 KB); `npm run build` -> 1.22s; `npm test` -> 19/19 passed; `npx astro check` -> 0 errors, 0 warnings.
+
 ## Progress & Verification Log
 
 - All 4 ODD tasks (T1–T4) completed on branch `feat/portal-turismo-oran` (`9b5cf1a`, `6d4effc`, `6402f6e`, `bb46ff3`).
