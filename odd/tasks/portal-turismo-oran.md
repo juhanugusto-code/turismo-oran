@@ -84,6 +84,19 @@ The current `oran.gob.ar/turismo/` page is a generic WordPress/Elementor directo
   - **Applicable Checks**: `npm run optimize:assets`, `npm run build`, `npm test`, `npx astro check`.
   - **Evidence**: Commit `7b1cb53` on `feat/portal-turismo-oran`. `npm run optimize:assets` -> 42 assets (all 8 `ct-*.webp` 164.1–244.4 KB); `npm run build` -> 1 page built to `dist/`; `npm test` -> 21/21 passed; `npx astro check` -> 0 errors, 0 warnings.
 
+- [x] **T11 — Official Municipal Bridge Hub in `Explorar Orán` (Preserving Hidden Legacy Directory via Feature Flag)**
+  - **Route**: `delegated` (multi-file update across `src/data/types.ts`, `src/data/directory.ts`, `src/components/DirectorySection.astro`, `src/components/HeroSection.astro`, `src/pages/index.astro`, and tests; Writer trigger).
+  - **Scope**:
+    1. Keep all existing `DIRECTORY_ITEMS` (`noche`, `gastronomia`, `alojamientos`, `cultura`, `aventura`) intact inside `src/data/directory.ts` gated cleanly behind an exported boolean flag `ENABLE_LOCAL_COMMERCIAL_CARDS = false` so the Gerencia can re-enable local hotel/gastronomy/nightlife cards anytime in 1 line.
+    2. Add `OFFICIAL_MUNICIPAL_PORTALS` in `src/data/directory.ts` with 4 verified HTTP-200 official bridge cards (**Hoteles y Alojamientos** -> `https://oran.gob.ar/hospedaje/`, **Gastronomía y Sabores** -> `https://oran.gob.ar/gastronomia/`, **Viví la Noche** -> `https://oran.gob.ar/turismo/`, **Transporte, Quinchos y Servicios** -> `https://oran.gob.ar/turismo/`), each with rich photography, thematic accent color (champagne-sapphire, gourmet amber, neon violet, emerald), badge `"Padrón Oficial Municipal"`, and clear external-portal CTA.
+    3. Upgrade `src/components/DirectorySection.astro` (`#explorar`) so:
+       - Top showcase displays the **4 Luxury Official Municipal Bridge Cards** (2x2 cinematic `.card-luxury` grid with thematic color glows — sapphire/champagne for Hoteles, warm copper/amber for Gastronomía with real photo, neon purple/magenta for Viví la Noche, emerald/gold for Transporte & Quinchos — opening the verified official municipal directory in a new tab with clear `"Portal Oficial · oran.gob.ar ↗"` indicator) + a prominent banner link to `https://oran.gob.ar/turismo/`.
+       - Below (or via sub-tabs **Guía de Servicios (Muni)** · **Cultura y Patrimonio** · **Aventura y Yungas**!), **Cultura y Patrimonio** (*Casa de la Cultura*, *Museo Regional*) and **Aventura y Naturaleza** (*Kayak*, *Enduro*, *El Cedral*, *Yaguareté*) remain displayed directly inside our portal with their chameleon luxury themes!
+       - Update Hero quick-pills (`HeroSection.astro`) and `Inicio` quick-launch card (`index.astro`) so clicking *Viví la Noche*, *Gastronomía*, or *Hospedajes* smoothly lands on the **Guía Oficial Municipal** view inside `Explorar` (highlighting the matching portal card!), while `ENABLE_LOCAL_COMMERCIAL_CARDS` stays preserved in code for future expansion.
+    4. Update tests (`tests/data-integrity.test.ts`, `tests/build-output.test.ts`) and rebuild `dist/`.
+  - **Applicable Checks**: `npx astro build`, `npm test`, `npx astro check`.
+  - **Evidence**: Commit `43364c4` on `feat/portal-turismo-oran`. `npx astro build` -> 1 page built to `dist/`; `npm test` -> 22/22 passed; `npx astro check` -> 0 errors, 0 warnings.
+
 ## Progress & Verification Log
 
 - All 4 ODD tasks (T1–T4) completed on branch `feat/portal-turismo-oran` (`9b5cf1a`, `6d4effc`, `6402f6e`, `bb46ff3`).
