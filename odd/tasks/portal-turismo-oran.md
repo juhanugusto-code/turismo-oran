@@ -97,6 +97,12 @@ The current `oran.gob.ar/turismo/` page is a generic WordPress/Elementor directo
   - **Applicable Checks**: `npx astro build`, `npm test`, `npx astro check`.
   - **Evidence**: Commit `43364c4` on `feat/portal-turismo-oran`. `npx astro build` -> 1 page built to `dist/`; `npm test` -> 22/22 passed; `npx astro check` -> 0 errors, 0 warnings.
 
+- [x] **T12 — GitHub Pages Automated Workflow, Subpath (`BASE_URL`) Support & Absolute WhatsApp OpenGraph URL**
+  - **Route**: `delegated` (multi-file CI workflow, Astro config, `withBase` asset path helper across components, and verification tests; Writer trigger).
+  - **Scope**: Configure `astro.config.mjs` to read `ASTRO_SITE` and `ASTRO_BASE` environment variables (defaulting to `'/'` locally/Netlify and `/<repo>` on GitHub Pages); ensure `scripts/optimize-assets.mjs` gracefully skips raw re-extraction on CI when `.gitignore`d raw folders are absent while preserving committed `public/images/oran/**`; implement `src/utils/paths.ts` (`withBase` + absolute `og:image` URL resolution in `BaseLayout.astro` when `Astro.site` is defined) and apply `withBase` to all `/images/oran/...` references across Astro components so subpath deployments on GitHub Pages have zero 404 assets and WhatsApp always receives a full `https://...` thumbnail URL; add `.github/workflows/deploy.yml` for zero-cost automated GitHub Pages deployment on push to `main`; verify both default root build and simulated `ASTRO_BASE=/turismo-oran ASTRO_SITE=https://augustovilte00.github.io` build!
+  - **Applicable Checks**: `npm run build` (root), simulated GitHub Pages build (`ASTRO_BASE=/turismo-oran`), `npm test`, `npx astro check`.
+  - **Evidence**: Commit `db08e1d` on `feat/portal-turismo-oran`. Simulated `/turismo-oran` build -> 116 prefixed asset paths, 0 raw leaks, full `https://augustovilte00.github.io/turismo-oran/images/oran/og-whatsapp-turismo.jpg` OG tag; root `npm run build` -> OK; `npm test` -> 25/25 passed; `npx astro check` -> 0 errors.
+
 ## Progress & Verification Log
 
 - All 4 ODD tasks (T1–T4) completed on branch `feat/portal-turismo-oran` (`9b5cf1a`, `6d4effc`, `6402f6e`, `bb46ff3`).
