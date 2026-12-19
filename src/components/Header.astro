@@ -1,4 +1,6 @@
 ---
+import { withBase } from '@/utils/paths';
+
 export interface NavItem {
   id: string;
   href: string;
@@ -31,7 +33,7 @@ const navItems: NavItem[] = [
       aria-label="Gerencia de Turismo — San Ramón de la Nueva Orán, volver al inicio"
     >
       <img
-        src="/images/oran/logo-gerencia-turismo.webp"
+        src={withBase('/images/oran/logo-gerencia-turismo.webp')}
         alt="Gerencia de Turismo — San Ramón de la Nueva Orán"
         width="270"
         height="88"

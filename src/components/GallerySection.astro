@@ -1,6 +1,7 @@
 ---
 import { GALLERY_PHOTOS } from '@/data/gallery';
 import type { GalleryAspect } from '@/data/types';
+import { withBase } from '@/utils/paths';
 
 const uniqueCategories = Array.from(new Set(GALLERY_PHOTOS.map((photo) => photo.category)));
 
@@ -85,7 +86,7 @@ const bentoSpanClass: Record<GalleryAspect, string> = {
             data-gallery-item
             data-gallery-index={index}
             data-gallery-category={photo.category}
-            data-gallery-src={photo.image}
+            data-gallery-src={withBase(photo.image)}
             data-gallery-alt={photo.imageAlt}
             data-gallery-title={photo.title}
             data-gallery-caption={photo.caption}
@@ -96,7 +97,7 @@ const bentoSpanClass: Record<GalleryAspect, string> = {
             aria-label={`Abrir fotografía: ${photo.title}`}
           >
             <img
-              src={photo.image}
+              src={withBase(photo.image)}
               alt={photo.imageAlt}
               width="900"
               height="700"

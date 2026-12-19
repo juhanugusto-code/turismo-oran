@@ -1,5 +1,6 @@
 ---
 import { CITY_IDENTITY, CITY_PILLARS, HISTORY_MILESTONES } from '@/data/site';
+import { withBase } from '@/utils/paths';
 ---
 
 <section
@@ -109,7 +110,7 @@ import { CITY_IDENTITY, CITY_PILLARS, HISTORY_MILESTONES } from '@/data/site';
           >
             <div class="aspect-[4/5] w-full overflow-hidden">
               <img
-                src="/images/oran/yaguarete-yungas.webp"
+                src={withBase('/images/oran/yaguarete-yungas.webp')}
                 alt="Yaguareté en la Selva de Yungas, emblema natural de Orán"
                 width="900"
                 height="1125"
@@ -139,7 +140,7 @@ import { CITY_IDENTITY, CITY_PILLARS, HISTORY_MILESTONES } from '@/data/site';
           >
             <div class="aspect-square w-full overflow-hidden">
               <img
-                src="/images/oran/plaza-catedral-lapachos.webp"
+                src={withBase('/images/oran/plaza-catedral-lapachos.webp')}
                 alt="Lapachos rosados en flor frente a Plaza General Pizarro y la Iglesia Catedral de Orán"
                 width="640"
                 height="640"
@@ -200,7 +201,7 @@ import { CITY_IDENTITY, CITY_PILLARS, HISTORY_MILESTONES } from '@/data/site';
                 ]}
               >
                 <img
-                  src={pillar.image}
+                  src={withBase(pillar.image)}
                   alt={pillar.imageAlt}
                   width="640"
                   height="800"

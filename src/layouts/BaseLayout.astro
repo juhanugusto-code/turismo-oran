@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import { toAbsoluteUrl, withBase } from '@/utils/paths';
 
 export interface Props {
   title?: string;
@@ -14,6 +15,9 @@ const {
   ogImage = '/images/oran/og-whatsapp-turismo.jpg',
   canonicalUrl,
 } = Astro.props;
+
+const faviconHref = withBase('/images/oran/favicon.png');
+const resolvedOgImage = toAbsoluteUrl(ogImage, Astro.site);
 ---
 
 <!doctype html>
@@ -35,8 +39,8 @@ const {
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/images/oran/favicon.png" />
-    <link rel="apple-touch-icon" href="/images/oran/favicon.png" />
+    <link rel="icon" type="image/png" href={faviconHref} />
+    <link rel="apple-touch-icon" href={faviconHref} />
 
     <!-- OpenGraph / Social Sharing -->
     <meta property="og:type" content="website" />
@@ -44,7 +48,8 @@ const {
     <meta property="og:site_name" content="Turismo Orán — Municipalidad de Orán" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image:secure_url" content={resolvedOgImage} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="800" />
     <meta property="og:image:height" content="800" />
@@ -57,7 +62,7 @@ const {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={resolvedOgImage} />
 
     <!-- Google Fonts: Outfit (Modern Bold Display), Plus Jakarta Sans, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

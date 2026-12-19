@@ -1,5 +1,6 @@
 ---
 import { BRAND_LOGOS, CITY_IDENTITY, CITY_QUOTE, OFFICIAL_CONTACT } from '@/data/site';
+import { withBase } from '@/utils/paths';
 
 const currentYear = new Date().getFullYear();
 ---
@@ -292,7 +293,7 @@ const currentYear = new Date().getFullYear();
         aria-label="Gerencia de Turismo — Municipalidad de San Ramón de la Nueva Orán, volver al inicio"
       >
         <img
-          src={BRAND_LOGOS.gerencia}
+          src={withBase(BRAND_LOGOS.gerencia)}
           alt="Logo oficial Gerencia de Turismo — Municipalidad de San Ramón de la Nueva Orán"
           width="360"
           height="118"

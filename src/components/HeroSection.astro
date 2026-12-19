@@ -1,6 +1,7 @@
 ---
 import { HERO_MEDIA } from '@/data/site';
 import { ENABLE_LOCAL_COMMERCIAL_CARDS } from '@/data/directory';
+import { withBase } from '@/utils/paths';
 
 const HERO_QUICK_PILLS: Array<{
   label: string;
@@ -54,7 +55,7 @@ const MARQUEE_ITEMS = [
   <!-- Full-Brightness Official Destination Collage Showcase (100% Unobstructed, No Card Box) -->
   <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
     <img
-      src={HERO_MEDIA.primary}
+      src={withBase(HERO_MEDIA.primary)}
       alt={HERO_MEDIA.primaryAlt}
       width="1920"
       height="1200"
@@ -89,7 +90,7 @@ const MARQUEE_ITEMS = [
         DESCUBRÍ
       </span>
       <img
-        src="/images/oran/oran-wordmark.webp"
+        src={withBase('/images/oran/oran-wordmark.webp')}
         alt="Orán"
         width="533"
         height="189"

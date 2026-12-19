@@ -336,13 +336,23 @@ async function processAsset(spec) {
 
   if (!(await fileExists(sourcePath))) {
     const alreadyExists = await fileExists(outputPath);
-    return {
-      output: spec.output,
-      status: alreadyExists ? 'skipped (cached)' : 'missing-source',
-      width: 0,
-      height: 0,
-      sizeKB: alreadyExists ? (await fs.stat(outputPath)).size / 1024 : 0,
-    };
+    if (alreadyExists) {
+      const stat = await fs.stat(outputPath);
+      const cachedMeta = await sharp(outputPath)
+        .metadata()
+        .catch(() => ({ width: 0, height: 0 }));
+      return {
+        output: spec.output,
+        status: 'cached-git',
+        width: cachedMeta.width ?? 0,
+        height: cachedMeta.height ?? 0,
+        sizeKB: stat.size / 1024,
+      };
+    }
+
+    throw new Error(
+      `Missing raw source "${spec.source}" and no git-tracked output found at "public/images/oran/${spec.output}".`
+    );
   }
 
   // Normalize EXIF orientation before inspecting dimensions or extracting crops.

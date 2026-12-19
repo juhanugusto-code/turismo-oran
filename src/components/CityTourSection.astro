@@ -6,6 +6,7 @@ import {
   CITY_TOUR_META,
   CITY_TOUR_STOPS,
 } from '@/data/cityTour';
+import { withBase } from '@/utils/paths';
 
 const heritageSubtitles: Record<string, string> = {
   monument: 'Memoria Fundacional · 31 de Agosto',
@@ -15,6 +16,7 @@ const heritageSubtitles: Record<string, string> = {
 
 const indexedExperienceGallery = CITY_TOUR_EXPERIENCE_GALLERY.map((photo, index) => ({
   ...photo,
+  image: withBase(photo.image),
   index,
   numLabel: String(index + 1).padStart(2, '0'),
 }));
@@ -181,7 +183,7 @@ const mobileCarouselPhotos = indexedExperienceGallery.slice(1);
                     {stop.hasLandmarkPhoto ? (
                       <>
                         <img
-                          src={stop.image}
+                          src={withBase(stop.image)}
                           alt={stop.imageAlt}
                           width="800"
                           height="1000"
@@ -224,7 +226,7 @@ const mobileCarouselPhotos = indexedExperienceGallery.slice(1);
                       /* Architectural Heritage Plate fallback */
                       <div class="relative flex h-full min-h-[300px] flex-col justify-between p-6 text-parchment-50 lg:min-h-[430px]">
                         <img
-                          src={stop.image}
+                          src={withBase(stop.image)}
                           alt={stop.imageAlt}
                           width="800"
                           height="1000"
@@ -758,7 +760,7 @@ const mobileCarouselPhotos = indexedExperienceGallery.slice(1);
           <figure class="group/img relative overflow-hidden rounded-2xl border border-white/10">
             <div class="aspect-[4/3] h-full w-full overflow-hidden lg:aspect-[16/10]">
               <img
-                src="/images/oran/el-cedral-arroyo.webp"
+                src={withBase('/images/oran/el-cedral-arroyo.webp')}
                 alt="Arroyo de montaña y selva de Yungas en El Cedral, Orán"
                 width="900"
                 height="600"
@@ -783,7 +785,7 @@ const mobileCarouselPhotos = indexedExperienceGallery.slice(1);
           <figure class="group/img relative overflow-hidden rounded-2xl border border-white/10">
             <div class="aspect-[4/3] h-full w-full overflow-hidden lg:aspect-[16/10]">
               <img
-                src={ARTISAN_SHOWCASE_IMAGE}
+                src={withBase(ARTISAN_SHOWCASE_IMAGE)}
                 alt="Artesanías regionales en madera y producción local del Paseo de Artesanos de Orán"
                 width="900"
                 height="600"

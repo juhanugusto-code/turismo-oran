@@ -5,6 +5,7 @@ import {
   OFFICIAL_MUNICIPAL_PORTALS,
 } from '@/data/directory';
 import type { DirectoryCategory } from '@/data/types';
+import { withBase } from '@/utils/paths';
 
 type DirectoryThemeId =
   | 'servicios-muni'
@@ -263,7 +264,7 @@ const getBadgeLabel = (item: (typeof DIRECTORY_ITEMS)[number]): string => {
                 <!-- Tall Immersive 16:9 Photo Header -->
                 <div class="relative aspect-[16/9] w-full overflow-hidden bg-black/55">
                   <img
-                    src={card.image}
+                    src={withBase(card.image)}
                     alt={`${card.title} — ${card.subtitle} en San Ramón de la Nueva Orán`}
                     width="960"
                     height="540"
@@ -420,7 +421,7 @@ const getBadgeLabel = (item: (typeof DIRECTORY_ITEMS)[number]): string => {
               {item.image ? (
                 <div class="relative aspect-[16/10] w-full overflow-hidden bg-black/50">
                   <img
-                    src={item.image}
+                    src={withBase(item.image)}
                     alt={item.imageAlt ?? item.name}
                     width="900"
                     height="600"

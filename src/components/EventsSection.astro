@@ -1,5 +1,6 @@
 ---
 import { CULTURAL_EVENTS } from '@/data/events';
+import { withBase } from '@/utils/paths';
 
 const featuredEvents = CULTURAL_EVENTS.slice(0, 2);
 const showcaseEvents = CULTURAL_EVENTS.slice(2);
@@ -80,7 +81,7 @@ const showcaseEvents = CULTURAL_EVENTS.slice(2);
             <!-- Landscape Event Photography (16:10) -->
             <div class="relative aspect-[16/10] overflow-hidden bg-[#0B0714]">
               <img
-                src={event.image}
+                src={withBase(event.image)}
                 alt={event.imageAlt}
                 width="960"
                 height="600"
@@ -155,7 +156,7 @@ const showcaseEvents = CULTURAL_EVENTS.slice(2);
             <!-- Portrait-Friendly Event Photography (4:5 with object-top to preserve faces & titles) -->
             <div class="relative aspect-[4/5] overflow-hidden bg-[#0B0714]">
               <img
-                src={event.image}
+                src={withBase(event.image)}
                 alt={event.imageAlt}
                 width="800"
                 height="1000"

@@ -9,6 +9,7 @@ import {
   FEATURED_BIRDS,
 } from '@/data/birds';
 import type { BirdCategory } from '@/data/types';
+import { withBase } from '@/utils/paths';
 
 const maxFamilyCount = Math.max(...BIRD_FAMILY_STATS.map((f) => f.speciesCount));
 
@@ -163,7 +164,7 @@ const aicaBiomeBadge = (ecoregion: string): string => {
           <div class="relative overflow-hidden rounded-2xl">
             <div class="aspect-[4/3] w-full overflow-hidden sm:aspect-[5/4]">
               <img
-                src={BIRDWATCHING_SHOWCASE_IMAGE}
+                src={withBase(BIRDWATCHING_SHOWCASE_IMAGE)}
                 alt="Avifauna silvestre en los paisajes naturales del departamento Orán, Salta"
                 width="960"
                 height="768"
@@ -536,7 +537,7 @@ const aicaBiomeBadge = (ecoregion: string): string => {
                 <!-- Editorial Framed Bird Photo -->
                 <div class="relative aspect-[4/3] w-full overflow-hidden bg-yungas-950">
                   <img
-                    src={bird.image}
+                    src={withBase(bird.image)}
                     alt={`${bird.commonNameEs} (${bird.scientificName}) — avifauna del departamento Orán`}
                     width="360"
                     height="270"

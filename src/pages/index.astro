@@ -9,6 +9,7 @@ import EventsSection from '@/components/EventsSection.astro';
 import DirectorySection from '@/components/DirectorySection.astro';
 import GallerySection from '@/components/GallerySection.astro';
 import ContactFooter from '@/components/ContactFooter.astro';
+import { withBase } from '@/utils/paths';
 
 const portalCards = [
   {
@@ -98,7 +99,7 @@ const portalCards = [
                   ]}
                 >
                   <img
-                    src={card.image}
+                    src={withBase(card.image)}
                     alt={card.imageAlt}
                     width="720"
                     height="540"

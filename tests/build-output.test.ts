@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { FEATURED_BIRDS } from '@/data/birds';
 import { CITY_TOUR_EXPERIENCE_GALLERY } from '@/data/cityTour';
+import { toAbsoluteUrl, withBase } from '@/utils/paths';
 
 const distDir = path.join(process.cwd(), 'dist');
 const indexHtmlPath = path.join(distDir, 'index.html');
@@ -186,5 +187,72 @@ describe('Static build output verification (dist/)', () => {
     expect(html).not.toMatch(/FOTOS NUEVAS\//i);
     expect(html).not.toMatch(/FOTITO\//i);
     expect(html).not.toMatch(/MATERIAL\//i);
+  });
+
+  it('emits OpenGraph and Twitter social preview metadata referencing og-whatsapp-turismo.jpg', () => {
+    const html = fs.readFileSync(indexHtmlPath, 'utf-8');
+    const ogAssetPath = path.join(distDir, 'images', 'oran', 'og-whatsapp-turismo.jpg');
+
+    expect(fs.existsSync(ogAssetPath), `Expected ${ogAssetPath} to exist`).toBe(true);
+    expect(html).toContain('property="og:image"');
+    expect(html).toContain('property="og:image:secure_url"');
+    expect(html).toContain('name="twitter:image"');
+    expect(html).toContain('/images/oran/og-whatsapp-turismo.jpg');
+  });
+});
+
+describe('Subpath BASE_URL & WhatsApp OpenGraph URL helpers (src/utils/paths.ts)', () => {
+  it('joins asset paths cleanly for both root ("/") and GitHub Pages subpath ("/turismo-oran") bases', () => {
+    expect(withBase('/images/oran/hero-fondo-oran.webp', '/')).toBe(
+      '/images/oran/hero-fondo-oran.webp'
+    );
+    expect(withBase('images/oran/hero-fondo-oran.webp', '/')).toBe(
+      '/images/oran/hero-fondo-oran.webp'
+    );
+    expect(withBase('/images/oran/hero-fondo-oran.webp', '/turismo-oran')).toBe(
+      '/turismo-oran/images/oran/hero-fondo-oran.webp'
+    );
+    expect(withBase('/images/oran/hero-fondo-oran.webp', '/turismo-oran/')).toBe(
+      '/turismo-oran/images/oran/hero-fondo-oran.webp'
+    );
+    expect(withBase('/turismo-oran/images/oran/hero-fondo-oran.webp', '/turismo-oran')).toBe(
+      '/turismo-oran/images/oran/hero-fondo-oran.webp'
+    );
+
+    expect(withBase('https://oran.gob.ar/turismo/', '/turismo-oran')).toBe(
+      'https://oran.gob.ar/turismo/'
+    );
+    expect(withBase('http://example.com/a.jpg', '/turismo-oran')).toBe('http://example.com/a.jpg');
+    expect(withBase('data:image/png;base64,AAAA', '/turismo-oran')).toBe(
+      'data:image/png;base64,AAAA'
+    );
+    expect(withBase('#city-tour', '/turismo-oran')).toBe('#city-tour');
+  });
+
+  it('resolves full https:// WhatsApp OpenGraph URLs on GitHub Pages and falls back cleanly locally', () => {
+    const githubPagesOrigin = new URL('https://augustovilte00.github.io');
+
+    expect(
+      toAbsoluteUrl('/images/oran/og-whatsapp-turismo.jpg', githubPagesOrigin, '/turismo-oran')
+    ).toBe('https://augustovilte00.github.io/turismo-oran/images/oran/og-whatsapp-turismo.jpg');
+
+    expect(
+      toAbsoluteUrl('/images/oran/og-whatsapp-turismo.jpg', githubPagesOrigin, '/turismo-oran/')
+    ).toBe('https://augustovilte00.github.io/turismo-oran/images/oran/og-whatsapp-turismo.jpg');
+
+    expect(
+      toAbsoluteUrl(
+        '/images/oran/og-whatsapp-turismo.jpg',
+        new URL('https://turismo.oran.gob.ar'),
+        '/'
+      )
+    ).toBe('https://turismo.oran.gob.ar/images/oran/og-whatsapp-turismo.jpg');
+
+    expect(toAbsoluteUrl('/images/oran/og-whatsapp-turismo.jpg', undefined, '/')).toBe(
+      '/images/oran/og-whatsapp-turismo.jpg'
+    );
+    expect(toAbsoluteUrl('/images/oran/og-whatsapp-turismo.jpg', undefined, '/turismo-oran')).toBe(
+      '/turismo-oran/images/oran/og-whatsapp-turismo.jpg'
+    );
   });
 });

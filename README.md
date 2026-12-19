@@ -2,13 +2,15 @@
 
 Official static tourism web portal for the **Gerencia de Turismo — Municipalidad de San Ramón de la Nueva Orán** (Salta, Argentina).
 
-Built with **Astro 5**, **Tailwind CSS v4**, and **TypeScript (strict)** to deliver an ultra-fast, mobile-first, zero-backend editorial experience ready for static hosting (Netlify Drop, Cloudflare Pages, or municipal servers).
+Built with **Astro 5**, **Tailwind CSS v4**, and **TypeScript (strict)** to deliver an ultra-fast, mobile-first, zero-backend editorial experience ready for static hosting (GitHub Pages via GitHub Actions, Netlify Drop, Cloudflare Pages, or municipal servers).
 
 ---
 
 ## Architecture & Project Structure
 
 ```text
+├── .github/workflows/
+│   └── deploy.yml               # Automated GitHub Pages CI/CD deployment on push to main
 ├── public/
 │   ├── _redirects               # Netlify static routing rules
 │   └── images/oran/             # Optimized WebP photography and brand logos
@@ -33,7 +35,8 @@ Built with **Astro 5**, **Tailwind CSS v4**, and **TypeScript (strict)** to deli
 │   │   └── gallery.ts           # Curated photography metadata & aspect ratios
 │   ├── layouts/BaseLayout.astro # SEO metadata, Open Graph, JSON-LD & scroll reveal
 │   ├── pages/index.astro        # Main single-page composition
-│   └── styles/global.css        # Yungas & Lapacho design tokens and utilities
+│   ├── styles/global.css        # Yungas & Lapacho design tokens and utilities
+│   └── utils/paths.ts           # Subpath BASE_URL & absolute OpenGraph URL helpers
 └── tests/
     ├── data-integrity.test.ts   # Domain data & local WebP asset integrity suite
     └── build-output.test.ts     # Post-build dist/ HTML & asset verification suite
@@ -83,6 +86,16 @@ Todo el contenido del portal está separado del diseño en archivos de datos den
    - Editar `src/data/gallery.ts` (`GALLERY_PHOTOS`) indicando `aspect`: `'landscape' | 'portrait' | 'wide' | 'square'`.
 7. **Actualizar teléfonos, dirección o redes oficiales**:
    - Editar `src/data/site.ts` (`OFFICIAL_CONTACT`).
+
+---
+
+## Despliegue automático en GitHub Pages (`main`)
+
+El repositorio incluye el flujo oficial `.github/workflows/deploy.yml` para publicar automáticamente cada actualización enviada a la rama `main`:
+
+1. En GitHub, abrir **Settings → Pages** y seleccionar **Build and deployment → Source: GitHub Actions** (una sola vez).
+2. Cada `git push origin main` (o ejecución manual desde la pestaña **Actions**) compila el sitio estático inyectando automáticamente `ASTRO_SITE` (`origin`) y `ASTRO_BASE` (`/<repositorio>` o `/` si se configura un dominio propio) mediante `actions/configure-pages@v5`.
+3. Todas las imágenes en `/images/oran/**` se resuelven con `withBase()` sin enlaces rotos en subrutas, y la miniatura OpenGraph (`og-whatsapp-turismo.jpg`) se emite con URL absoluta `https://...` para garantizar vistas previas inmediatas al compartir por WhatsApp.
 
 ---
 
