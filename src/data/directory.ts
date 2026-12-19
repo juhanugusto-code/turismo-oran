@@ -21,7 +21,7 @@ export const OFFICIAL_MUNICIPAL_PORTALS: OfficialPortalBridgeCard[] = [
       'Consultá la guía oficial actualizada de hoteles, aparts y departamentos temporarios habilitados en la ciudad.',
     href: 'https://oran.gob.ar/hospedaje/',
     ctaLabel: 'Ver alojamientos en oran.gob.ar',
-    image: '/images/oran/plaza-pizarro.webp',
+    image: '/images/oran/portal-hoteles-altoverde.webp',
   },
   {
     id: 'portal-gastronomia',
@@ -45,7 +45,7 @@ export const OFFICIAL_MUNICIPAL_PORTALS: OfficialPortalBridgeCard[] = [
       'Descubrí las propuestas nocturnas, música en vivo, resto-bares y espacios para salir en el portal municipal.',
     href: 'https://oran.gob.ar/turismo/',
     ctaLabel: 'Explorar noche en oran.gob.ar',
-    image: '/images/oran/cultura-viva-noche.webp',
+    image: '/images/oran/portal-noche-voodoo.webp',
   },
   {
     id: 'portal-servicios',
@@ -57,7 +57,7 @@ export const OFFICIAL_MUNICIPAL_PORTALS: OfficialPortalBridgeCard[] = [
       'Información oficial sobre empresas de transporte, movilidad urbana, alquiler de quinchos y salones.',
     href: 'https://oran.gob.ar/transporte/',
     ctaLabel: 'Ver transporte en oran.gob.ar',
-    image: '/images/oran/hero-yungas-river.webp',
+    image: '/images/oran/portal-quinchos-manglar.webp',
     secondaryLinks: [
       { label: 'Quinchos y Salones', href: 'https://oran.gob.ar/quinchos/' },
       { label: 'Portal General Turismo', href: 'https://oran.gob.ar/turismo/' },
