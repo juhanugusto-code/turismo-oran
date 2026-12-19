@@ -1,4 +1,69 @@
-import type { DirectoryCategory, DirectoryItem } from './types';
+import type {
+  DirectoryCategory,
+  DirectoryItem,
+  OfficialPortalBridgeCard,
+} from './types';
+
+// Flip ENABLE_LOCAL_COMMERCIAL_CARDS to true to re-enable self-hosted commercial cards for noche, gastronomia, and alojamientos.
+export const ENABLE_LOCAL_COMMERCIAL_CARDS = false;
+
+/**
+ * Verified official municipal directory portals on oran.gob.ar (HTTP 200).
+ */
+export const OFFICIAL_MUNICIPAL_PORTALS: OfficialPortalBridgeCard[] = [
+  {
+    id: 'portal-hospedajes',
+    accentTheme: 'sapphire',
+    badge: 'Padrón Oficial Municipal',
+    title: 'Hoteles y Alojamientos',
+    subtitle: 'Dónde dormir en Orán',
+    description:
+      'Consultá la guía oficial actualizada de hoteles, aparts y departamentos temporarios habilitados en la ciudad.',
+    href: 'https://oran.gob.ar/hospedaje/',
+    ctaLabel: 'Ver alojamientos en oran.gob.ar',
+    image: '/images/oran/plaza-pizarro.webp',
+  },
+  {
+    id: 'portal-gastronomia',
+    accentTheme: 'amber',
+    badge: 'Padrón Oficial Municipal',
+    title: 'Gastronomía y Sabores',
+    subtitle: 'Peñas, restaurantes y cafés',
+    description:
+      'Accedé al listado oficial de peñas folclóricas, restaurantes, cafeterías y sabores regionales de Orán.',
+    href: 'https://oran.gob.ar/gastronomia/',
+    ctaLabel: 'Ver gastronomía en oran.gob.ar',
+    image: '/images/oran/gastro-pena-grande.webp',
+  },
+  {
+    id: 'portal-noche',
+    accentTheme: 'violet',
+    badge: 'Guía Nocturna Oficial',
+    title: 'Viví la Noche en Orán',
+    subtitle: 'Bares, resto-bares y boliches',
+    description:
+      'Descubrí las propuestas nocturnas, música en vivo, resto-bares y espacios para salir en el portal municipal.',
+    href: 'https://oran.gob.ar/turismo/',
+    ctaLabel: 'Explorar noche en oran.gob.ar',
+    image: '/images/oran/cultura-viva-noche.webp',
+  },
+  {
+    id: 'portal-servicios',
+    accentTheme: 'emerald',
+    badge: 'Servicios al Viajero',
+    title: 'Transporte, Quinchos y Más',
+    subtitle: 'Movilidad y espacios recreativos',
+    description:
+      'Información oficial sobre empresas de transporte, movilidad urbana, alquiler de quinchos y salones.',
+    href: 'https://oran.gob.ar/transporte/',
+    ctaLabel: 'Ver transporte en oran.gob.ar',
+    image: '/images/oran/hero-yungas-river.webp',
+    secondaryLinks: [
+      { label: 'Quinchos y Salones', href: 'https://oran.gob.ar/quinchos/' },
+      { label: 'Portal General Turismo', href: 'https://oran.gob.ar/turismo/' },
+    ],
+  },
+];
 
 /**
  * Spanish category labels for the scalable tourism directory tabs.

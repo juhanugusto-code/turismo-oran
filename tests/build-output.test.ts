@@ -73,7 +73,7 @@ describe('Static build output verification (dist/)', () => {
     expect(html).toContain('https://ebird.org/');
   });
 
-  it('renders all 5 app tab panels, Outfit display font, Chameleon directory themes, and all 13 new photos', () => {
+  it('renders all 5 app tab panels, Outfit display font, Official Municipal Bridge Hub, Chameleon directory themes, and verified assets', () => {
     const html = fs.readFileSync(indexHtmlPath, 'utf-8');
 
     for (const tabId of ['inicio', 'city-tour', 'aves', 'explorar', 'eventos']) {
@@ -83,14 +83,31 @@ describe('Static build output verification (dist/)', () => {
     }
 
     expect(html).toContain('Outfit');
-    expect(html).toContain('VIVÍ LA NOCHE');
+    expect(html).toContain('GUÍA OFICIAL');
+    expect(html).toContain('ALOJAMIENTO, SABORES Y NOCHE');
+    expect(html).toContain('https://oran.gob.ar/hospedaje/');
+    expect(html).toContain('https://oran.gob.ar/gastronomia/');
+    expect(html).toContain('https://oran.gob.ar/transporte/');
+    expect(html).toContain('https://oran.gob.ar/quinchos/');
+    expect(html).toContain('https://oran.gob.ar/turismo/');
     expect(html).toContain('CULTURA Y PATRIMONIO');
-    expect(html).toContain('data-dir-filter="cultura"');
-    expect(html).toContain('SABORES');
-    expect(html).toContain('HOSPEDAJES');
     expect(html).toContain('AVENTURA');
+    expect(html).toContain('data-dir-filter="servicios-muni"');
+    expect(html).toContain('data-dir-filter="cultura"');
+    expect(html).toContain('data-dir-filter="aventura"');
 
-    const newT7Assets = [
+    for (const cardId of [
+      'portal-hospedajes',
+      'portal-gastronomia',
+      'portal-noche',
+      'portal-servicios',
+    ]) {
+      expect(html, `Expected municipal bridge card "${cardId}" in dist/index.html`).toContain(
+        `data-portal-card="${cardId}"`
+      );
+    }
+
+    const allBuiltAssetsOnDisk = [
       '/images/oran/hero-fondo-oran.webp',
       '/images/oran/iglesia-catedral.webp',
       '/images/oran/plaza-pizarro.webp',
@@ -104,15 +121,36 @@ describe('Static build output verification (dist/)', () => {
       '/images/oran/gastro-j-lomitos.webp',
       '/images/oran/gastro-mira-como-te-como.webp',
       '/images/oran/gastro-pena-grande.webp',
+      '/images/oran/cultura-viva-noche.webp',
+      '/images/oran/hero-yungas-river.webp',
     ];
 
-    for (const assetUrl of newT7Assets) {
-      expect(html, `Expected dist/index.html to reference ${assetUrl}`).toContain(assetUrl);
+    for (const assetUrl of allBuiltAssetsOnDisk) {
       const resolvedPath = path.join(distDir, assetUrl.replace(/^\//, ''));
       expect(
         fs.existsSync(resolvedPath),
-        `Expected built T7 asset to exist on disk: ${resolvedPath}`
+        `Expected built asset to exist on disk: ${resolvedPath}`
       ).toBe(true);
+    }
+
+    const activeHtmlReferencedAssets = [
+      '/images/oran/hero-fondo-oran.webp',
+      '/images/oran/iglesia-catedral.webp',
+      '/images/oran/plaza-pizarro.webp',
+      '/images/oran/monumento-fundador.webp',
+      '/images/oran/antiguo-cabildo.webp',
+      '/images/oran/casa-cultura.webp',
+      '/images/oran/corsos-color-nuevo.webp',
+      '/images/oran/festi-mango.webp',
+      '/images/oran/fiesta-patronal.webp',
+      '/images/oran/folclorisimo.webp',
+      '/images/oran/gastro-pena-grande.webp',
+      '/images/oran/cultura-viva-noche.webp',
+      '/images/oran/hero-yungas-river.webp',
+    ];
+
+    for (const assetUrl of activeHtmlReferencedAssets) {
+      expect(html, `Expected dist/index.html to reference ${assetUrl}`).toContain(assetUrl);
     }
   });
 

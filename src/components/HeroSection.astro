@@ -1,17 +1,37 @@
 ---
 import { HERO_MEDIA } from '@/data/site';
+import { ENABLE_LOCAL_COMMERCIAL_CARDS } from '@/data/directory';
 
 const HERO_QUICK_PILLS: Array<{
   label: string;
   href: string;
   tab: string;
   theme?: string;
+  portalCard?: string;
 }> = [
   { label: 'City Tour', href: '#city-tour', tab: 'city-tour' },
   { label: 'Paraíso de las Aves', href: '#aves', tab: 'aves' },
-  { label: 'Viví la Noche', href: '#explorar', tab: 'explorar', theme: 'noche' },
-  { label: 'Gastronomía', href: '#explorar', tab: 'explorar', theme: 'gastronomia' },
-  { label: 'Hospedajes', href: '#explorar', tab: 'explorar', theme: 'alojamientos' },
+  {
+    label: 'Viví la Noche',
+    href: '#explorar',
+    tab: 'explorar',
+    theme: ENABLE_LOCAL_COMMERCIAL_CARDS ? 'noche' : 'servicios-muni',
+    portalCard: ENABLE_LOCAL_COMMERCIAL_CARDS ? undefined : 'portal-noche',
+  },
+  {
+    label: 'Gastronomía',
+    href: '#explorar',
+    tab: 'explorar',
+    theme: ENABLE_LOCAL_COMMERCIAL_CARDS ? 'gastronomia' : 'servicios-muni',
+    portalCard: ENABLE_LOCAL_COMMERCIAL_CARDS ? undefined : 'portal-gastronomia',
+  },
+  {
+    label: 'Hospedajes',
+    href: '#explorar',
+    tab: 'explorar',
+    theme: ENABLE_LOCAL_COMMERCIAL_CARDS ? 'alojamientos' : 'servicios-muni',
+    portalCard: ENABLE_LOCAL_COMMERCIAL_CARDS ? undefined : 'portal-hospedajes',
+  },
   { label: 'Aventura', href: '#explorar', tab: 'explorar', theme: 'aventura' },
   { label: 'Eventos', href: '#eventos', tab: 'eventos' },
   { label: 'Contacto', href: '#contacto', tab: 'contacto' },
@@ -94,6 +114,7 @@ const MARQUEE_ITEMS = [
               href={pill.href}
               data-switch-tab={pill.tab !== 'contacto' ? pill.tab : undefined}
               data-hero-theme={pill.theme}
+              data-hero-portal-card={pill.portalCard}
               class="shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold tracking-wide text-white/90 transition-all duration-200 hover:bg-white/15 hover:text-amber-glow sm:px-4 sm:text-[13px]"
             >
               {pill.label}
@@ -142,12 +163,14 @@ const MARQUEE_ITEMS = [
   themePills.forEach((pill) => {
     pill.addEventListener('click', () => {
       const targetTheme = pill.dataset.heroTheme;
+      const portalCard = pill.dataset.heroPortalCard;
       if (!targetTheme) return;
       requestAnimationFrame(() => {
-        const themeBtn = document.querySelector<HTMLButtonElement>(
-          `[data-dir-filter="${targetTheme}"]`,
+        window.dispatchEvent(
+          new CustomEvent('oran:directory-theme', {
+            detail: { theme: targetTheme, portalCard },
+          }),
         );
-        themeBtn?.click();
       });
     });
   });

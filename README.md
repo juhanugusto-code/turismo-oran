@@ -69,8 +69,10 @@ Todo el contenido del portal está separado del diseño en archivos de datos den
 1. **Agregar una nueva imagen**:
    - Optimizar la foto en formato `.webp` y guardarla en `public/images/oran/` (usando nombres en minúsculas y guiones, por ejemplo `mi-nuevo-lugar.webp`).
    - Referenciarla en los archivos de datos como `/images/oran/mi-nuevo-lugar.webp`.
-2. **Sumar restaurantes, alojamientos, bares o experiencias de aventura**:
-   - Editar `src/data/directory.ts` y agregar un nuevo objeto dentro del arreglo `DIRECTORY_ITEMS` con `category`: `'gastronomia' | 'alojamientos' | 'cultura-noche' | 'aventura'`.
+2. **Guía Oficial Municipal vs. tarjetas comerciales locales (`ENABLE_LOCAL_COMMERCIAL_CARDS`)**:
+   - Por defecto, `ENABLE_LOCAL_COMMERCIAL_CARDS = false` en `src/data/directory.ts` presenta las 4 tarjetas puente hacia los padrones oficiales verificados en `oran.gob.ar` (`OFFICIAL_MUNICIPAL_PORTALS`: Hoteles y Alojamientos, Gastronomía y Sabores, Viví la Noche, y Transporte/Quinchos), manteniendo activas dentro del portal las subpestañas de **Cultura y Patrimonio** y **Aventura y Naturaleza**.
+   - Todos los registros comerciales locales de `DIRECTORY_ITEMS` (`noche`, `gastronomia`, `alojamientos`, `cultura` y `aventura`) permanecen preservados en `src/data/directory.ts`: cambiar `export const ENABLE_LOCAL_COMMERCIAL_CARDS = true;` vuelve a habilitar de inmediato las tarjetas comerciales propias de noche, gastronomía y alojamientos sin perder datos.
+   - Para sumar nuevos espacios culturales, de aventura o futuros comercios locales, editar `src/data/directory.ts` dentro de `DIRECTORY_ITEMS` con `category`: `'noche' | 'cultura' | 'gastronomia' | 'alojamientos' | 'aventura'`.
 3. **Sumar o actualizar especies de aves, AICAS o métricas de eBird**:
    - Editar `src/data/birds.ts` (`BIRDWATCHING_METRICS`, `AICA_SITES`, `BIRD_FAMILY_STATS` o `FEATURED_BIRDS`).
 4. **Actualizar postas del City Tour o productos del Paseo de Artesanos**:

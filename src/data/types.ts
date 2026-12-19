@@ -165,6 +165,19 @@ export interface DirectoryItem {
   featured?: boolean;
 }
 
+export interface OfficialPortalBridgeCard {
+  id: string;
+  title: string;
+  subtitle: string;
+  badge: string;
+  description: string;
+  href: string;
+  ctaLabel: string;
+  image: string;
+  accentTheme: 'sapphire' | 'amber' | 'violet' | 'emerald';
+  secondaryLinks?: Array<{ label: string; href: string }>;
+}
+
 export interface CulturalEvent {
   id: string;
   name: string;

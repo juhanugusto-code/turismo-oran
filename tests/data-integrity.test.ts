@@ -27,7 +27,12 @@ import {
   ECOREGION_BANDS,
   FEATURED_BIRDS,
 } from '@/data/birds';
-import { DIRECTORY_CATEGORY_LABELS, DIRECTORY_ITEMS } from '@/data/directory';
+import {
+  DIRECTORY_CATEGORY_LABELS,
+  DIRECTORY_ITEMS,
+  ENABLE_LOCAL_COMMERCIAL_CARDS,
+  OFFICIAL_MUNICIPAL_PORTALS,
+} from '@/data/directory';
 import { CULTURAL_EVENTS } from '@/data/events';
 import { GALLERY_PHOTOS } from '@/data/gallery';
 import type { DirectoryCategory } from '@/data/types';
@@ -278,6 +283,50 @@ describe('Scalable Directory, Cultural Events & Curated Gallery', () => {
     expect(ids.size).toBe(DIRECTORY_ITEMS.length);
   });
 
+  it('exposes 4 verified oran.gob.ar municipal bridge portals and gates legacy commercial cards via ENABLE_LOCAL_COMMERCIAL_CARDS', () => {
+    expect(ENABLE_LOCAL_COMMERCIAL_CARDS).toBe(false);
+    expect(OFFICIAL_MUNICIPAL_PORTALS).toHaveLength(4);
+
+    expect(OFFICIAL_MUNICIPAL_PORTALS.map((card) => card.id)).toEqual([
+      'portal-hospedajes',
+      'portal-gastronomia',
+      'portal-noche',
+      'portal-servicios',
+    ]);
+
+    expect(OFFICIAL_MUNICIPAL_PORTALS.map((card) => card.accentTheme)).toEqual([
+      'sapphire',
+      'amber',
+      'violet',
+      'emerald',
+    ]);
+
+    const allowedUrls = new Set([
+      'https://oran.gob.ar/hospedaje/',
+      'https://oran.gob.ar/gastronomia/',
+      'https://oran.gob.ar/turismo/',
+      'https://oran.gob.ar/transporte/',
+      'https://oran.gob.ar/quinchos/',
+    ]);
+
+    for (const portal of OFFICIAL_MUNICIPAL_PORTALS) {
+      expect(portal.title.trim().length).toBeGreaterThan(5);
+      expect(portal.subtitle.trim().length).toBeGreaterThan(5);
+      expect(portal.badge.trim().length).toBeGreaterThan(5);
+      expect(portal.description.trim().length).toBeGreaterThan(25);
+      expect(portal.ctaLabel.trim().length).toBeGreaterThan(10);
+      expect(portal.href).toMatch(/^https:\/\/oran\.gob\.ar\/[a-z-]+\/$/);
+      expect(allowedUrls.has(portal.href)).toBe(true);
+      assertLocalImageExists(portal.image);
+
+      for (const secondary of portal.secondaryLinks ?? []) {
+        expect(secondary.label.trim().length).toBeGreaterThan(3);
+        expect(secondary.href).toMatch(/^https:\/\/oran\.gob\.ar\/[a-z-]+\/$/);
+        expect(allowedUrls.has(secondary.href)).toBe(true);
+      }
+    }
+  });
+
   it('lists all 5 signature Orán cultural events', () => {
     expect(CULTURAL_EVENTS).toHaveLength(5);
     const names = CULTURAL_EVENTS.map((event) => event.name.toLowerCase());
@@ -347,6 +396,7 @@ describe('Local WebP asset integrity across all data modules', () => {
       ARTISAN_SHOWCASE_IMAGE,
       BIRDWATCHING_SHOWCASE_IMAGE,
       ...FEATURED_BIRDS.map((b) => b.image),
+      ...OFFICIAL_MUNICIPAL_PORTALS.map((p) => p.image),
       ...DIRECTORY_ITEMS.flatMap((d) => (d.image ? [d.image] : [])),
       ...CULTURAL_EVENTS.map((e) => e.image),
       ...GALLERY_PHOTOS.map((g) => g.image),
