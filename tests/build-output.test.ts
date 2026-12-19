@@ -146,7 +146,9 @@ describe('Static build output verification (dist/)', () => {
       '/images/oran/fiesta-patronal.webp',
       '/images/oran/folclorisimo.webp',
       '/images/oran/gastro-pena-grande.webp',
-      '/images/oran/cultura-viva-noche.webp',
+      '/images/oran/portal-hoteles-altoverde.webp',
+      '/images/oran/portal-noche-voodoo.webp',
+      '/images/oran/portal-quinchos-manglar.webp',
       '/images/oran/hero-yungas-river.webp',
     ];
 
